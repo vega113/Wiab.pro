@@ -111,6 +111,10 @@ Deliverable: `sbt compile` generates protos, PST DTOs, and GXP sources without e
   - Continue to use Jetty WebSocketServlet for now.
   - Remove legacy Socket.IO and FlashSocket transports (`com.glines.socketio.*`, `FlashSocketTransport`) and all related init parameters.
   - Keep `/socket` endpoint as the sole transport.
+- Federation (XMPP) deprecation:
+  - Deprecate and plan removal of XMPP federation discovery/remote modules under `org.waveprotocol.wave.federation.xmpp`.
+  - Rationale: XMPP-based federation is outdated for current deployments; it also increases surface area and complexity.
+  - Tests: Federation-related tests are excluded by default in sbt. Target full code removal or isolation behind a feature flag in a later phase.
 - Guice:
   - Optionally upgrade to Guice 5.1.0 (later in this phase) once server builds; minor module changes may be needed.
 - Logging:

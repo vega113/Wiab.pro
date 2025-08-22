@@ -46,6 +46,7 @@ Quick setup (macOS Apple Silicon)
 - Default (managed via SBT): `sbt test`
   - SBT downloads JUnit and the SBT JUnit interface automatically.
   - We mirror Ant’s selection by excluding GWT, Large, and MongoDB tests by name/package.
+  - Additionally, federation/XMPP tests are excluded by default (deprecated subsystem).
   - Add `-v` for more logging: `sbt -v test`.
 
   

@@ -80,9 +80,10 @@ Test / testOptions += Tests.Filter { name =>
   val isGwt = name.endsWith("GwtTest")
   val isLarge = name.endsWith("LargeTest")
   val isMongo = name.contains(".mongodb.")
+  val isFederation = name.contains(".wave.federation.")
   val isPersistence = name.contains(".server.persistence.")
   val isAllowedPersistence = name.contains(".server.persistence.memory.") || name.contains(".server.persistence.file.")
-  isJUnit && !isGwt && !isLarge && !isMongo && (!isPersistence || isAllowedPersistence)
+  isJUnit && !isGwt && !isLarge && !isMongo && !isFederation && (!isPersistence || isAllowedPersistence)
 }
 
 // Make test resources available (e.g., *.schema stored under test/)
