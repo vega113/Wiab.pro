@@ -2,3 +2,6 @@
 /project/target/
 /target/
 /Wiab.pro.iml
+/build/logs/
+/_indexes/write.lock
+/_accounts/welcome-bot@local.net.account

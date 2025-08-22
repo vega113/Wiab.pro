@@ -86,6 +86,9 @@ Test / testOptions += Tests.Filter { name =>
   isJUnit && !isGwt && !isLarge && !isMongo && !isFederation && (!isPersistence || isAllowedPersistence)
 }
 
+// Make JUnit output verbose for debugging (stack traces, test names)
+Test / testOptions += Tests.Argument(TestFrameworks.JUnit, "-v")
+
 // Make test resources available (e.g., *.schema stored under test/)
 Test / unmanagedResourceDirectories += baseDirectory.value / "test"
 
