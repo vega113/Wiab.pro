@@ -111,8 +111,9 @@ Test / unmanagedResourceDirectories += baseDirectory.value / "test"
 // -----------------------------
 import scala.sys.process._
 import sbt._
+import sbtprotoc.ProtocPlugin.autoImport._
 
-lazy val generateProtos = taskKey[Unit]("Generate Java from .proto/.protodevel using protoc in PATH")
+lazy val prepareProtosForPB = taskKey[Unit]("Stage .protodevel/.proto into target/proto-pb-src for sbt-protoc")
 lazy val generatePstMessages = taskKey[Unit]("Generate PST DTO sources into gen/messages")
 lazy val generateGxp = taskKey[Unit]("Generate GXP sources into gen/gxp via Ant")
 lazy val generateFlags = taskKey[Unit]("Generate ClientFlags and FlagConstants into gen/flags")
@@ -124,52 +125,39 @@ def runCmd(log: Logger)(cmd: Seq[String], cwd: File): Unit = {
   if (code != 0) sys.error(s"Command failed: ${cmd.mkString(" ")}")
 }
 
-ThisBuild / generateProtos := {
+ThisBuild / prepareProtosForPB := {
   val log = streams.value.log
   val base = baseDirectory.value
   val srcDir = base / "src"
-  val outDir = base / "proto_src"
-  IO.createDirectory(outDir)
-  // Collect proto and protodevel files
-  val protos = (srcDir ** ("*.proto" || "*.protodevel")).get
-    // Do NOT generate classes for the bundled descriptor.proto to avoid
-    // conflicting with the protobuf runtime on the classpath.
-    .filterNot(_.getPath.replace('\\', '/').endsWith("/google/protobuf/descriptor.proto"))
-  if (protos.isEmpty) {
-    log.warn("No .proto/.protodevel files found under src/")
+  val stageDir = base / "target" / "proto-pb-src"
+  IO.delete(stageDir)
+  IO.createDirectory(stageDir)
+  // Collect existing .proto excluding bundled descriptor.proto
+  val rawProtos = (srcDir ** "*.proto").get
+    .filterNot(_.getPath.replace('\\','/').endsWith("/google/protobuf/descriptor.proto"))
+  rawProtos.foreach { f =>
+    val rel = IO.relativize(srcDir, f).getOrElse(f.getName)
+    val dst = stageDir / rel
+    IO.createDirectory(dst.getParentFile)
+    IO.copyFile(f, dst, preserveLastModified = true)
   }
-  // Attempt protoc presence
-  val protocCheck = Process(Seq("bash","-lc","command -v protoc >/dev/null 2>&1; echo $?"), base).!!.trim
-  if (protocCheck != "0") {
-    log.error("protoc not found in PATH. Please install protoc (preferably 2.5.x/3.x) and retry.")
-    sys.error("Missing protoc")
+  // Copy .protodevel to staged .proto
+  val protodevels = (srcDir ** "*.protodevel").get
+  protodevels.foreach { f =>
+    val rel = IO.relativize(srcDir, f).getOrElse(f.getName)
+    val relProto = rel.stripSuffix(".protodevel") + ".proto"
+    val dst = stageDir / relProto
+    IO.createDirectory(dst.getParentFile)
+    IO.copyFile(f, dst, preserveLastModified = true)
   }
-  val tmpDir = base / "target" / "proto-tmp"
-  IO.createDirectory(tmpDir)
-  protos.foreach { f =>
-    val srcPath = f.getAbsolutePath
-    val usePath = if (f.getName.endsWith(".proto")) srcPath else {
-      // Some older files use .protodevel; copy to a .proto temp file for protoc compatibility
-      // Preserve relative path from srcDir
-      val rel = IO.relativize(srcDir, f).getOrElse(f.getName)
-      val relProto = rel.stripSuffix(".protodevel") + ".proto"
-      val renamed = tmpDir / relProto
-      IO.createDirectory(renamed.getParentFile)
-      IO.copyFile(f, renamed, preserveLastModified = true)
-      renamed.getAbsolutePath
-    }
-    val cmd = Seq(
-      "protoc",
-      s"--proto_path=${srcDir.getAbsolutePath}",
-      s"--proto_path=${tmpDir.getAbsolutePath}",
-      s"--java_out=${outDir.getAbsolutePath}",
-      usePath
-    )
-    log.info(cmd.mkString(" "))
-    val code = Process(cmd, base).!(ProcessLogger(s => log.info(s), e => log.error(e)))
-    if (code != 0) sys.error(s"protoc failed for ${usePath}")
-  }
+  if (rawProtos.isEmpty && protodevels.isEmpty) log.warn("No .proto/.protodevel files found under src/")
 }
+
+// Configure sbt-protoc to generate Java sources into proto_src using staged inputs
+Compile / PB.protoSources := Seq(baseDirectory.value / "target" / "proto-pb-src")
+Compile / PB.includePaths ++= Seq(baseDirectory.value / "src")
+Compile / PB.targets := Seq(sbtprotoc.ProtocPlugin.autoImport.PB.gens.java -> (baseDirectory.value / "proto_src"))
+Compile / PB.generate := (Compile / PB.generate).dependsOn(prepareProtosForPB).value
 
 ThisBuild / generatePstMessages := {
   val log = streams.value.log
@@ -421,10 +409,10 @@ ThisBuild / generateFlags := {
 
 // Ensure codegen runs before compilation
 // Ensure ordering: PST depends on protos
-generatePstMessages := (generatePstMessages).dependsOn(generateProtos).value
+generatePstMessages := (generatePstMessages).dependsOn(Compile / PB.generate).value
 
 Compile / compile := (Compile / compile)
-  .dependsOn(generateProtos)
+  .dependsOn(Compile / PB.generate)
   .dependsOn(generatePstMessages)
   .dependsOn(generateFlags)
   .dependsOn(generateGxp)
