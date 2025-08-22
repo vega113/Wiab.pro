@@ -5,3 +5,11 @@
 /build/logs/
 /_indexes/write.lock
 /_accounts/welcome-bot@local.net.account
+/project/project/target/
+/_deltas/
+/_contacts/
+/_blocks/
+/_accounts/
+/_indexes/
+/_sessions/
+/sbt-assembly.log
