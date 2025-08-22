@@ -1,0 +1,56 @@
+[info] welcome to sbt 1.10.2 (Azul Systems, Inc. Java 17.0.12)
+[info] loading global plugins from /Users/vega/.sbt/1.0/plugins
+[info] loading settings for project wiab-pro-build from plugins.sbt ...
+[info] loading project definition from /Users/vega/devroot/Wiab.pro/project
+[info] loading settings for project wiab-pro from build.sbt ...
+[info] set current project to wiab-pro (in build file:/Users/vega/devroot/Wiab.pro/)
+[info] GXP outputs already present; skipping generation
+[error] Note: /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/util/flags/ClientFlagsGenerator.java uses unchecked or unsafe operations.
+[error] Note: Recompile with -Xlint:unchecked for details.
+[info] /Users/vega/devroot/Wiab.pro/gen/flags/org/waveprotocol/box/clientflags/FlagConstants.java has been created.
+[info] /Users/vega/devroot/Wiab.pro/gen/flags/org/waveprotocol/box/clientflags/ClientFlags.java has been created.
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/searches/searches.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/contact/contacts.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/attachment/attachment.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/account-store.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/snapshot-store.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/contact-store.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/block-store.proto
+[error] org/waveprotocol/box/server/persistence/protos/block-store.proto:20:1: warning: Import org/waveprotocol/wave/model/raw/raw.proto is unused.
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/delta-store.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/block-index.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/search/search.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/profile/profiles.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/clientserver/rpc.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/clientserver/clientserver.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/target/proto-tmp/org/waveprotocol/wave/federation/federation_error.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/target/proto-tmp/org/waveprotocol/wave/federation/federation.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/model/raw/raw.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/protobuf/extensions.proto
+[info] compiling 2 Java sources to /Users/vega/devroot/Wiab.pro/target/scala-3.3.4/classes ...
+[info] /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/concurrencycontrol/channel/ViewChannelImpl.java: ViewChannelImpl.java uses unchecked or unsafe operations.
+[info] /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/concurrencycontrol/channel/ViewChannelImpl.java: Recompile with -Xlint:unchecked for details.
+[info] done compiling
+[info] Test run started
+[info] Test org.waveprotocol.wave.model.supplement.SimpleWantedEvaluationSetTest.testBasic started
+[info] Test run finished: 0 failed, 0 ignored, 1 total, 0.009s
+[info] Test run started
+[info] Test org.waveprotocol.wave.concurrencycontrol.channel.ViewChannelImplTest.testSubmitDeltaWithErrorResponse started
+[info] Test org.waveprotocol.wave.concurrencycontrol.channel.ViewChannelImplTest.testClosingOneChannelMakesRoomForAnother started
+[info] Test org.waveprotocol.wave.concurrencycontrol.channel.ViewChannelImplTest.testCloseMasksFutureOpensFromOpenListener started
+[info] Test org.waveprotocol.wave.concurrencycontrol.channel.ViewChannelImplTest.testCannotCreateTooManyChannels started
+[info] Test org.waveprotocol.wave.concurrencycontrol.channel.ViewChannelImplTest.testCloseWithoutOpen started
+[info] Test org.waveprotocol.wave.concurrencycontrol.channel.ViewChannelImplTest.testCommitVersionBeforeOpenHoldedUntilOpenFinished started
+[info] Test org.waveprotocol.wave.concurrencycontrol.channel.ViewChannelImplTest.testSubmitDeltaWithFailureResponse started
+[info] Test org.waveprotocol.wave.concurrencycontrol.channel.ViewChannelImplTest.testOldUpdatesBeforeOpenFinishedSkipped started
+[info] Test org.waveprotocol.wave.concurrencycontrol.channel.ViewChannelImplTest.testUpdatesBeforeOpenHoldedUntilOpenFinished started
+[info] Test org.waveprotocol.wave.concurrencycontrol.channel.ViewChannelImplTest.testFailedOpenCallsListenerFailure started
+[info] Test org.waveprotocol.wave.concurrencycontrol.channel.ViewChannelImplTest.testMultipleClose started
+[info] Test org.waveprotocol.wave.concurrencycontrol.channel.ViewChannelImplTest.testOpenAfterOpenThrowsException started
+[info] Test org.waveprotocol.wave.concurrencycontrol.channel.ViewChannelImplTest.testSunnyDayScenario started
+[info] Test org.waveprotocol.wave.concurrencycontrol.channel.ViewChannelImplTest.testOnConnectedCalledAfterAllWaveletsIsOpened started
+[info] Test org.waveprotocol.wave.concurrencycontrol.channel.ViewChannelImplTest.testSubmitDeltaOnClosedChannelThrowsIllegalStateException started
+[info] Test org.waveprotocol.wave.concurrencycontrol.channel.ViewChannelImplTest.testCloseMasksFutureUpdatesFromOpenListener started
+[info] Test run finished: 0 failed, 0 ignored, 16 total, 0.028s
+[info] Passed: Total 17, Failed 0, Errors 0, Passed 17
+[success] Total time: 10 s, completed 23 Aug 2025, 0:21:52

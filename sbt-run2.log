@@ -1,0 +1,73 @@
+[info] welcome to sbt 1.10.2 (Azul Systems, Inc. Java 17.0.12)
+[info] loading global plugins from /Users/vega/.sbt/1.0/plugins
+[info] loading settings for project wiab-pro-build from plugins.sbt ...
+[info] loading project definition from /Users/vega/devroot/Wiab.pro/project
+[info] loading settings for project wiab-pro from build.sbt ...
+[info] set current project to wiab-pro (in build file:/Users/vega/devroot/Wiab.pro/)
+[info] Defining offline
+[info] The new value will be used by updateConfiguration
+[info] Reapplying settings...
+[info] set current project to wiab-pro (in build file:/Users/vega/devroot/Wiab.pro/)
+[info] server.config exists; skipping generation
+[info]   [taskdef] Could not load definitions from resource emma_ant.properties. It could not be found.
+[info]      [echo] Logging to /Users/vega/devroot/Wiab.pro/build/logs/build_2025-08-22_23-23-27.log
+[info] BUILD SUCCESSFUL
+[info] Total time: 0 seconds
+[error] Note: /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/util/flags/ClientFlagsGenerator.java uses unchecked or unsafe operations.
+[error] Note: Recompile with -Xlint:unchecked for details.
+[info] /Users/vega/devroot/Wiab.pro/gen/flags/org/waveprotocol/box/clientflags/FlagConstants.java has been created.
+[info] /Users/vega/devroot/Wiab.pro/gen/flags/org/waveprotocol/box/clientflags/ClientFlags.java has been created.
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/searches/searches.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/contact/contacts.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/attachment/attachment.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/account-store.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/snapshot-store.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/contact-store.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/block-store.proto
+[error] org/waveprotocol/box/server/persistence/protos/block-store.proto:20:1: warning: Import org/waveprotocol/wave/model/raw/raw.proto is unused.
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/delta-store.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/block-index.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/search/search.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/profile/profiles.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/clientserver/rpc.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/clientserver/clientserver.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/target/proto-tmp/org/waveprotocol/wave/federation/federation_error.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/target/proto-tmp/org/waveprotocol/wave/federation/federation.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/model/raw/raw.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/protobuf/extensions.proto
+[info] running (fork) org.waveprotocol.box.server.ServerMain 
+[error] Aug 22, 2025 11:23:37 PM org.waveprotocol.box.server.waveserver.CertificateManagerImpl <init>
+[error] WARNING: ** SIGNATURE VERIFICATION DISABLED ** see flag "waveserver_disable_verification"
+[error] Aug 22, 2025 11:23:37 PM org.waveprotocol.box.server.waveserver.WaveServerImpl <init>
+[error] INFO: Wave Server configured to host local domains: [local.net]
+[error] 2025-08-22 23:23:37.577:INFO::main: Logging initialized @328ms
+[error] Aug 22, 2025 11:23:37 PM org.waveprotocol.box.server.rpc.ServerRpcProvider parseAddressList
+[error] WARNING: Ignoring duplicate address in http addresses list: Duplicate entry 'localhost:9898' resolved to 127.0.0.1
+[error] Aug 22, 2025 11:23:37 PM org.waveprotocol.box.server.ServerMain run
+[error] INFO: Starting server
+[error] Aug 22, 2025 11:23:37 PM org.waveprotocol.box.server.robots.register.RobotRegistrarImpl$1 onRegistrationSuccess
+[error] INFO: Registered robot: welcome-bot@local.net at http://localhost:9898/agent/welcome
+[error] Aug 22, 2025 11:23:37 PM org.waveprotocol.box.server.robots.agent.welcome.WelcomeRobot <init>
+[error] WARNING: Problem parsing welcome wave id: 
+[error] Aug 22, 2025 11:23:37 PM org.waveprotocol.box.server.rpc.GadgetProxyServlet <init>
+[error] INFO: Starting GadgetProxyServlet for gmodules.com:80
+[error] Aug 22, 2025 11:23:37 PM org.waveprotocol.box.server.robots.register.RobotRegistrarImpl$1 onRegistrationSuccess
+[error] INFO: Registered robot: passwd-bot@local.net at http://localhost:9898/agent/passwd/user
+[error] Aug 22, 2025 11:23:37 PM org.waveprotocol.box.server.robots.register.RobotRegistrarImpl$1 onRegistrationSuccess
+[error] INFO: Registered robot: passwdadmin-bot@local.net at http://localhost:9898/agent/passwd/admin
+[error] Aug 22, 2025 11:23:37 PM org.waveprotocol.box.server.robots.register.RobotRegistrarImpl$1 onRegistrationSuccess
+[error] INFO: Registered robot: registration-bot@local.net at http://localhost:9898/agent/registration/admin
+[error] Aug 22, 2025 11:23:37 PM org.waveprotocol.box.server.rpc.AbstractWaveSocketIOServlet init
+[error] INFO: Transport handlers loaded: {}
+[error] Aug 22, 2025 11:23:37 PM org.waveprotocol.box.server.rpc.AbstractWaveSocketIOServlet init
+[error] WARNING: Transport xhr-multipart ignored since not supported by any TransportHandler
+[error] Aug 22, 2025 11:23:37 PM org.waveprotocol.box.server.rpc.AbstractWaveSocketIOServlet init
+[error] WARNING: Transport xhr-polling ignored since not supported by any TransportHandler
+[error] Aug 22, 2025 11:23:37 PM org.waveprotocol.box.server.rpc.AbstractWaveSocketIOServlet init
+[error] WARNING: Transport flashsocket ignored since not supported by any TransportHandler
+[error] Aug 22, 2025 11:23:37 PM org.waveprotocol.box.server.rpc.AbstractWaveSocketIOServlet init
+[error] WARNING: Transport jsonp-polling ignored since not supported by any TransportHandler
+[error] Aug 22, 2025 11:23:37 PM org.waveprotocol.box.server.rpc.AbstractWaveSocketIOServlet init
+[error] WARNING: Transport htmlfile ignored since not supported by any TransportHandler
+[error] Aug 22, 2025 11:23:37 PM org.waveprotocol.box.server.rpc.AbstractWaveSocketIOServlet init
+[error] INFO: Transports loaded: []

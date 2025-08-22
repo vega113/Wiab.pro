@@ -1,0 +1,15 @@
+[info] welcome to sbt 1.10.2 (Azul Systems, Inc. Java 17.0.12)
+[info] loading global plugins from /Users/vega/.sbt/1.0/plugins
+[info] loading settings for project wiab-pro-build from plugins.sbt ...
+[info] loading project definition from /Users/vega/devroot/Wiab.pro/project
+[info] loading settings for project wiab-pro from build.sbt ...
+[info] set current project to wiab-pro (in build file:/Users/vega/devroot/Wiab.pro/)
+[info] Defining offline
+[info] The new value will be used by updateConfiguration
+[info] Reapplying settings...
+[info] set current project to wiab-pro (in build file:/Users/vega/devroot/Wiab.pro/)
+[info]      [echo] Generating server.config
+[error]      [copy] Warning: Could not find file /Users/vega/devroot/Wiab.pro/server.config to copy.
+[info] BUILD SUCCESSFUL
+[info] Total time: 0 seconds
+[success] Total time: 0 s, completed 22 Aug 2025, 23:22:24

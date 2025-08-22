@@ -1,0 +1,104 @@
+[info] welcome to sbt 1.10.2 (Azul Systems, Inc. Java 17.0.12)
+[info] loading global plugins from /Users/vega/.sbt/1.0/plugins
+[info] loading settings for project wiab-pro-build from plugins.sbt ...
+[info] loading project definition from /Users/vega/devroot/Wiab.pro/project
+[info] loading settings for project wiab-pro from build.sbt ...
+[info] set current project to wiab-pro (in build file:/Users/vega/devroot/Wiab.pro/)
+[info] Executing in batch mode. For better performance use sbt's shell
+[info] Defining offline
+[info] The new value will be used by updateConfiguration
+[info] Reapplying settings...
+[info] set current project to wiab-pro (in build file:/Users/vega/devroot/Wiab.pro/)
+[info]   [taskdef] Could not load definitions from resource emma_ant.properties. It could not be found.
+[info]      [echo] Logging to /Users/vega/devroot/Wiab.pro/build/logs/build_2025-08-22_23-12-15.log
+[info] BUILD SUCCESSFUL
+[info] Total time: 0 seconds
+[error] Note: /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/util/flags/ClientFlagsGenerator.java uses unchecked or unsafe operations.
+[error] Note: Recompile with -Xlint:unchecked for details.
+[info] /Users/vega/devroot/Wiab.pro/gen/flags/org/waveprotocol/box/clientflags/FlagConstants.java has been created.
+[info] /Users/vega/devroot/Wiab.pro/gen/flags/org/waveprotocol/box/clientflags/ClientFlags.java has been created.
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/searches/searches.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/contact/contacts.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/attachment/attachment.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/account-store.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/snapshot-store.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/contact-store.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/block-store.proto
+[error] org/waveprotocol/box/server/persistence/protos/block-store.proto:20:1: warning: Import org/waveprotocol/wave/model/raw/raw.proto is unused.
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/delta-store.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/block-index.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/search/search.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/profile/profiles.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/clientserver/rpc.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/clientserver/clientserver.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/target/proto-tmp/org/waveprotocol/wave/federation/federation_error.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/target/proto-tmp/org/waveprotocol/wave/federation/federation.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/model/raw/raw.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/protobuf/extensions.proto
+[info] compiling 2687 Java sources to /Users/vega/devroot/Wiab.pro/target/scala-3.3.4/classes ...
+[warn] /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/client/doodad/selection/SelectionAnnotationHandler.java:580:36: as of release 9, '_' is a keyword, and may not be used as an identifier
+[info] /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/client/clipboard/Clipboard.java: Some input files use or override a deprecated API.
+[info] /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/client/clipboard/Clipboard.java: Recompile with -Xlint:deprecation for details.
+[info] /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/model/operation/wave/WaveletBlipOperation.java: Some input files use unchecked or unsafe operations.
+[info] /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/model/operation/wave/WaveletBlipOperation.java: Recompile with -Xlint:unchecked for details.
+[warn] Could not determine source for class com.google.common.collect.AbstractIterator$State
+[warn] Could not determine source for class com.google.common.collect.Multisets$FilteredMultiset$1
+[warn] Could not determine source for class com.google.common.collect.Multisets$AbstractEntry
+[warn] Could not determine source for class com.google.common.base.Objects$ToStringHelper
+[warn] Could not determine source for class com.google.common.collect.TransformedIterator
+[warn] Could not determine source for class com.google.common.collect.AbstractMultimap$EntrySet
+[warn] Could not determine source for class com.google.common.cache.RemovalCause
+[warn] Could not determine source for class com.google.common.collect.Multisets$EntrySet
+[warn] Could not determine source for class com.google.common.base.Objects
+[warn] Could not determine source for class com.google.common.collect.Multisets$ElementSet
+[warn] Could not determine source for class com.google.common.collect.Multisets$3
+[warn] Could not determine source for class com.google.common.annotations.GwtIncompatible
+[warn] Could not determine source for class com.google.common.collect.AbstractSetMultimap
+[warn] Could not determine source for class com.google.common.collect.AbstractMultiset$ElementSet
+[warn] Could not determine source for class com.google.common.cache.RemovalCause$4
+[warn] Could not determine source for class com.google.common.collect.SetMultimap
+[warn] Could not determine source for class com.google.common.base.Joiner$1
+[warn] Could not determine source for class com.google.common.collect.ForwardingMultiset
+[warn] Could not determine source for class com.google.common.collect.Multisets$ImmutableEntry
+[warn] Could not determine source for class com.google.common.collect.AbstractMultimap$1
+[warn] Could not determine source for class com.google.common.collect.UnmodifiableIterator
+[warn] Could not determine source for class com.google.common.cache.RemovalListener
+[warn] Could not determine source for class com.google.common.collect.Multisets$3$1
+[warn] Could not determine source for class com.google.common.collect.Multisets$1$1
+[warn] Could not determine source for class com.google.common.collect.Multisets
+[warn] Could not determine source for class com.google.common.collect.AbstractMultimap$Entries
+[warn] Could not determine source for class com.google.common.collect.Multisets$MultisetIteratorImpl
+[warn] Could not determine source for class com.google.common.collect.AbstractMultimap
+[warn] Could not determine source for class com.google.common.base.Joiner$3
+[warn] Could not determine source for class com.google.common.cache.RemovalCause$5
+[warn] Could not determine source for class com.google.common.collect.Multisets$5
+[warn] Could not determine source for class com.google.common.collect.AbstractIterator
+[warn] Could not determine source for class com.google.common.collect.Multisets$4
+[warn] Could not determine source for class com.google.common.cache.RemovalCause$1
+[warn] Could not determine source for class com.google.common.collect.AbstractMultiset$EntrySet
+[warn] Could not determine source for class com.google.common.base.Joiner
+[warn] Could not determine source for class com.google.common.collect.Multisets$2$1
+[warn] Could not determine source for class com.google.common.base.Joiner$2
+[warn] Could not determine source for class com.google.common.collect.AbstractListMultimap
+[warn] Could not determine source for class com.google.common.cache.RemovalNotification
+[warn] Could not determine source for class com.google.common.collect.ForwardingMultiset$StandardElementSet
+[warn] Could not determine source for class com.google.common.cache.RemovalCause$3
+[warn] Could not determine source for class com.google.common.collect.Multisets$UnmodifiableMultiset
+[warn] Could not determine source for class com.google.common.base.Supplier
+[warn] Could not determine source for class com.google.common.collect.Multisets$ElementSet$1
+[warn] Could not determine source for class com.google.common.annotations.VisibleForTesting
+[warn] Could not determine source for class com.google.common.collect.AbstractMultiset
+[warn] Could not determine source for class com.google.common.collect.Multisets$4$1
+[warn] Could not determine source for class com.google.common.base.Objects$ToStringHelper$ValueHolder
+[warn] Could not determine source for class com.google.common.base.Joiner$MapJoiner
+[warn] Could not determine source for class com.google.common.cache.RemovalCause$2
+[warn] Could not determine source for class com.google.common.base.Strings
+[warn] Could not determine source for class com.google.common.collect.SortedIterable
+[warn] Could not determine source for class com.google.common.collect.Multisets$FilteredMultiset
+[warn] Could not determine source for class com.google.common.collect.Multisets$1
+[warn] Could not determine source for class com.google.common.collect.AbstractMultimap$Values
+[warn] Could not determine source for class com.google.common.base.Objects$1
+[warn] Could not determine source for class com.google.common.collect.Multisets$2
+[warn] Could not determine source for class com.google.common.collect.AbstractIterator$1
+[info] done compiling
+[success] Total time: 19 s, completed 22 Aug 2025, 23:12:34

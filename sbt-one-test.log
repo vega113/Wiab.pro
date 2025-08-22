@@ -1,0 +1,38 @@
+[info] welcome to sbt 1.10.2 (Azul Systems, Inc. Java 17.0.12)
+[info] loading global plugins from /Users/vega/.sbt/1.0/plugins
+[info] loading settings for project wiab-pro-build from plugins.sbt ...
+[info] loading project definition from /Users/vega/devroot/Wiab.pro/project
+[info] loading settings for project wiab-pro from build.sbt ...
+[info] set current project to wiab-pro (in build file:/Users/vega/devroot/Wiab.pro/)
+[info] GXP outputs already present; skipping generation
+[error] Note: /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/util/flags/ClientFlagsGenerator.java uses unchecked or unsafe operations.
+[error] Note: Recompile with -Xlint:unchecked for details.
+[info] /Users/vega/devroot/Wiab.pro/gen/flags/org/waveprotocol/box/clientflags/FlagConstants.java has been created.
+[info] /Users/vega/devroot/Wiab.pro/gen/flags/org/waveprotocol/box/clientflags/ClientFlags.java has been created.
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/searches/searches.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/contact/contacts.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/attachment/attachment.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/account-store.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/snapshot-store.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/contact-store.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/block-store.proto
+[error] org/waveprotocol/box/server/persistence/protos/block-store.proto:20:1: warning: Import org/waveprotocol/wave/model/raw/raw.proto is unused.
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/delta-store.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/block-index.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/search/search.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/profile/profiles.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/clientserver/rpc.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/clientserver/clientserver.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/target/proto-tmp/org/waveprotocol/wave/federation/federation_error.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/target/proto-tmp/org/waveprotocol/wave/federation/federation.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/model/raw/raw.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/protobuf/extensions.proto
+[info] Test run started
+[info] Test org.waveprotocol.wave.model.supplement.SimpleWantedEvaluationSetTest.testBasic started
+[error] Test org.waveprotocol.wave.model.supplement.SimpleWantedEvaluationSetTest.testBasic failed: null, took 0.004 sec
+[info] Test run finished: 1 failed, 0 ignored, 1 total, 0.006s
+[error] Failed: Total 1, Failed 1, Errors 0, Passed 0
+[error] Failed tests:
+[error] 	org.waveprotocol.wave.model.supplement.SimpleWantedEvaluationSetTest
+[error] (Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 10 s, completed 23 Aug 2025, 0:18:13

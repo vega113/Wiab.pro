@@ -1,0 +1,3379 @@
+[info] welcome to sbt 1.10.2 (Azul Systems, Inc. Java 17.0.12)
+[info] loading global plugins from /Users/vega/.sbt/1.0/plugins
+[info] loading settings for project wiab-pro-build from plugins.sbt ...
+[info] loading project definition from /Users/vega/devroot/Wiab.pro/project
+[info] loading settings for project wiab-pro from build.sbt ...
+[info] set current project to wiab-pro (in build file:/Users/vega/devroot/Wiab.pro/)
+[info]   [taskdef] Could not load definitions from resource emma_ant.properties. It could not be found.
+[info]      [echo] Logging to /Users/vega/devroot/Wiab.pro/build/logs/build_2025-08-22_23-45-08.log
+[info] BUILD SUCCESSFUL
+[info] Total time: 0 seconds
+[error] Note: /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/util/flags/ClientFlagsGenerator.java uses unchecked or unsafe operations.
+[error] Note: Recompile with -Xlint:unchecked for details.
+[info] /Users/vega/devroot/Wiab.pro/gen/flags/org/waveprotocol/box/clientflags/FlagConstants.java has been created.
+[info] /Users/vega/devroot/Wiab.pro/gen/flags/org/waveprotocol/box/clientflags/ClientFlags.java has been created.
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/searches/searches.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/contact/contacts.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/attachment/attachment.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/account-store.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/snapshot-store.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/contact-store.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/block-store.proto
+[error] org/waveprotocol/box/server/persistence/protos/block-store.proto:20:1: warning: Import org/waveprotocol/wave/model/raw/raw.proto is unused.
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/delta-store.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/server/persistence/protos/block-index.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/search/search.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/box/profile/profiles.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/clientserver/rpc.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/clientserver/clientserver.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/target/proto-tmp/org/waveprotocol/wave/federation/federation_error.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/target/proto-tmp/org/waveprotocol/wave/federation/federation.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/wave/model/raw/raw.proto
+[info] protoc --proto_path=/Users/vega/devroot/Wiab.pro/src --proto_path=/Users/vega/devroot/Wiab.pro/target/proto-tmp --java_out=/Users/vega/devroot/Wiab.pro/proto_src /Users/vega/devroot/Wiab.pro/src/org/waveprotocol/protobuf/extensions.proto
+[info] compiling 553 Java sources to /Users/vega/devroot/Wiab.pro/target/scala-3.3.4/test-classes ...
+[info] /Users/vega/devroot/Wiab.pro/test/org/waveprotocol/box/server/persistence/blocks/impl/RecorderTest.java: Some input files use or override a deprecated API.
+[info] /Users/vega/devroot/Wiab.pro/test/org/waveprotocol/box/server/persistence/blocks/impl/RecorderTest.java: Recompile with -Xlint:deprecation for details.
+[info] /Users/vega/devroot/Wiab.pro/test/org/waveprotocol/box/server/frontend/ClientFrontendImplTest.java: Some input files use unchecked or unsafe operations.
+[info] /Users/vega/devroot/Wiab.pro/test/org/waveprotocol/box/server/frontend/ClientFrontendImplTest.java: Recompile with -Xlint:unchecked for details.
+[warn] Could not determine source for class org.hamcrest.StringDescription
+[warn] Could not determine source for class org.hamcrest.BaseDescription
+[warn] Could not determine source for class org.hamcrest.internal.ArrayIterator
+[warn] Could not determine source for class org.hamcrest.internal.SelfDescribingValue
+[warn] Could not determine source for class org.hamcrest.Description$NullDescription
+[warn] Could not determine source for class org.hamcrest.internal.SelfDescribingValueIterator
+[warn] Could not determine source for class org.hamcrest.internal.ReflectiveTypeFinder
+[warn] Could not determine source for class org.hamcrest.Description
+[warn] Could not determine source for class org.hamcrest.TypeSafeMatcher
+[warn] Could not determine source for class org.hamcrest.Matcher
+[warn] Could not determine source for class org.hamcrest.SelfDescribing
+[warn] Could not determine source for class org.hamcrest.BaseMatcher
+[info] done compiling
+[error] Test org.waveprotocol.box.server.persistence.blocks.impl.FragmentTest.testFragmentFinishedOnBlockHightWater failed: java.lang.NullPointerException: Cannot invoke "java.util.concurrent.locks.ReentrantReadWriteLock$WriteLock.lock()" because the return value of "org.waveprotocol.box.server.persistence.blocks.Block.getWriteLock()" is null, took 0.014 sec
+[error]     at org.waveprotocol.box.server.persistence.blocks.impl.FragmentImpl.writeVersionNode(FragmentImpl.java:290)
+[error]     at org.waveprotocol.box.server.persistence.blocks.impl.FragmentTest.testFragmentFinishedOnBlockHightWater(FragmentTest.java:77)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.box.server.persistence.blocks.impl.FragmentTest.testFragmentFinishedOnBlockBecameLowWater failed: java.lang.NullPointerException: Cannot invoke "java.util.concurrent.locks.ReentrantReadWriteLock$WriteLock.lock()" because the return value of "org.waveprotocol.box.server.persistence.blocks.Block.getWriteLock()" is null, took 0.0 sec
+[error]     at org.waveprotocol.box.server.persistence.blocks.impl.FragmentImpl.writeVersionNode(FragmentImpl.java:290)
+[error]     at org.waveprotocol.box.server.persistence.blocks.impl.FragmentTest.testFragmentFinishedOnBlockBecameLowWater(FragmentTest.java:64)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+
+============================================
+IndexedDI@7ceaad8a[abcdefg]
+{__1; (( a="1"; (( b="2"; (( c="3"; )) a; )) c; )) b; }==========> Buffered@1873fddc[__1; __6; ]
+=======IndexedDI@7ceaad8a[abcdefg] --------- IndexedDI@5727917b[abcdefg]
+
+============================================
+IndexedDI@15b2ae0f[<q><r/></q>abcdefghijkl]
+{(( a="1"; __7; )) a; }==========> Buffered@475f0a3b[|| { "a": null -> "1" }; __7; || { "a" }; __9; ]
+=======IndexedDI@15b2ae0f[<?a "a"="1"?><q><r/></q>abc<?a "a"?>defghijkl] --------- IndexedDI@596de172[<?a "a"="1"?><q><r/></q>abc<?a "a"?>defghijkl]
+
+============================================
+IndexedDI@15b2ae0f[<?a "a"="1"?><q><r/></q>abc<?a "a"?>defghijkl]
+{<< p {}; (( a=null; >>; u@ {u=v}; s@ {v=u}; __1; )) a; }==========> Buffered@1d01c6ff[<< p {}; || { "a": null -> null }; >>; || { "a": "1" -> null }; u@ { u: null -> "v" }; r@ {} { v="u" }; __1; || { "a" }; __13; ]
+=======IndexedDI@15b2ae0f[<p/><q u="v"><r v="u"/><?a "a"="1"?></q>abc<?a "a"?>defghijkl] --------- IndexedDI@7a5fd9c1[<p/><q u="v"><r v="u"/><?a "a"="1"?></q>abc<?a "a"?>defghijkl]
+
+============================================
+IndexedDI@690a011b[<a>a</a>]
+{__1; --1; }==========> Buffered@3d9f60ea[__1; --"a"; __1; ]
+=======IndexedDI@690a011b[<a/>] --------- IndexedDI@6540bcf8[<a/>]
+
+============================================
+IndexedDI@6307c508[abcdefghijkl]
+{(( a="1"; __3; --3; __3; )) a; }==========> Buffered@2f31fcb2[|| { "a": null -> "1" }; __3; --"def"; __3; || { "a" }; __3; ]
+=======IndexedDI@6307c508[<?a "a"="1"?>abcghi<?a "a"?>jkl] --------- IndexedDI@7e179ad7[<?a "a"="1"?>abcghi<?a "a"?>jkl]
+
+============================================
+IndexedDI@1f0c9d01[abcdefghijkl]
+{__1; (( a="1"; __1; (( b="1"; __1; )) a; __1; (( c="1"; __1; )) c; __1; )) b; __1; (( c="1"; __1; )) c; }==========> Buffered@15ed122e[__1; || { "a": null -> "1" }; __1; || { "b": null -> "1" }; __1; || { "a" }; __1; || { "c": null -> "1" }; __1; || { "c" }; __1; || { "b" }; __1; || { "c": null -> "1" }; __1; || { "c" }; __4; ]
+=======IndexedDI@1f0c9d01[a<?a "a"="1"?>b<?a "b"="1"?>c<?a "a"?>d<?a "c"="1"?>e<?a "c"?>f<?a "b"?>g<?a "c"="1"?>h<?a "c"?>ijkl] --------- IndexedDI@1a04de2e[a<?a "a"="1"?>b<?a "b"="1"?>c<?a "a"?>d<?a "c"="1"?>e<?a "c"?>f<?a "b"?>g<?a "c"="1"?>h<?a "c"?>ijkl]
+
+============================================
+IndexedDI@293a1b74[abcdefg]
+{__1; (( a="2"; __1; (( a="3"; __1; )) a; }==========> Buffered@229418a2[__1; || { "a": null -> "2" }; __1; || { "a": null -> "3" }; __1; || { "a" }; __4; ]
+=======IndexedDI@293a1b74[a<?a "a"="2"?>b<?a "a"="3"?>c<?a "a"?>defg] --------- IndexedDI@5602dc1e[a<?a "a"="2"?>b<?a "a"="3"?>c<?a "a"?>defg]
+
+============================================
+IndexedDI@293a1b74[a<?a "a"="2"?>b<?a "a"="3"?>c<?a "a"?>defg]
+{__1; (( a="3"; __2; )) a; }==========> Buffered@4237418c[__1; || { "a": "2" -> "3" }; __1; || { "a" }; __1; __4; ]
+=======IndexedDI@293a1b74[a<?a "a"="3"?>bc<?a "a"?>defg] --------- IndexedDI@3b2f0305[a<?a "a"="3"?>bc<?a "a"?>defg]
+
+============================================
+IndexedDI@19208ac6[abcdef<q><r/></q>ghijkl]
+{__8; (( a="1"; __5; )) a; }==========> Buffered@14555d99[__8; || { "a": null -> "1" }; __5; || { "a" }; __3; ]
+=======IndexedDI@19208ac6[abcdef<q><r><?a "a"="1"?></r></q>ghi<?a "a"?>jkl] --------- IndexedDI@792fd1db[abcdef<q><r><?a "a"="1"?></r></q>ghi<?a "a"?>jkl]
+
+============================================
+IndexedDI@19208ac6[abcdef<q><r><?a "a"="1"?></r></q>ghi<?a "a"?>jkl]
+{(( a="1"; __7; u@ {u=v}; __3; )) a; }==========> Buffered@77a2205f[|| { "a": null -> "1" }; __7; u@ { u: null -> "v" }; || { "a": "1" -> "1" }; __3; || { "a" }; __5; ]
+=======IndexedDI@19208ac6[<?a "a"="1"?>abcdef<q><r u="v"/></q>ghi<?a "a"?>jkl] --------- IndexedDI@6a49e2d7[<?a "a"="1"?>abcdef<q><r u="v"/></q>ghi<?a "a"?>jkl]
+
+============================================
+IndexedDI@7abf0018[abcdefg]
+{__1; (( a="1"; ++"x"; (( a="2"; --1; __1; )) a; }==========> Buffered@5bf0ef7[__1; || { "a": null -> "1" }; ++"x"; --"b"; || { "a": null -> "2" }; __1; || { "a" }; __4; ]
+=======IndexedDI@7abf0018[a<?a "a"="1"?>x<?a "a"="2"?>c<?a "a"?>defg] --------- IndexedDI@23a8bc6f[a<?a "a"="1"?>x<?a "a"="2"?>c<?a "a"?>defg]
+
+============================================
+IndexedDI@5015adeb[abcdefg]
+{__1; (( a="2"; __1; )) a; }==========> Buffered@67c3fd9e[__1; || { "a": null -> "2" }; __1; || { "a" }; __5; ]
+=======IndexedDI@5015adeb[a<?a "a"="2"?>b<?a "a"?>cdefg] --------- IndexedDI@570f083c[a<?a "a"="2"?>b<?a "a"?>cdefg]
+
+============================================
+IndexedDI@5015adeb[a<?a "a"="2"?>b<?a "a"?>cdefg]
+{__1; (( a="1"; ++"x"; --1; )) a; }==========> Buffered@280e9f03[__1; || { "a": null -> "1" }; ++"x"; || { "a": "2" -> "1" }; --"b"; || { "a" }; __5; ]
+=======IndexedDI@5015adeb[a<?a "a"="1"?>x<?a "a"?>cdefg] --------- IndexedDI@5509151c[a<?a "a"="1"?>x<?a "a"?>cdefg]
+
+============================================
+IndexedDI@1fc2c2af[abcdefg]
+{__1; (( a="2"; __1; )) a; }==========> Buffered@61719a90[__1; || { "a": null -> "2" }; __1; || { "a" }; __5; ]
+=======IndexedDI@1fc2c2af[a<?a "a"="2"?>b<?a "a"?>cdefg] --------- IndexedDI@10699053[a<?a "a"="2"?>b<?a "a"?>cdefg]
+
+============================================
+IndexedDI@1fc2c2af[a<?a "a"="2"?>b<?a "a"?>cdefg]
+{__1; (( a="1"; ++"x"; )) a; --1; }==========> Buffered@1e4b468f[__1; || { "a": null -> "1" }; ++"x"; || { "a": "2" -> "1" }; --"b"; || { "a" }; __5; ]
+=======IndexedDI@1fc2c2af[a<?a "a"="1"?>x<?a "a"?>cdefg] --------- IndexedDI@17152853[a<?a "a"="1"?>x<?a "a"?>cdefg]
+
+============================================
+IndexedDI@4a5a751f[abcdefg]
+{(( a="1"; __7; )) a; }==========> Buffered@3f0cfece[|| { "a": null -> "1" }; __7; || { "a" }; ]
+=======IndexedDI@4a5a751f[<?a "a"="1"?>abcdefg<?a "a"?>] --------- IndexedDI@4e49f42f[<?a "a"="1"?>abcdefg<?a "a"?>]
+
+============================================
+IndexedDI@5a32a12[abcdefg]
+{__1; (( a="1"; ++"xyz"; (( a="1"; )) a; }==========> Buffered@65b3b8dd[__1; || { "a": null -> "1" }; ++"xyz"; || { "a" }; __6; ]
+=======IndexedDI@5a32a12[a<?a "a"="1"?>xyz<?a "a"?>bcdefg] --------- IndexedDI@64dde540[a<?a "a"="1"?>xyz<?a "a"?>bcdefg]
+
+============================================
+IndexedDI@3b92ff72[<a/>]
+{__1; (( a="1"; ++"x"; )) a; }==========> Buffered@2a6ba45c[__1; || { "a": null -> "1" }; ++"x"; || { "a" }; __1; ]
+=======IndexedDI@3b92ff72[<a><?a "a"="1"?>x<?a "a"?></a>] --------- IndexedDI@6920b945[<a><?a "a"="1"?>x<?a "a"?></a>]
+
+============================================
+IndexedDI@3b92ff72[<a><?a "a"="1"?>x<?a "a"?></a>]
+{__1; (( a="2"; __1; )) a; }==========> Buffered@411e2c0e[__1; || { "a": "1" -> "2" }; __1; || { "a" }; __1; ]
+=======IndexedDI@3b92ff72[<a><?a "a"="2"?>x<?a "a"?></a>] --------- IndexedDI@6ddb3230[<a><?a "a"="2"?>x<?a "a"?></a>]
+
+============================================
+IndexedDI@3b92ff72[<a><?a "a"="2"?>x<?a "a"?></a>]
+{__1; (( a="2"; ++"w"; )) a; (( b="1"; __1; (( a="3"; ++"y"; (( b="2"; ++"z"; )) a; )) b; }==========> Buffered@1ae53293[__1; || { "a": null -> "2" }; ++"w"; || { "a", "b": null -> "1" }; __1; || { "a": "2" -> "3" }; ++"y"; || { "b": null -> "2" }; ++"z"; || { "a", "b" }; __1; ]
+=======IndexedDI@3b92ff72[<a><?a "a"="2"?>w<?a "b"="1"?>x<?a "a"="3"?>y<?a "b"="2"?>z<?a "a" "b"?></a>] --------- IndexedDI@76634a1b[<a><?a "a"="2"?>w<?a "b"="1"?>x<?a "a"="3"?>y<?a "b"="2"?>z<?a "a" "b"?></a>]
+
+============================================
+IndexedDI@3b92ff72[<a><?a "a"="2"?>w<?a "b"="1"?>x<?a "a"="3"?>y<?a "b"="2"?>z<?a "a" "b"?></a>]
+{__1; --2; (( a="4"; __1; --1; )) a; }==========> Buffered@462d6685[__1; || { "a": "2" -> null, "b": null -> null }; --"w"; || { "b": "1" -> null }; --"x"; || { "b", "a": "3" -> "4" }; __1; || { "b": "2" -> "1" }; --"z"; || { "a", "b" }; __1; ]
+=======IndexedDI@3b92ff72[<a><?a "a"="4" "b"="1"?>y<?a "a" "b"?></a>] --------- IndexedDI@72d396c2[<a><?a "a"="4" "b"="1"?>y<?a "a" "b"?></a>]
+
+============================================
+IndexedDI@25b61117[abcdefg]
+{__1; (( a=null; __1; )) a; --1; (( a="1"; ++"x"; )) a; }==========> Buffered@7ff2a181[__1; || { "a": null -> null }; __1; --"c"; || { "a": null -> "1" }; ++"x"; || { "a" }; __4; ]
+=======IndexedDI@25b61117[ab<?a "a"="1"?>x<?a "a"?>defg] --------- IndexedDI@2a1effff[ab<?a "a"="1"?>x<?a "a"?>defg]
+
+============================================
+IndexedDI@112124d2[abcdefg]
+{__1; (( a="2"; __2; )) a; }==========> Buffered@3233c908[__1; || { "a": null -> "2" }; __2; || { "a" }; __4; ]
+=======IndexedDI@112124d2[a<?a "a"="2"?>bc<?a "a"?>defg] --------- IndexedDI@567fe5[a<?a "a"="2"?>bc<?a "a"?>defg]
+
+============================================
+IndexedDI@112124d2[a<?a "a"="2"?>bc<?a "a"?>defg]
+{__1; (( a=null; ++"x"; --1; __1; )) a; }==========> Buffered@1e3272c0[__1; || { "a": null -> null }; ++"x"; || { "a": "2" -> null }; --"b"; __1; || { "a" }; __4; ]
+=======IndexedDI@112124d2[axcdefg] --------- IndexedDI@62dd260[axcdefg]
+
+============================================
+IndexedDI@1411dfcc[abcdefg]
+{__1; (( a=null; __1; )) a; --1; (( a="1"; __1; )) a; }==========> Buffered@2112d6b4[__1; || { "a": null -> null }; __1; --"c"; || { "a": null -> "1" }; __1; || { "a" }; __3; ]
+=======IndexedDI@1411dfcc[ab<?a "a"="1"?>d<?a "a"?>efg] --------- IndexedDI@5a728c34[ab<?a "a"="1"?>d<?a "a"?>efg]
+[error] Test org.waveprotocol.box.server.rpc.UserRegistrationServletTest.testNullPasswordWorks failed: java.lang.reflect.InaccessibleObjectException: Unable to make private java.io.PrintWriter(java.nio.charset.Charset,java.io.File) throws java.io.FileNotFoundException accessible: module java.base does not "opens java.io" to unnamed module @54e2870a, took 0.035 sec
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:354)
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:297)
+[error]     at java.lang.reflect.Constructor.checkCanSetAccessible(Constructor.java:189)
+[error]     at java.lang.reflect.Constructor.setAccessible(Constructor.java:182)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.setConstructorsAccessible(ClassImposterizer.java:76)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:61)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:56)
+[error]     at org.mockito.internal.creation.CglibMockMaker.createMock(CglibMockMaker.java:23)
+[error]     at org.mockito.internal.util.MockUtil.createMock(MockUtil.java:26)
+[error]     at org.mockito.internal.MockitoCore.mock(MockitoCore.java:51)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1243)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1120)
+[error]     at org.waveprotocol.box.server.rpc.UserRegistrationServletTest.attemptToRegister(UserRegistrationServletTest.java:140)
+[error]     at org.waveprotocol.box.server.rpc.UserRegistrationServletTest.testNullPasswordWorks(UserRegistrationServletTest.java:120)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.box.server.rpc.UserRegistrationServletTest.testRegisterNewUserEnabled failed: java.lang.reflect.InaccessibleObjectException: Unable to make private java.io.PrintWriter(java.nio.charset.Charset,java.io.File) throws java.io.FileNotFoundException accessible: module java.base does not "opens java.io" to unnamed module @54e2870a, took 0.0 sec
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:354)
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:297)
+[error]     at java.lang.reflect.Constructor.checkCanSetAccessible(Constructor.java:189)
+[error]     at java.lang.reflect.Constructor.setAccessible(Constructor.java:182)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.setConstructorsAccessible(ClassImposterizer.java:76)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:61)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:56)
+[error]     at org.mockito.internal.creation.CglibMockMaker.createMock(CglibMockMaker.java:23)
+[error]     at org.mockito.internal.util.MockUtil.createMock(MockUtil.java:26)
+[error]     at org.mockito.internal.MockitoCore.mock(MockitoCore.java:51)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1243)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1120)
+[error]     at org.waveprotocol.box.server.rpc.UserRegistrationServletTest.attemptToRegister(UserRegistrationServletTest.java:140)
+[error]     at org.waveprotocol.box.server.rpc.UserRegistrationServletTest.testRegisterNewUserEnabled(UserRegistrationServletTest.java:70)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.box.server.rpc.UserRegistrationServletTest.testUsernameTrimmed failed: java.lang.reflect.InaccessibleObjectException: Unable to make private java.io.PrintWriter(java.nio.charset.Charset,java.io.File) throws java.io.FileNotFoundException accessible: module java.base does not "opens java.io" to unnamed module @54e2870a, took 0.001 sec
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:354)
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:297)
+[error]     at java.lang.reflect.Constructor.checkCanSetAccessible(Constructor.java:189)
+[error]     at java.lang.reflect.Constructor.setAccessible(Constructor.java:182)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.setConstructorsAccessible(ClassImposterizer.java:76)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:61)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:56)
+[error]     at org.mockito.internal.creation.CglibMockMaker.createMock(CglibMockMaker.java:23)
+[error]     at org.mockito.internal.util.MockUtil.createMock(MockUtil.java:26)
+[error]     at org.mockito.internal.MockitoCore.mock(MockitoCore.java:51)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1243)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1120)
+[error]     at org.waveprotocol.box.server.rpc.UserRegistrationServletTest.attemptToRegister(UserRegistrationServletTest.java:140)
+[error]     at org.waveprotocol.box.server.rpc.UserRegistrationServletTest.testUsernameTrimmed(UserRegistrationServletTest.java:113)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.box.server.rpc.UserRegistrationServletTest.testDomainInsertedAutomatically failed: java.lang.reflect.InaccessibleObjectException: Unable to make private java.io.PrintWriter(java.nio.charset.Charset,java.io.File) throws java.io.FileNotFoundException accessible: module java.base does not "opens java.io" to unnamed module @54e2870a, took 0.0 sec
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:354)
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:297)
+[error]     at java.lang.reflect.Constructor.checkCanSetAccessible(Constructor.java:189)
+[error]     at java.lang.reflect.Constructor.setAccessible(Constructor.java:182)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.setConstructorsAccessible(ClassImposterizer.java:76)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:61)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:56)
+[error]     at org.mockito.internal.creation.CglibMockMaker.createMock(CglibMockMaker.java:23)
+[error]     at org.mockito.internal.util.MockUtil.createMock(MockUtil.java:26)
+[error]     at org.mockito.internal.MockitoCore.mock(MockitoCore.java:51)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1243)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1120)
+[error]     at org.waveprotocol.box.server.rpc.UserRegistrationServletTest.attemptToRegister(UserRegistrationServletTest.java:140)
+[error]     at org.waveprotocol.box.server.rpc.UserRegistrationServletTest.testDomainInsertedAutomatically(UserRegistrationServletTest.java:90)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.box.server.rpc.UserRegistrationServletTest.testRegisterUserAtForeignDomainThrowsError failed: java.lang.reflect.InaccessibleObjectException: Unable to make private java.io.PrintWriter(java.nio.charset.Charset,java.io.File) throws java.io.FileNotFoundException accessible: module java.base does not "opens java.io" to unnamed module @54e2870a, took 0.001 sec
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:354)
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:297)
+[error]     at java.lang.reflect.Constructor.checkCanSetAccessible(Constructor.java:189)
+[error]     at java.lang.reflect.Constructor.setAccessible(Constructor.java:182)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.setConstructorsAccessible(ClassImposterizer.java:76)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:61)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:56)
+[error]     at org.mockito.internal.creation.CglibMockMaker.createMock(CglibMockMaker.java:23)
+[error]     at org.mockito.internal.util.MockUtil.createMock(MockUtil.java:26)
+[error]     at org.mockito.internal.MockitoCore.mock(MockitoCore.java:51)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1243)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1120)
+[error]     at org.waveprotocol.box.server.rpc.UserRegistrationServletTest.attemptToRegister(UserRegistrationServletTest.java:140)
+[error]     at org.waveprotocol.box.server.rpc.UserRegistrationServletTest.testRegisterUserAtForeignDomainThrowsError(UserRegistrationServletTest.java:106)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.box.server.rpc.UserRegistrationServletTest.testRegisterExistingUserThrowsError failed: java.lang.reflect.InaccessibleObjectException: Unable to make private java.io.PrintWriter(java.nio.charset.Charset,java.io.File) throws java.io.FileNotFoundException accessible: module java.base does not "opens java.io" to unnamed module @54e2870a, took 0.001 sec
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:354)
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:297)
+[error]     at java.lang.reflect.Constructor.checkCanSetAccessible(Constructor.java:189)
+[error]     at java.lang.reflect.Constructor.setAccessible(Constructor.java:182)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.setConstructorsAccessible(ClassImposterizer.java:76)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:61)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:56)
+[error]     at org.mockito.internal.creation.CglibMockMaker.createMock(CglibMockMaker.java:23)
+[error]     at org.mockito.internal.util.MockUtil.createMock(MockUtil.java:26)
+[error]     at org.mockito.internal.MockitoCore.mock(MockitoCore.java:51)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1243)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1120)
+[error]     at org.waveprotocol.box.server.rpc.UserRegistrationServletTest.attemptToRegister(UserRegistrationServletTest.java:140)
+[error]     at org.waveprotocol.box.server.rpc.UserRegistrationServletTest.testRegisterExistingUserThrowsError(UserRegistrationServletTest.java:97)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.box.server.rpc.UserRegistrationServletTest.testRegisterNewUserDisabled failed: java.lang.reflect.InaccessibleObjectException: Unable to make private java.io.PrintWriter(java.nio.charset.Charset,java.io.File) throws java.io.FileNotFoundException accessible: module java.base does not "opens java.io" to unnamed module @54e2870a, took 0.0 sec
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:354)
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:297)
+[error]     at java.lang.reflect.Constructor.checkCanSetAccessible(Constructor.java:189)
+[error]     at java.lang.reflect.Constructor.setAccessible(Constructor.java:182)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.setConstructorsAccessible(ClassImposterizer.java:76)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:61)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:56)
+[error]     at org.mockito.internal.creation.CglibMockMaker.createMock(CglibMockMaker.java:23)
+[error]     at org.mockito.internal.util.MockUtil.createMock(MockUtil.java:26)
+[error]     at org.mockito.internal.MockitoCore.mock(MockitoCore.java:51)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1243)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1120)
+[error]     at org.waveprotocol.box.server.rpc.UserRegistrationServletTest.attemptToRegister(UserRegistrationServletTest.java:140)
+[error]     at org.waveprotocol.box.server.rpc.UserRegistrationServletTest.testRegisterNewUserDisabled(UserRegistrationServletTest.java:81)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+0.01 ms per verification
+[error] Test org.waveprotocol.wave.model.supplement.WaveletBasedSupplementTest.testCopySnapshotDoesNotCauseWrites failed: org.waveprotocol.wave.model.operation.OperationRuntimeException: DocumentOperationSink constructed by DocumentOperationSinkFactory generated an OperationException when attempting to apply {__1; << all {v=-1}; >>; }, took 0.002 sec
+[error]     at org.waveprotocol.wave.model.wave.data.impl.PluggableMutableDocument$BasicSequencer.consume(PluggableMutableDocument.java:129)
+[error]     at org.waveprotocol.wave.model.wave.data.impl.PluggableMutableDocument$BasicSequencer.consume(PluggableMutableDocument.java:97)
+[error]     at org.waveprotocol.wave.model.document.MutableDocumentImpl.consume(MutableDocumentImpl.java:93)
+[error]     at org.waveprotocol.wave.model.document.MutableDocumentImpl.createElement(MutableDocumentImpl.java:489)
+[error]     at org.waveprotocol.wave.model.document.MutableDocumentImpl.createChildElement(MutableDocumentImpl.java:476)
+[error]     at org.waveprotocol.wave.model.document.util.MutableDocumentProxy.createChildElement(MutableDocumentProxy.java:158)
+[error]     at org.waveprotocol.wave.model.adt.docbased.DocumentBasedMonotonicValue.createEntry(DocumentBasedMonotonicValue.java:170)
+[error]     at org.waveprotocol.wave.model.adt.docbased.DocumentBasedMonotonicValue.set(DocumentBasedMonotonicValue.java:138)
+[error]     at org.waveprotocol.wave.model.supplement.DocumentBasedWaveletLookState.clearWaveletLookState(DocumentBasedWaveletLookState.java:134)
+[error]     at org.waveprotocol.wave.model.supplement.WaveletLookStateCollection.clearWaveletLookState(WaveletLookStateCollection.java:204)
+[error]     at org.waveprotocol.wave.model.supplement.WaveletBasedSupplement.clearWaveletLookState(WaveletBasedSupplement.java:470)
+[error]     at org.waveprotocol.wave.model.supplement.SupplementImpl.markWaveletAsRead(SupplementImpl.java:233)
+[error]     at org.waveprotocol.wave.model.supplement.SupplementedWaveImpl.markAsRead(SupplementedWaveImpl.java:306)
+[error]     at org.waveprotocol.wave.model.supplement.WaveletBasedSupplementTest.testCopySnapshotDoesNotCauseWrites(WaveletBasedSupplementTest.java:89)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Caused by: org.waveprotocol.wave.model.operation.OperationException: Validation failure: ViolationCollector[1: schema violation: type all does not permit attribute v with value -1 at original document position 1 / resulting document position 1]
+[error]     at org.waveprotocol.wave.model.document.indexed.IndexedDocumentImpl.maybeThrowOperationExceptionFor(IndexedDocumentImpl.java:421)
+[error]     at org.waveprotocol.wave.model.document.indexed.IndexedDocumentImpl.consumeAndReturnInvertible(IndexedDocumentImpl.java:402)
+[error]     at org.waveprotocol.wave.model.document.indexed.IndexedDocumentImpl.consumeAndReturnInvertible(IndexedDocumentImpl.java:394)
+[error]     at org.waveprotocol.wave.model.wave.data.impl.PluggableMutableDocument$BasicSequencer.consume(PluggableMutableDocument.java:124)
+[error]     ... 43 more
+[error] Test org.waveprotocol.box.server.rpc.SignOutServletTest.testServletWorksWhenSessionIsMissing failed: java.lang.reflect.InaccessibleObjectException: Unable to make private java.io.PrintWriter(java.nio.charset.Charset,java.io.File) throws java.io.FileNotFoundException accessible: module java.base does not "opens java.io" to unnamed module @54e2870a, took 0.001 sec
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:354)
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:297)
+[error]     at java.lang.reflect.Constructor.checkCanSetAccessible(Constructor.java:189)
+[error]     at java.lang.reflect.Constructor.setAccessible(Constructor.java:182)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.setConstructorsAccessible(ClassImposterizer.java:76)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:61)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:56)
+[error]     at org.mockito.internal.creation.CglibMockMaker.createMock(CglibMockMaker.java:23)
+[error]     at org.mockito.internal.util.MockUtil.createMock(MockUtil.java:26)
+[error]     at org.mockito.internal.MockitoCore.mock(MockitoCore.java:51)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1243)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1120)
+[error]     at org.waveprotocol.box.server.rpc.SignOutServletTest.setUp(SignOutServletTest.java:57)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:140)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.box.server.rpc.SignOutServletTest.testServletRedirects failed: java.lang.reflect.InaccessibleObjectException: Unable to make private java.io.PrintWriter(java.nio.charset.Charset,java.io.File) throws java.io.FileNotFoundException accessible: module java.base does not "opens java.io" to unnamed module @54e2870a, took 0.0 sec
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:354)
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:297)
+[error]     at java.lang.reflect.Constructor.checkCanSetAccessible(Constructor.java:189)
+[error]     at java.lang.reflect.Constructor.setAccessible(Constructor.java:182)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.setConstructorsAccessible(ClassImposterizer.java:76)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:61)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:56)
+[error]     at org.mockito.internal.creation.CglibMockMaker.createMock(CglibMockMaker.java:23)
+[error]     at org.mockito.internal.util.MockUtil.createMock(MockUtil.java:26)
+[error]     at org.mockito.internal.MockitoCore.mock(MockitoCore.java:51)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1243)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1120)
+[error]     at org.waveprotocol.box.server.rpc.SignOutServletTest.setUp(SignOutServletTest.java:57)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:140)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.box.server.rpc.SignOutServletTest.testServletDoesNotRedirectToRemoteUrl failed: java.lang.reflect.InaccessibleObjectException: Unable to make private java.io.PrintWriter(java.nio.charset.Charset,java.io.File) throws java.io.FileNotFoundException accessible: module java.base does not "opens java.io" to unnamed module @54e2870a, took 0.0 sec
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:354)
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:297)
+[error]     at java.lang.reflect.Constructor.checkCanSetAccessible(Constructor.java:189)
+[error]     at java.lang.reflect.Constructor.setAccessible(Constructor.java:182)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.setConstructorsAccessible(ClassImposterizer.java:76)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:61)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:56)
+[error]     at org.mockito.internal.creation.CglibMockMaker.createMock(CglibMockMaker.java:23)
+[error]     at org.mockito.internal.util.MockUtil.createMock(MockUtil.java:26)
+[error]     at org.mockito.internal.MockitoCore.mock(MockitoCore.java:51)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1243)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1120)
+[error]     at org.waveprotocol.box.server.rpc.SignOutServletTest.setUp(SignOutServletTest.java:57)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:140)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.box.server.rpc.SignOutServletTest.testUserSignedOut failed: java.lang.reflect.InaccessibleObjectException: Unable to make private java.io.PrintWriter(java.nio.charset.Charset,java.io.File) throws java.io.FileNotFoundException accessible: module java.base does not "opens java.io" to unnamed module @54e2870a, took 0.0 sec
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:354)
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:297)
+[error]     at java.lang.reflect.Constructor.checkCanSetAccessible(Constructor.java:189)
+[error]     at java.lang.reflect.Constructor.setAccessible(Constructor.java:182)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.setConstructorsAccessible(ClassImposterizer.java:76)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:61)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:56)
+[error]     at org.mockito.internal.creation.CglibMockMaker.createMock(CglibMockMaker.java:23)
+[error]     at org.mockito.internal.util.MockUtil.createMock(MockUtil.java:26)
+[error]     at org.mockito.internal.MockitoCore.mock(MockitoCore.java:51)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1243)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1120)
+[error]     at org.waveprotocol.box.server.rpc.SignOutServletTest.setUp(SignOutServletTest.java:57)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:140)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+TESTING testOperationInversion
+Iteration: 0
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 1
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 2
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 3
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 4
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 5
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 6
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 7
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 8
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 9
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 10
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 11
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 12
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 13
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 14
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 15
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 16
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 17
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 18
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 19
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 20
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 21
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 22
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 23
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 24
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 25
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 26
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 27
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 28
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 29
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 30
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 31
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 32
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 33
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 34
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 35
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 36
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 37
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 38
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 39
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 40
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 41
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 42
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 43
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 44
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 45
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 46
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 47
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 48
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+Iteration: 49
+X 0
+X 1
+X 2
+X 3
+X 4
+X 5
+X 6
+X 7
+X 8
+X 9
+X 10
+X 11
+X 12
+X 13
+X 14
+X 15
+X 16
+X 17
+X 18
+X 19
+TESTING testDataOperationEquivalence
+Iteration: 0
+Iteration: 1
+Iteration: 2
+Iteration: 3
+Iteration: 4
+Iteration: 5
+Iteration: 6
+Iteration: 7
+Iteration: 8
+Iteration: 9
+Iteration: 10
+Iteration: 11
+Iteration: 12
+Iteration: 13
+Iteration: 14
+Iteration: 15
+Iteration: 16
+Iteration: 17
+Iteration: 18
+Iteration: 19
+Iteration: 20
+Iteration: 21
+Iteration: 22
+Iteration: 23
+Iteration: 24
+Iteration: 25
+Iteration: 26
+Iteration: 27
+Iteration: 28
+Iteration: 29
+Iteration: 30
+Iteration: 31
+Iteration: 32
+Iteration: 33
+Iteration: 34
+Iteration: 35
+Iteration: 36
+Iteration: 37
+Iteration: 38
+Iteration: 39
+Iteration: 40
+Iteration: 41
+Iteration: 42
+Iteration: 43
+Iteration: 44
+Iteration: 45
+Iteration: 46
+Iteration: 47
+Iteration: 48
+Iteration: 49
+TESTING testCompositionOnInitialState
+Iteration: 0
+Iteration: 1
+Iteration: 2
+Iteration: 3
+Iteration: 4
+Iteration: 5
+Iteration: 6
+Iteration: 7
+Iteration: 8
+Iteration: 9
+Iteration: 10
+Iteration: 11
+Iteration: 12
+Iteration: 13
+Iteration: 14
+Iteration: 15
+Iteration: 16
+Iteration: 17
+Iteration: 18
+Iteration: 19
+Iteration: 20
+Iteration: 21
+Iteration: 22
+Iteration: 23
+Iteration: 24
+Iteration: 25
+Iteration: 26
+Iteration: 27
+Iteration: 28
+Iteration: 29
+Iteration: 30
+Iteration: 31
+Iteration: 32
+Iteration: 33
+Iteration: 34
+Iteration: 35
+Iteration: 36
+Iteration: 37
+Iteration: 38
+Iteration: 39
+Iteration: 40
+Iteration: 41
+Iteration: 42
+Iteration: 43
+Iteration: 44
+Iteration: 45
+Iteration: 46
+Iteration: 47
+Iteration: 48
+Iteration: 49
+TESTING testCompositionAssociativity
+Iteration: 0
+Iteration: 1
+Iteration: 2
+Iteration: 3
+Iteration: 4
+Iteration: 5
+Iteration: 6
+Iteration: 7
+Iteration: 8
+Iteration: 9
+Iteration: 10
+Iteration: 11
+Iteration: 12
+Iteration: 13
+Iteration: 14
+Iteration: 15
+Iteration: 16
+Iteration: 17
+Iteration: 18
+Iteration: 19
+Iteration: 20
+Iteration: 21
+Iteration: 22
+Iteration: 23
+Iteration: 24
+Iteration: 25
+Iteration: 26
+Iteration: 27
+Iteration: 28
+Iteration: 29
+Iteration: 30
+Iteration: 31
+Iteration: 32
+Iteration: 33
+Iteration: 34
+Iteration: 35
+Iteration: 36
+Iteration: 37
+Iteration: 38
+Iteration: 39
+Iteration: 40
+Iteration: 41
+Iteration: 42
+Iteration: 43
+Iteration: 44
+Iteration: 45
+Iteration: 46
+Iteration: 47
+Iteration: 48
+Iteration: 49
+TESTING testSimpleComposition
+Iteration: 0
+Iteration: 1
+Iteration: 2
+Iteration: 3
+Iteration: 4
+Iteration: 5
+Iteration: 6
+Iteration: 7
+Iteration: 8
+Iteration: 9
+Iteration: 10
+Iteration: 11
+Iteration: 12
+Iteration: 13
+Iteration: 14
+Iteration: 15
+Iteration: 16
+Iteration: 17
+Iteration: 18
+Iteration: 19
+Iteration: 20
+Iteration: 21
+Iteration: 22
+Iteration: 23
+Iteration: 24
+Iteration: 25
+Iteration: 26
+Iteration: 27
+Iteration: 28
+Iteration: 29
+Iteration: 30
+Iteration: 31
+Iteration: 32
+Iteration: 33
+Iteration: 34
+Iteration: 35
+Iteration: 36
+Iteration: 37
+Iteration: 38
+Iteration: 39
+Iteration: 40
+Iteration: 41
+Iteration: 42
+Iteration: 43
+Iteration: 44
+Iteration: 45
+Iteration: 46
+Iteration: 47
+Iteration: 48
+Iteration: 49
+TESTING testTransformDiamondProperty
+Iteration: 0
+Iteration: 1
+Iteration: 2
+Iteration: 3
+Iteration: 4
+Iteration: 5
+Iteration: 6
+Iteration: 7
+Iteration: 8
+Iteration: 9
+Iteration: 10
+Iteration: 11
+Iteration: 12
+Iteration: 13
+Iteration: 14
+Iteration: 15
+Iteration: 16
+Iteration: 17
+Iteration: 18
+Iteration: 19
+Iteration: 20
+Iteration: 21
+Iteration: 22
+Iteration: 23
+Iteration: 24
+Iteration: 25
+Iteration: 26
+Iteration: 27
+Iteration: 28
+Iteration: 29
+Iteration: 30
+Iteration: 31
+Iteration: 32
+Iteration: 33
+Iteration: 34
+Iteration: 35
+Iteration: 36
+Iteration: 37
+Iteration: 38
+Iteration: 39
+Iteration: 40
+Iteration: 41
+Iteration: 42
+Iteration: 43
+Iteration: 44
+Iteration: 45
+Iteration: 46
+Iteration: 47
+Iteration: 48
+Iteration: 49
+[error] Test org.waveprotocol.wave.federation.xmpp.XmppDiscoTest.testDiscoItemsFallback failed: expected:<...id="disco-info" to="[wave.]other.com" from="wav...> but was:<...id="disco-info" to="[]other.com" from="wav...>, took 0.025 sec
+[error] Test org.waveprotocol.wave.federation.xmpp.XmppDiscoTest.testDiscoInfoResultPubsubAndWave failed: expected:<...id="disco-info" to="[wave].other.com" from="wa...> but was:<...id="disco-info" to="[pubsub].other.com" from="wa...>, took 0.003 sec
+[error] Test org.waveprotocol.wave.federation.xmpp.XmppDiscoTest.testDiscoInfoResultPubsub failed: expected:<...id="disco-info" to="[wave].other.com" from="wa...> but was:<...id="disco-info" to="[pubsub].other.com" from="wa...>, took 0.001 sec
+TESTING testDataOperationEquivalence
+Iteration: 0
+Iteration: 1
+Iteration: 2
+Iteration: 3
+Iteration: 4
+Iteration: 5
+Iteration: 6
+Iteration: 7
+Iteration: 8
+Iteration: 9
+Iteration: 10
+Iteration: 11
+Iteration: 12
+Iteration: 13
+Iteration: 14
+Iteration: 15
+Iteration: 16
+Iteration: 17
+Iteration: 18
+Iteration: 19
+Iteration: 20
+Iteration: 21
+Iteration: 22
+Iteration: 23
+Iteration: 24
+Iteration: 25
+Iteration: 26
+Iteration: 27
+Iteration: 28
+Iteration: 29
+Iteration: 30
+Iteration: 31
+Iteration: 32
+Iteration: 33
+Iteration: 34
+Iteration: 35
+Iteration: 36
+Iteration: 37
+Iteration: 38
+Iteration: 39
+Iteration: 40
+Iteration: 41
+Iteration: 42
+Iteration: 43
+Iteration: 44
+Iteration: 45
+Iteration: 46
+Iteration: 47
+Iteration: 48
+Iteration: 49
+Iteration: 50
+Iteration: 51
+Iteration: 52
+Iteration: 53
+Iteration: 54
+Iteration: 55
+Iteration: 56
+Iteration: 57
+Iteration: 58
+Iteration: 59
+Iteration: 60
+Iteration: 61
+Iteration: 62
+Iteration: 63
+Iteration: 64
+Iteration: 65
+Iteration: 66
+Iteration: 67
+Iteration: 68
+Iteration: 69
+Iteration: 70
+Iteration: 71
+Iteration: 72
+Iteration: 73
+Iteration: 74
+Iteration: 75
+Iteration: 76
+Iteration: 77
+Iteration: 78
+Iteration: 79
+Iteration: 80
+Iteration: 81
+Iteration: 82
+Iteration: 83
+Iteration: 84
+Iteration: 85
+Iteration: 86
+Iteration: 87
+Iteration: 88
+Iteration: 89
+Iteration: 90
+Iteration: 91
+Iteration: 92
+Iteration: 93
+Iteration: 94
+Iteration: 95
+Iteration: 96
+Iteration: 97
+Iteration: 98
+Iteration: 99
+TESTING testCompositionOnInitialState
+Iteration: 0
+Iteration: 1
+Iteration: 2
+Iteration: 3
+Iteration: 4
+Iteration: 5
+Iteration: 6
+Iteration: 7
+Iteration: 8
+Iteration: 9
+Iteration: 10
+Iteration: 11
+Iteration: 12
+Iteration: 13
+Iteration: 14
+Iteration: 15
+Iteration: 16
+Iteration: 17
+Iteration: 18
+Iteration: 19
+Iteration: 20
+Iteration: 21
+Iteration: 22
+Iteration: 23
+Iteration: 24
+Iteration: 25
+Iteration: 26
+Iteration: 27
+Iteration: 28
+Iteration: 29
+Iteration: 30
+Iteration: 31
+Iteration: 32
+Iteration: 33
+Iteration: 34
+Iteration: 35
+Iteration: 36
+Iteration: 37
+Iteration: 38
+Iteration: 39
+Iteration: 40
+Iteration: 41
+Iteration: 42
+Iteration: 43
+Iteration: 44
+Iteration: 45
+Iteration: 46
+Iteration: 47
+Iteration: 48
+Iteration: 49
+Iteration: 50
+Iteration: 51
+Iteration: 52
+Iteration: 53
+Iteration: 54
+Iteration: 55
+Iteration: 56
+Iteration: 57
+Iteration: 58
+Iteration: 59
+Iteration: 60
+Iteration: 61
+Iteration: 62
+Iteration: 63
+Iteration: 64
+Iteration: 65
+Iteration: 66
+Iteration: 67
+Iteration: 68
+Iteration: 69
+Iteration: 70
+Iteration: 71
+Iteration: 72
+Iteration: 73
+Iteration: 74
+Iteration: 75
+Iteration: 76
+Iteration: 77
+Iteration: 78
+Iteration: 79
+Iteration: 80
+Iteration: 81
+Iteration: 82
+Iteration: 83
+Iteration: 84
+Iteration: 85
+Iteration: 86
+Iteration: 87
+Iteration: 88
+Iteration: 89
+Iteration: 90
+Iteration: 91
+Iteration: 92
+Iteration: 93
+Iteration: 94
+Iteration: 95
+Iteration: 96
+Iteration: 97
+Iteration: 98
+Iteration: 99
+TESTING testCompositionAssociativity
+Iteration: 0
+Iteration: 1
+Iteration: 2
+Iteration: 3
+Iteration: 4
+Iteration: 5
+Iteration: 6
+Iteration: 7
+Iteration: 8
+Iteration: 9
+Iteration: 10
+Iteration: 11
+Iteration: 12
+Iteration: 13
+Iteration: 14
+Iteration: 15
+Iteration: 16
+Iteration: 17
+Iteration: 18
+Iteration: 19
+Iteration: 20
+Iteration: 21
+Iteration: 22
+Iteration: 23
+Iteration: 24
+Iteration: 25
+Iteration: 26
+Iteration: 27
+Iteration: 28
+Iteration: 29
+Iteration: 30
+Iteration: 31
+Iteration: 32
+Iteration: 33
+Iteration: 34
+Iteration: 35
+Iteration: 36
+Iteration: 37
+Iteration: 38
+Iteration: 39
+Iteration: 40
+Iteration: 41
+Iteration: 42
+Iteration: 43
+Iteration: 44
+Iteration: 45
+Iteration: 46
+Iteration: 47
+Iteration: 48
+Iteration: 49
+Iteration: 50
+Iteration: 51
+Iteration: 52
+Iteration: 53
+Iteration: 54
+Iteration: 55
+Iteration: 56
+Iteration: 57
+Iteration: 58
+Iteration: 59
+Iteration: 60
+Iteration: 61
+Iteration: 62
+Iteration: 63
+Iteration: 64
+Iteration: 65
+Iteration: 66
+Iteration: 67
+Iteration: 68
+Iteration: 69
+Iteration: 70
+Iteration: 71
+Iteration: 72
+Iteration: 73
+Iteration: 74
+Iteration: 75
+Iteration: 76
+Iteration: 77
+Iteration: 78
+Iteration: 79
+Iteration: 80
+Iteration: 81
+Iteration: 82
+Iteration: 83
+Iteration: 84
+Iteration: 85
+Iteration: 86
+Iteration: 87
+Iteration: 88
+Iteration: 89
+Iteration: 90
+Iteration: 91
+Iteration: 92
+Iteration: 93
+Iteration: 94
+Iteration: 95
+Iteration: 96
+Iteration: 97
+Iteration: 98
+Iteration: 99
+TESTING testSimpleComposition
+Iteration: 0
+Iteration: 1
+Iteration: 2
+Iteration: 3
+Iteration: 4
+Iteration: 5
+Iteration: 6
+Iteration: 7
+Iteration: 8
+Iteration: 9
+Iteration: 10
+Iteration: 11
+Iteration: 12
+Iteration: 13
+Iteration: 14
+Iteration: 15
+Iteration: 16
+Iteration: 17
+Iteration: 18
+Iteration: 19
+Iteration: 20
+Iteration: 21
+Iteration: 22
+Iteration: 23
+Iteration: 24
+Iteration: 25
+Iteration: 26
+Iteration: 27
+Iteration: 28
+Iteration: 29
+Iteration: 30
+Iteration: 31
+Iteration: 32
+Iteration: 33
+Iteration: 34
+Iteration: 35
+Iteration: 36
+Iteration: 37
+Iteration: 38
+Iteration: 39
+Iteration: 40
+Iteration: 41
+Iteration: 42
+Iteration: 43
+Iteration: 44
+Iteration: 45
+Iteration: 46
+Iteration: 47
+Iteration: 48
+Iteration: 49
+Iteration: 50
+Iteration: 51
+Iteration: 52
+Iteration: 53
+Iteration: 54
+Iteration: 55
+Iteration: 56
+Iteration: 57
+Iteration: 58
+Iteration: 59
+Iteration: 60
+Iteration: 61
+Iteration: 62
+Iteration: 63
+Iteration: 64
+Iteration: 65
+Iteration: 66
+Iteration: 67
+Iteration: 68
+Iteration: 69
+Iteration: 70
+Iteration: 71
+Iteration: 72
+Iteration: 73
+Iteration: 74
+Iteration: 75
+Iteration: 76
+Iteration: 77
+Iteration: 78
+Iteration: 79
+Iteration: 80
+Iteration: 81
+Iteration: 82
+Iteration: 83
+Iteration: 84
+Iteration: 85
+Iteration: 86
+Iteration: 87
+Iteration: 88
+Iteration: 89
+Iteration: 90
+Iteration: 91
+Iteration: 92
+Iteration: 93
+Iteration: 94
+Iteration: 95
+Iteration: 96
+Iteration: 97
+Iteration: 98
+Iteration: 99
+TESTING testTransformDiamondProperty
+Iteration: 0
+Iteration: 1
+Iteration: 2
+Iteration: 3
+Iteration: 4
+Iteration: 5
+Iteration: 6
+Iteration: 7
+Iteration: 8
+Iteration: 9
+Iteration: 10
+Iteration: 11
+Iteration: 12
+Iteration: 13
+Iteration: 14
+Iteration: 15
+Iteration: 16
+Iteration: 17
+Iteration: 18
+Iteration: 19
+Iteration: 20
+Iteration: 21
+Iteration: 22
+Iteration: 23
+Iteration: 24
+Iteration: 25
+Iteration: 26
+Iteration: 27
+Iteration: 28
+Iteration: 29
+Iteration: 30
+Iteration: 31
+Iteration: 32
+Iteration: 33
+Iteration: 34
+Iteration: 35
+Iteration: 36
+Iteration: 37
+Iteration: 38
+Iteration: 39
+Iteration: 40
+Iteration: 41
+Iteration: 42
+Iteration: 43
+Iteration: 44
+Iteration: 45
+Iteration: 46
+Iteration: 47
+Iteration: 48
+Iteration: 49
+Iteration: 50
+Iteration: 51
+Iteration: 52
+Iteration: 53
+Iteration: 54
+Iteration: 55
+Iteration: 56
+Iteration: 57
+Iteration: 58
+Iteration: 59
+Iteration: 60
+Iteration: 61
+Iteration: 62
+Iteration: 63
+Iteration: 64
+Iteration: 65
+Iteration: 66
+Iteration: 67
+Iteration: 68
+Iteration: 69
+Iteration: 70
+Iteration: 71
+Iteration: 72
+Iteration: 73
+Iteration: 74
+Iteration: 75
+Iteration: 76
+Iteration: 77
+Iteration: 78
+Iteration: 79
+Iteration: 80
+Iteration: 81
+Iteration: 82
+Iteration: 83
+Iteration: 84
+Iteration: 85
+Iteration: 86
+Iteration: 87
+Iteration: 88
+Iteration: 89
+Iteration: 90
+Iteration: 91
+Iteration: 92
+Iteration: 93
+Iteration: 94
+Iteration: 95
+Iteration: 96
+Iteration: 97
+Iteration: 98
+Iteration: 99
+Line(<line t="li" listyle="decimal"></line>, 1) indent:0                    1  (0)
+.Line(<line t="li" i="1" listyle="decimal"></line>, 1) indent:1                    1  (1)
+Line(<line t="li" listyle="decimal"></line>, 2) indent:0                    2  (2)
+Line(<line></line>, -1) indent:0                    -1  (3)
+Line(<line></line>, -1) indent:0                    -1  (4)
+Line(<line></line>, -1) indent:0                    -1  (5)
+Line(<line></line>, -1) indent:0                    -1  (6)
+Line(<line></line>, -1) indent:0                    -1  (7)
+Line(<line></line>, -1) indent:0                    -1  (8)
+Line(<line></line>, -1) indent:0                    -1  (9)
+Line(<line t="li" listyle="decimal"></line>, 1) indent:0                    1  (0)
+Line(<line t="li" listyle="decimal"></line>, 2) indent:0                    2  (1)
+Line(<line t="li" listyle="decimal"></line>, 3) indent:0                    3  (2)
+Line(<line></line>, -1) indent:0                    -1  (3)
+Line(<line></line>, -1) indent:0                    -1  (4)
+Line(<line></line>, -1) indent:0                    -1  (5)
+Line(<line></line>, -1) indent:0                    -1  (6)
+Line(<line></line>, -1) indent:0                    -1  (7)
+Line(<line></line>, -1) indent:0                    -1  (8)
+Line(<line></line>, -1) indent:0                    -1  (9)
+[error] Test org.waveprotocol.wave.concurrencycontrol.channel.ViewChannelImplTest.testOnConnectedCalledAfterAllWaveletsIsOpened failed: expected:<[WaveletId example.com/waveletId_1]> but was:<[WaveletId example.com/waveletId_2]>, took 0.0 sec
+[error] Test org.waveprotocol.box.server.rpc.AuthenticationServletTest.testInvalidUsernameReturns403 failed: java.lang.reflect.InaccessibleObjectException: Unable to make private java.io.PrintWriter(java.nio.charset.Charset,java.io.File) throws java.io.FileNotFoundException accessible: module java.base does not "opens java.io" to unnamed module @54e2870a, took 0.001 sec
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:354)
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:297)
+[error]     at java.lang.reflect.Constructor.checkCanSetAccessible(Constructor.java:189)
+[error]     at java.lang.reflect.Constructor.setAccessible(Constructor.java:182)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.setConstructorsAccessible(ClassImposterizer.java:76)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:61)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:56)
+[error]     at org.mockito.internal.creation.CglibMockMaker.createMock(CglibMockMaker.java:23)
+[error]     at org.mockito.internal.util.MockUtil.createMock(MockUtil.java:26)
+[error]     at org.mockito.internal.MockitoCore.mock(MockitoCore.java:51)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1243)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1120)
+[error]     at org.waveprotocol.box.server.rpc.AuthenticationServletTest.attemptLogin(AuthenticationServletTest.java:169)
+[error]     at org.waveprotocol.box.server.rpc.AuthenticationServletTest.testInvalidUsernameReturns403(AuthenticationServletTest.java:146)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.box.server.rpc.AuthenticationServletTest.testUserWithNoDomainGetsDomainAutomaticallyAdded failed: java.lang.reflect.InaccessibleObjectException: Unable to make private java.io.PrintWriter(java.nio.charset.Charset,java.io.File) throws java.io.FileNotFoundException accessible: module java.base does not "opens java.io" to unnamed module @54e2870a, took 0.0 sec
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:354)
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:297)
+[error]     at java.lang.reflect.Constructor.checkCanSetAccessible(Constructor.java:189)
+[error]     at java.lang.reflect.Constructor.setAccessible(Constructor.java:182)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.setConstructorsAccessible(ClassImposterizer.java:76)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:61)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:56)
+[error]     at org.mockito.internal.creation.CglibMockMaker.createMock(CglibMockMaker.java:23)
+[error]     at org.mockito.internal.util.MockUtil.createMock(MockUtil.java:26)
+[error]     at org.mockito.internal.MockitoCore.mock(MockitoCore.java:51)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1243)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1120)
+[error]     at org.waveprotocol.box.server.rpc.AuthenticationServletTest.attemptLogin(AuthenticationServletTest.java:169)
+[error]     at org.waveprotocol.box.server.rpc.AuthenticationServletTest.testUserWithNoDomainGetsDomainAutomaticallyAdded(AuthenticationServletTest.java:119)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.box.server.rpc.AuthenticationServletTest.testValidLoginWorks failed: java.lang.reflect.InaccessibleObjectException: Unable to make private java.io.PrintWriter(java.nio.charset.Charset,java.io.File) throws java.io.FileNotFoundException accessible: module java.base does not "opens java.io" to unnamed module @54e2870a, took 0.001 sec
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:354)
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:297)
+[error]     at java.lang.reflect.Constructor.checkCanSetAccessible(Constructor.java:189)
+[error]     at java.lang.reflect.Constructor.setAccessible(Constructor.java:182)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.setConstructorsAccessible(ClassImposterizer.java:76)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:61)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:56)
+[error]     at org.mockito.internal.creation.CglibMockMaker.createMock(CglibMockMaker.java:23)
+[error]     at org.mockito.internal.util.MockUtil.createMock(MockUtil.java:26)
+[error]     at org.mockito.internal.MockitoCore.mock(MockitoCore.java:51)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1243)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1120)
+[error]     at org.waveprotocol.box.server.rpc.AuthenticationServletTest.attemptLogin(AuthenticationServletTest.java:169)
+[error]     at org.waveprotocol.box.server.rpc.AuthenticationServletTest.testValidLoginWorks(AuthenticationServletTest.java:114)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.box.server.rpc.AuthenticationServletTest.testGetReturnsSomething failed: java.lang.reflect.InaccessibleObjectException: Unable to make private java.io.PrintWriter(java.nio.charset.Charset,java.io.File) throws java.io.FileNotFoundException accessible: module java.base does not "opens java.io" to unnamed module @54e2870a, took 0.0 sec
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:354)
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:297)
+[error]     at java.lang.reflect.Constructor.checkCanSetAccessible(Constructor.java:189)
+[error]     at java.lang.reflect.Constructor.setAccessible(Constructor.java:182)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.setConstructorsAccessible(ClassImposterizer.java:76)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:61)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:56)
+[error]     at org.mockito.internal.creation.CglibMockMaker.createMock(CglibMockMaker.java:23)
+[error]     at org.mockito.internal.util.MockUtil.createMock(MockUtil.java:26)
+[error]     at org.mockito.internal.MockitoCore.mock(MockitoCore.java:51)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1243)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1120)
+[error]     at org.waveprotocol.box.server.rpc.AuthenticationServletTest.testGetReturnsSomething(AuthenticationServletTest.java:93)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.box.server.rpc.AuthenticationServletTest.testIncorrectPasswordReturns403 failed: java.lang.reflect.InaccessibleObjectException: Unable to make private java.io.PrintWriter(java.nio.charset.Charset,java.io.File) throws java.io.FileNotFoundException accessible: module java.base does not "opens java.io" to unnamed module @54e2870a, took 0.0 sec
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:354)
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:297)
+[error]     at java.lang.reflect.Constructor.checkCanSetAccessible(Constructor.java:189)
+[error]     at java.lang.reflect.Constructor.setAccessible(Constructor.java:182)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.setConstructorsAccessible(ClassImposterizer.java:76)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:61)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:56)
+[error]     at org.mockito.internal.creation.CglibMockMaker.createMock(CglibMockMaker.java:23)
+[error]     at org.mockito.internal.util.MockUtil.createMock(MockUtil.java:26)
+[error]     at org.mockito.internal.MockitoCore.mock(MockitoCore.java:51)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1243)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1120)
+[error]     at org.waveprotocol.box.server.rpc.AuthenticationServletTest.attemptLogin(AuthenticationServletTest.java:169)
+[error]     at org.waveprotocol.box.server.rpc.AuthenticationServletTest.testIncorrectPasswordReturns403(AuthenticationServletTest.java:139)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.box.server.rpc.AuthenticationServletTest.testLoginDoesNotRedirectToRemoteSite failed: java.lang.reflect.InaccessibleObjectException: Unable to make private java.io.PrintWriter(java.nio.charset.Charset,java.io.File) throws java.io.FileNotFoundException accessible: module java.base does not "opens java.io" to unnamed module @54e2870a, took 0.001 sec
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:354)
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:297)
+[error]     at java.lang.reflect.Constructor.checkCanSetAccessible(Constructor.java:189)
+[error]     at java.lang.reflect.Constructor.setAccessible(Constructor.java:182)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.setConstructorsAccessible(ClassImposterizer.java:76)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:61)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:56)
+[error]     at org.mockito.internal.creation.CglibMockMaker.createMock(CglibMockMaker.java:23)
+[error]     at org.mockito.internal.util.MockUtil.createMock(MockUtil.java:26)
+[error]     at org.mockito.internal.MockitoCore.mock(MockitoCore.java:51)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1243)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1120)
+[error]     at org.waveprotocol.box.server.rpc.AuthenticationServletTest.attemptLogin(AuthenticationServletTest.java:169)
+[error]     at org.waveprotocol.box.server.rpc.AuthenticationServletTest.testLoginDoesNotRedirectToRemoteSite(AuthenticationServletTest.java:133)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.box.server.rpc.AuthenticationServletTest.testLoginRedirects failed: java.lang.reflect.InaccessibleObjectException: Unable to make private java.io.PrintWriter(java.nio.charset.Charset,java.io.File) throws java.io.FileNotFoundException accessible: module java.base does not "opens java.io" to unnamed module @54e2870a, took 0.0 sec
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:354)
+[error]     at java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:297)
+[error]     at java.lang.reflect.Constructor.checkCanSetAccessible(Constructor.java:189)
+[error]     at java.lang.reflect.Constructor.setAccessible(Constructor.java:182)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.setConstructorsAccessible(ClassImposterizer.java:76)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:61)
+[error]     at org.mockito.internal.creation.jmock.ClassImposterizer.imposterise(ClassImposterizer.java:56)
+[error]     at org.mockito.internal.creation.CglibMockMaker.createMock(CglibMockMaker.java:23)
+[error]     at org.mockito.internal.util.MockUtil.createMock(MockUtil.java:26)
+[error]     at org.mockito.internal.MockitoCore.mock(MockitoCore.java:51)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1243)
+[error]     at org.mockito.Mockito.mock(Mockito.java:1120)
+[error]     at org.waveprotocol.box.server.rpc.AuthenticationServletTest.attemptLogin(AuthenticationServletTest.java:169)
+[error]     at org.waveprotocol.box.server.rpc.AuthenticationServletTest.testLoginRedirects(AuthenticationServletTest.java:126)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.box.server.persistence.blocks.impl.SegmentTest.testFinishOfFragmentChangesItsRange failed: java.lang.NullPointerException: null, took 0.001 sec
+[error]     at com.google.common.base.Preconditions.checkNotNull(Preconditions.java:213)
+[error]     at com.google.common.collect.Cut$AboveValue.<init>(Cut.java:301)
+[error]     at com.google.common.collect.Cut.aboveValue(Cut.java:296)
+[error]     at com.google.common.collect.Range.closed(Range.java:177)
+[error]     at org.waveprotocol.box.server.persistence.blocks.impl.SegmentImpl.addFragment(SegmentImpl.java:334)
+[error]     at org.waveprotocol.box.server.persistence.blocks.impl.SegmentImpl.registryFragment(SegmentImpl.java:177)
+[error]     at org.waveprotocol.box.server.persistence.blocks.impl.SegmentTest.testFinishOfFragmentChangesItsRange(SegmentTest.java:71)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.box.server.persistence.blocks.impl.SegmentTest.testFragmentRegistrationAndSearchByRange failed: java.lang.NullPointerException: null, took 0.0 sec
+[error]     at com.google.common.base.Preconditions.checkNotNull(Preconditions.java:213)
+[error]     at com.google.common.collect.Cut$AboveValue.<init>(Cut.java:301)
+[error]     at com.google.common.collect.Cut.aboveValue(Cut.java:296)
+[error]     at com.google.common.collect.Range.closed(Range.java:177)
+[error]     at org.waveprotocol.box.server.persistence.blocks.impl.SegmentImpl.addFragment(SegmentImpl.java:334)
+[error]     at org.waveprotocol.box.server.persistence.blocks.impl.SegmentImpl.registryFragment(SegmentImpl.java:177)
+[error]     at org.waveprotocol.box.server.persistence.blocks.impl.SegmentTest.testFragmentRegistrationAndSearchByRange(SegmentTest.java:51)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+0.17 ms per signature
+{"messageType":"OpenWaveletChannelRequest","sequenceNumber":5,"message":{"1":"example.com!w+test/example.com!qwe","2":[],"3":[{"1":123.0,"2":""},{"1":456.0,"2":""},{"1":789.0,"2":""}]}}
+{"messageType":"OpenWaveletChannelRequest","sequenceNumber":5,"message":{"1":"example.com!w+test/example.com!qwe","2":[],"3":[]}}
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema10 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.001 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.readSchema(SchemaFactoryTest.java:910)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema10(SchemaFactoryTest.java:520)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema11 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.readSchema(SchemaFactoryTest.java:910)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema11(SchemaFactoryTest.java:539)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema12 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.readSchema(SchemaFactoryTest.java:910)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema12(SchemaFactoryTest.java:576)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema13 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.readSchema(SchemaFactoryTest.java:910)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema13(SchemaFactoryTest.java:596)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema14 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.001 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.readSchema(SchemaFactoryTest.java:910)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema14(SchemaFactoryTest.java:608)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema15 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.readSchema(SchemaFactoryTest.java:910)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema15(SchemaFactoryTest.java:632)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema16 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.readSchema(SchemaFactoryTest.java:910)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema16(SchemaFactoryTest.java:657)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema1 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.001 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.checkInvalidSchemaExceptionIsThrown(SchemaFactoryTest.java:918)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema1(SchemaFactoryTest.java:686)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema2 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.checkInvalidSchemaExceptionIsThrown(SchemaFactoryTest.java:918)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema2(SchemaFactoryTest.java:693)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema3 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.checkInvalidSchemaExceptionIsThrown(SchemaFactoryTest.java:918)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema3(SchemaFactoryTest.java:700)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema4 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.001 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.checkInvalidSchemaExceptionIsThrown(SchemaFactoryTest.java:918)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema4(SchemaFactoryTest.java:707)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema5 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.001 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.checkInvalidSchemaExceptionIsThrown(SchemaFactoryTest.java:918)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema5(SchemaFactoryTest.java:714)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema6 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.checkInvalidSchemaExceptionIsThrown(SchemaFactoryTest.java:918)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema6(SchemaFactoryTest.java:721)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema7 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.checkInvalidSchemaExceptionIsThrown(SchemaFactoryTest.java:918)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema7(SchemaFactoryTest.java:728)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema8 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.001 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.checkInvalidSchemaExceptionIsThrown(SchemaFactoryTest.java:918)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema8(SchemaFactoryTest.java:735)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema9 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.checkInvalidSchemaExceptionIsThrown(SchemaFactoryTest.java:918)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema9(SchemaFactoryTest.java:742)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema10 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.001 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.checkInvalidSchemaExceptionIsThrown(SchemaFactoryTest.java:918)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema10(SchemaFactoryTest.java:749)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema11 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.checkInvalidSchemaExceptionIsThrown(SchemaFactoryTest.java:918)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema11(SchemaFactoryTest.java:756)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema12 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.checkInvalidSchemaExceptionIsThrown(SchemaFactoryTest.java:918)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema12(SchemaFactoryTest.java:763)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema13 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.001 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.checkInvalidSchemaExceptionIsThrown(SchemaFactoryTest.java:918)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema13(SchemaFactoryTest.java:770)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema14 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.checkInvalidSchemaExceptionIsThrown(SchemaFactoryTest.java:918)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema14(SchemaFactoryTest.java:777)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema15 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.checkInvalidSchemaExceptionIsThrown(SchemaFactoryTest.java:918)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema15(SchemaFactoryTest.java:784)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema16 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.001 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.checkInvalidSchemaExceptionIsThrown(SchemaFactoryTest.java:918)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema16(SchemaFactoryTest.java:791)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema17 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.checkInvalidSchemaExceptionIsThrown(SchemaFactoryTest.java:918)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema17(SchemaFactoryTest.java:798)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema18 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.checkInvalidSchemaExceptionIsThrown(SchemaFactoryTest.java:918)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema18(SchemaFactoryTest.java:805)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema19 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.001 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.checkInvalidSchemaExceptionIsThrown(SchemaFactoryTest.java:918)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema19(SchemaFactoryTest.java:812)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema21 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.checkInvalidSchemaExceptionIsThrown(SchemaFactoryTest.java:918)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema21(SchemaFactoryTest.java:827)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema22 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.checkInvalidSchemaExceptionIsThrown(SchemaFactoryTest.java:918)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema22(SchemaFactoryTest.java:834)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema23 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.001 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.checkInvalidSchemaExceptionIsThrown(SchemaFactoryTest.java:918)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema23(SchemaFactoryTest.java:841)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema24 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.checkInvalidSchemaExceptionIsThrown(SchemaFactoryTest.java:918)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema24(SchemaFactoryTest.java:848)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema1 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.readSchema(SchemaFactoryTest.java:910)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema1(SchemaFactoryTest.java:62)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema2 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.001 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.readSchema(SchemaFactoryTest.java:910)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema2(SchemaFactoryTest.java:104)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema3 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.readSchema(SchemaFactoryTest.java:910)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema3(SchemaFactoryTest.java:304)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema4 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.001 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.readSchema(SchemaFactoryTest.java:910)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema4(SchemaFactoryTest.java:325)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema5 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.readSchema(SchemaFactoryTest.java:910)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema5(SchemaFactoryTest.java:363)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema6 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.readSchema(SchemaFactoryTest.java:910)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema6(SchemaFactoryTest.java:410)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema7 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.readSchema(SchemaFactoryTest.java:910)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema7(SchemaFactoryTest.java:476)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema8 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.readSchema(SchemaFactoryTest.java:910)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema8(SchemaFactoryTest.java:489)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema9 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.001 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.readSchema(SchemaFactoryTest.java:910)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testGoodSchema9(SchemaFactoryTest.java:502)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+[error] Test org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema120 failed: java.lang.IllegalArgumentException: InputStream cannot be null, took 0.0 sec
+[error]     at javax.xml.parsers.SAXParser.parse(SAXParser.java:193)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parse(DocInitializationParser.java:159)
+[error]     at org.waveprotocol.wave.model.experimental.schema.DocInitializationParser.parseNonCharacterData(DocInitializationParser.java:152)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.checkInvalidSchemaExceptionIsThrown(SchemaFactoryTest.java:918)
+[error]     at org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest.testBadSchema120(SchemaFactoryTest.java:819)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[error]     at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[error]     at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[error]     at java.lang.reflect.Method.invoke(Method.java:569)
+[error]     at junit.framework.TestCase.runTest(TestCase.java:177)
+[error]     at junit.framework.TestCase.runBare(TestCase.java:142)
+[error]     at junit.framework.TestResult$1.protect(TestResult.java:122)
+[error]     at junit.framework.TestResult.runProtected(TestResult.java:142)
+[error]     at junit.framework.TestResult.run(TestResult.java:125)
+[error]     at junit.framework.TestCase.run(TestCase.java:130)
+[error]     at junit.framework.TestSuite.runTest(TestSuite.java:241)
+[error]     at junit.framework.TestSuite.run(TestSuite.java:236)
+[error]     ...
+36311 ops per ms
+expected ' at position 8 in "hello"= "world" 
+
+[error] Test org.waveprotocol.wave.model.supplement.SimpleWantedEvaluationSetTest.testBasic failed: null, took 0.0 sec
+[error] Failed: Total 2124, Failed 68, Errors 0, Passed 2056
+[error] Failed tests:
+[error] 	org.waveprotocol.box.server.persistence.blocks.impl.FragmentTest
+[error] 	org.waveprotocol.box.server.rpc.UserRegistrationServletTest
+[error] 	org.waveprotocol.wave.model.supplement.WaveletBasedSupplementTest
+[error] 	org.waveprotocol.box.server.rpc.SignOutServletTest
+[error] 	org.waveprotocol.wave.federation.xmpp.XmppDiscoTest
+[error] 	org.waveprotocol.wave.concurrencycontrol.channel.ViewChannelImplTest
+[error] 	org.waveprotocol.box.server.rpc.AuthenticationServletTest
+[error] 	org.waveprotocol.box.server.persistence.blocks.impl.SegmentTest
+[error] 	org.waveprotocol.wave.model.experimental.schema.SchemaFactoryTest
+[error] 	org.waveprotocol.wave.model.supplement.SimpleWantedEvaluationSetTest
+[error] (Test / test) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 21 s, completed 22 Aug 2025, 23:45:29
