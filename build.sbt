@@ -61,15 +61,22 @@ Compile / javaOptions ++= {
 // assembly / assemblyJarName := s"${name.value}-server-${version.value}.jar"
 
 // Optional: When moving to managed dependencies, uncomment and pin versions
-// libraryDependencies ++= Seq(
-//   "org.eclipse.jetty" % "jetty-server"        % "9.4.x",
-//   "org.eclipse.jetty" % "jetty-servlet"       % "9.4.x",
-//   "org.eclipse.jetty" % "jetty-webapp"        % "9.4.x",
-//   "org.eclipse.jetty.websocket" % "websocket-server"  % "9.4.x",
-//   "org.eclipse.jetty.websocket" % "websocket-servlet" % "9.4.x",
-//   // javax servlet api for Jetty 9.4 line
-//   "javax.servlet" % "javax.servlet-api" % "3.1.0"
-// )
+libraryDependencies ++= Seq(
+  // Test stack: run JUnit tests via sbt
+  "junit" % "junit" % "4.13.2" % Test,
+  "com.novocode" % "junit-interface" % "0.11" % Test
+)
+
+// Test JVM flags (Guice/cglib on JDK 17, enable assertions)
+Test / javaOptions ++= Seq(
+  "-ea",
+  "--add-opens", "java.base/java.lang=ALL-UNNAMED"
+)
+
+// Keep tests deterministic and similar to Ant: exclude GWT, large, and MongoDB tests
+Test / testOptions += Tests.Filter { name =>
+  name.endsWith("Test") && !name.endsWith("GwtTest") && !name.endsWith("LargeTest") && !name.contains(".mongodb.")
+}
 
 // -----------------------------
 // Codegen tasks (Phase 2, minimal)

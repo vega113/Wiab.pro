@@ -231,7 +231,7 @@ Deliverable: GWT client compiles with Java 17 and is served by the upgraded serv
 3) Add `sbt-assembly`; run `server` main; verify it binds to configured addresses and serves static `war/` content.
 4) Wrap protoc as an SBT task (choose plugin approach) and run proto generation into `src_managed`. Keep using protobuf 2.x for compatibility.
 5) Wrap PST and GXP generation as SBT tasks; ensure a full `sbt compile` is self-contained.
-6) Bridge existing Ant test selection into SBT as `testBackend` for offline JUnit (before adopting `junit-interface`).
+6) Adopt managed JUnit in SBT (`sbt test`) and mirror Ant’s exclusions; keep an Ant-backed `testBackend` as an offline fallback.
 6) Replace Jetty 9.2 jars with 9.4.x Maven dependencies; adapt minor code if needed; drop Socket.IO/Flash.
 7) Plan GWT upgrade path (2.10/2.11) and create a separate `webclient` SBT module.
 

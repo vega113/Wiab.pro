@@ -43,15 +43,14 @@ Quick setup (macOS Apple Silicon)
 
 ## Backend tests
 
-- Preferred (offline, via Ant): `sbt testBackend`
-  - Requirements:
-    - Ant installed (used to invoke the legacy JUnit runner).
-    - JUnit jar present under `third_party/test/junit/` (e.g. `junit-4.13.2.jar`). Hamcrest is already vendored under `third_party/test/hamcrest/`.
-  - Behavior: runs the same selection as Ant target `test` (excludes GWT and large tests; includes in-memory and file persistence tests).
+- Default (managed via SBT): `sbt test`
+  - SBT downloads JUnit and the SBT JUnit interface automatically.
+  - We mirror Ant’s selection by excluding GWT, Large, and MongoDB tests by name/package.
+  - Add `-v` for more logging: `sbt -v test`.
 
-- Optional (managed deps via SBT):
-  - Set `WIAB_USE_MANAGED_TEST_DEPS=true` then run `sbt test`.
-  - This enables managed Test dependencies for JUnit and the SBT JUnit interface; requires network or populated caches.
+- Fallback offline: `sbt testBackend`
+  - Requires Ant and a local JUnit jar in `third_party/test/junit/`.
+  - Uses the legacy Ant runner (same exclusions as Ant’s `test` target).
 
 ## Notes
 
