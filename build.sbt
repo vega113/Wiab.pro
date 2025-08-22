@@ -44,6 +44,18 @@ fork := true
 // Server entrypoint
 Compile / mainClass := Some("org.waveprotocol.box.server.ServerMain")
 
+// Default runtime options for `sbt run`
+Compile / javaOptions ++= {
+  val base = baseDirectory.value
+  Seq(
+    s"-Dwave.server.config=${(base / "server.config").getAbsolutePath}",
+    s"-Djava.util.logging.config.file=${(base / "wiab-logging.conf").getAbsolutePath}",
+    s"-Djava.security.auth.login.config=${(base / "jaas.config").getAbsolutePath}",
+    "-Dorg.eclipse.jetty.LEVEL=INFO",
+    "--add-opens", "java.base/java.lang=ALL-UNNAMED"
+  )
+}
+
 // Assembly settings (Phase 1 placeholder): enable when migrating off unmanaged jars
 // assembly / mainClass := (Compile / mainClass).value
 // assembly / assemblyJarName := s"${name.value}-server-${version.value}.jar"
@@ -69,6 +81,8 @@ lazy val generateProtos = taskKey[Unit]("Generate Java from .proto/.protodevel u
 lazy val generatePstMessages = taskKey[Unit]("Generate PST DTO sources into gen/messages")
 lazy val generateGxp = taskKey[Unit]("Generate GXP sources into gen/gxp via Ant")
 lazy val generateFlags = taskKey[Unit]("Generate ClientFlags and FlagConstants into gen/flags")
+lazy val prepareServerConfig = taskKey[Unit]("Generate server.config from server-config.xml when missing")
+lazy val testBackend = taskKey[Unit]("Run backend unit tests via Ant (excludes GWT/large/mongodb)")
 
 def runCmd(log: Logger)(cmd: Seq[String], cwd: File): Unit = {
   val code = Process(cmd, cwd).!(ProcessLogger(s => log.info(s), e => log.error(e)))
@@ -238,6 +252,39 @@ ThisBuild / generateGxp := {
   }
 }
 
+ThisBuild / prepareServerConfig := {
+  val log = streams.value.log
+  val base = baseDirectory.value
+  val conf = base / "server.config"
+  if (conf.exists()) {
+    log.info("server.config exists; skipping generation")
+  } else {
+    val antCheck = Process(Seq("bash","-lc","command -v ant >/dev/null 2>&1; echo $?"), base).!!.trim
+    if (antCheck != "0") {
+      sys.error("Ant not found. Please install Ant or manually create server.config (see server.config.example)")
+    } else {
+      val code = Process(Seq("ant", "-q", "-f", "server-config.xml", "server-config"), base)
+        .!(ProcessLogger(s => log.info(s), e => log.error(e)))
+      if (code != 0) sys.error("Failed to generate server.config via Ant")
+    }
+  }
+}
+
+ThisBuild / testBackend := {
+  val log = streams.value.log
+  val base = baseDirectory.value
+  // Ensure junit jar exists in vendored test libs to run Ant-based tests offline
+  val junitDir = base / "third_party" / "test" / "junit"
+  val junitJars = (junitDir * "*.jar").get
+  if (junitJars.isEmpty) {
+    sys.error(s"JUnit jar not found under ${junitDir}. Place e.g. junit-4.13.2.jar there (and hamcrest is already vendored) or enable managed Test deps.")
+  }
+  val antCheck = Process(Seq("bash","-lc","command -v ant >/dev/null 2>&1; echo $?"), base).!!.trim
+  if (antCheck != "0") sys.error("Ant not found; please install Ant to run tests via Ant.")
+  val code = Process(Seq("ant", "-q", "test"), base).!(ProcessLogger(s => log.info(s), e => log.error(e)))
+  if (code != 0) sys.error("Ant test run failed")
+}
+
 ThisBuild / generateFlags := {
   val log = streams.value.log
   val base = baseDirectory.value
@@ -284,3 +331,6 @@ Compile / compile := (Compile / compile)
   .dependsOn(generateFlags)
   .dependsOn(generateGxp)
   .value
+
+// Ensure `run` has a config in place
+Compile / run := (Compile / run).dependsOn(prepareServerConfig).evaluated

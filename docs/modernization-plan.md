@@ -83,7 +83,7 @@ This document summarizes the current state of the Wiab.pro codebase (a fork of A
   - Running GWT compilation (will break on JDK 17 with current jars).
   - Regenerating proto/gxp/pst code (we consume existing generated sources where possible; otherwise, we gate features).
 
-Deliverable: `sbt compile` succeeds on Java 17; `sbt server/run` starts Jetty and serves basic endpoints (without a fully functional GWT client yet).
+Deliverable: `sbt compile` succeeds on Java 17; `sbt run` starts Jetty and serves basic endpoints (without a fully functional GWT client yet).
 
 ### Phase 2 – Make Codegen Reproducible in SBT
 
@@ -94,10 +94,10 @@ Deliverable: `sbt compile` succeeds on Java 17; `sbt server/run` starts Jetty an
     2) Use `protoc-jar` + a thin SBT task to invoke Java code generation directly.
   - In either case, standardize sources under `src/main/proto` (move from `src/.../*.proto` to canonical proto roots and fix imports), or maintain current layout with `PB.protoSources` pointing to existing locations.
 - PST DTO generator:
-  - Keep PST (protobuf-stringtemplate) temporarily by invoking the existing generator class from SBT (a `runMain`-style codegen task after protos compile), outputting to `target/scala-*/src_managed/dto`.
+  - Keep PST (protobuf-stringtemplate) temporarily by invoking the existing generator class from SBT (a `runMain`-style codegen task after protos compile), outputting to `gen/messages`.
   - Long term: replace PST-generated DTOs with Jackson/Jackson-MR or manual serializers; or generate modern JSON DTOs from proto descriptors.
 - GXP template generation:
-  - Wrap GXP invocation as an SBT task (Java main from `gxp-0.2.4-beta.jar`), output to `src_managed/gxp`.
+  - Wrap GXP invocation as an SBT task (Java main from `gxp-0.2.4-beta.jar`), output to `gen/gxp`.
   - Long term: replace GXP with a maintained templating engine (Pebble, Thymeleaf, Mustache) or server-side rendering via a modern stack.
 
 Deliverable: `sbt compile` generates protos, PST DTOs, and GXP sources without external prerequisites.
@@ -231,6 +231,7 @@ Deliverable: GWT client compiles with Java 17 and is served by the upgraded serv
 3) Add `sbt-assembly`; run `server` main; verify it binds to configured addresses and serves static `war/` content.
 4) Wrap protoc as an SBT task (choose plugin approach) and run proto generation into `src_managed`. Keep using protobuf 2.x for compatibility.
 5) Wrap PST and GXP generation as SBT tasks; ensure a full `sbt compile` is self-contained.
+6) Bridge existing Ant test selection into SBT as `testBackend` for offline JUnit (before adopting `junit-interface`).
 6) Replace Jetty 9.2 jars with 9.4.x Maven dependencies; adapt minor code if needed; drop Socket.IO/Flash.
 7) Plan GWT upgrade path (2.10/2.11) and create a separate `webclient` SBT module.
 
@@ -252,7 +253,7 @@ Deliverable: GWT client compiles with Java 17 and is served by the upgraded serv
 ## What “Done” Looks Like for Phase 1
 
 - `sbt compile` passes on Java 17 with unmanaged jars.
-- `sbt server/run` starts the server and serves `/` and basic endpoints; static assets render (even if the GWT client is not yet compiled).
+- `sbt run` starts the server and serves `/` and basic endpoints; static assets render (even if the GWT client is not yet compiled).
 - No manual `protoc` or Ant needed for the server to start.
 
 ## Open Questions / Inputs Needed

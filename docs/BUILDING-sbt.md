@@ -30,14 +30,28 @@ Quick setup (macOS Apple Silicon)
   - `sbt compile`
 
 - Run the server (from repo root):
-  - Ensure `server.config` exists (copy from `server.config.example` and edit as needed).
-  - `sbt run`
-  - Optional JVM flags (example):
-    - `sbt 'runMain org.waveprotocol.box.server.ServerMain'`
-    - Or edit `javaOptions` in `build.sbt` to include logging or config paths.
+  - First-time setup: `sbt prepareServerConfig` (generates `server.config` via Ant with localhost defaults)
+  - Then: `sbt run`
+  - Defaults in `build.sbt` set:
+    - `-Dwave.server.config=server.config`
+    - `-Djava.util.logging.config.file=wiab-logging.conf`
+    - `-Djava.security.auth.login.config=jaas.config`
+  - To override: `sbt "set Compile / javaOptions += \"-Dwave.server.config=/path/to/server.config\"" run`
 
 - Package fat JAR (later):
   - After we switch to managed dependencies, enable `sbt-assembly` in `project/plugins.sbt` and set `assembly` settings in `build.sbt`.
+
+## Backend tests
+
+- Preferred (offline, via Ant): `sbt testBackend`
+  - Requirements:
+    - Ant installed (used to invoke the legacy JUnit runner).
+    - JUnit jar present under `third_party/test/junit/` (e.g. `junit-4.13.2.jar`). Hamcrest is already vendored under `third_party/test/hamcrest/`.
+  - Behavior: runs the same selection as Ant target `test` (excludes GWT and large tests; includes in-memory and file persistence tests).
+
+- Optional (managed deps via SBT):
+  - Set `WIAB_USE_MANAGED_TEST_DEPS=true` then run `sbt test`.
+  - This enables managed Test dependencies for JUnit and the SBT JUnit interface; requires network or populated caches.
 
 ## Notes
 
