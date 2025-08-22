@@ -7,22 +7,33 @@ ThisBuild / version      := "0.1.0-SNAPSHOT"
 // Compile Java first, Scala later (we'll add Scala modules in future phases)
 Compile / compileOrder := CompileOrder.JavaThenScala
 
-// Target Java 11 bytecode while running on JDK 17+
-javacOptions ++= Seq("--release", "11")
+// Target Java 8 bytecode while running on JDK 17+
+// Rationale: legacy sources use '_' identifiers which became reserved in Java 9.
+// Compiling with --release 8 avoids those errors for Phase 1 bootstrapping.
+javacOptions ++= Seq("--release", "8")
 
 // Include top-level legacy source layout and generated sources
 Compile / unmanagedSourceDirectories ++= Seq(
   baseDirectory.value / "src",
   baseDirectory.value / "proto_src",
   baseDirectory.value / "gen" / "gxp",
-  baseDirectory.value / "gen" / "messages"
+  baseDirectory.value / "gen" / "messages",
+  baseDirectory.value / "gen" / "flags"
 )
 
 Test / unmanagedSourceDirectories += baseDirectory.value / "test"
 
 // Bring in vendored jars from third_party to minimize drift initially
-Compile / unmanagedJars ++= (baseDirectory.value / "third_party" ** "*.jar").classpath
-Test / unmanagedJars    ++= (baseDirectory.value / "third_party" / "test" ** "*.jar").classpath
+// Filter out jars with broken MANIFEST Class-Path entries (e.g., guava-treerangemap* referencing ${lib-dir})
+Compile / unmanagedJars ++= {
+  val all = (baseDirectory.value / "third_party" ** "*.jar").classpath
+  all.filterNot { a =>
+    val n = a.data.getName
+    // Exclude jars with broken manifest and legacy protobuf runtime that conflicts with modern protoc output
+    n.startsWith("guava-treerangemap") || n == "protobuf-java-2.5.0.jar"
+  }
+}
+Test / unmanagedJars ++= (baseDirectory.value / "third_party" / "test" ** "*.jar").classpath
 
 // Serve static assets from war/ via classpath resources (Jetty will still serve filesystem if desired)
 Compile / resourceDirectories += baseDirectory.value / "war"
@@ -47,3 +58,229 @@ Compile / mainClass := Some("org.waveprotocol.box.server.ServerMain")
 //   // javax servlet api for Jetty 9.4 line
 //   "javax.servlet" % "javax.servlet-api" % "3.1.0"
 // )
+
+// -----------------------------
+// Codegen tasks (Phase 2, minimal)
+// -----------------------------
+import scala.sys.process._
+import sbt._
+
+lazy val generateProtos = taskKey[Unit]("Generate Java from .proto/.protodevel using protoc in PATH")
+lazy val generatePstMessages = taskKey[Unit]("Generate PST DTO sources into gen/messages")
+lazy val generateGxp = taskKey[Unit]("Generate GXP sources into gen/gxp via Ant")
+lazy val generateFlags = taskKey[Unit]("Generate ClientFlags and FlagConstants into gen/flags")
+
+def runCmd(log: Logger)(cmd: Seq[String], cwd: File): Unit = {
+  val code = Process(cmd, cwd).!(ProcessLogger(s => log.info(s), e => log.error(e)))
+  if (code != 0) sys.error(s"Command failed: ${cmd.mkString(" ")}")
+}
+
+ThisBuild / generateProtos := {
+  val log = streams.value.log
+  val base = baseDirectory.value
+  val srcDir = base / "src"
+  val outDir = base / "proto_src"
+  IO.createDirectory(outDir)
+  // Collect proto and protodevel files
+  val protos = (srcDir ** ("*.proto" || "*.protodevel")).get
+    // Do NOT generate classes for the bundled descriptor.proto to avoid
+    // conflicting with the protobuf runtime on the classpath.
+    .filterNot(_.getPath.replace('\\', '/').endsWith("/google/protobuf/descriptor.proto"))
+  if (protos.isEmpty) {
+    log.warn("No .proto/.protodevel files found under src/")
+  }
+  // Attempt protoc presence
+  val protocCheck = Process(Seq("bash","-lc","command -v protoc >/dev/null 2>&1; echo $?"), base).!!.trim
+  if (protocCheck != "0") {
+    log.error("protoc not found in PATH. Please install protoc (preferably 2.5.x/3.x) and retry.")
+    sys.error("Missing protoc")
+  }
+  val tmpDir = base / "target" / "proto-tmp"
+  IO.createDirectory(tmpDir)
+  protos.foreach { f =>
+    val srcPath = f.getAbsolutePath
+    val usePath = if (f.getName.endsWith(".proto")) srcPath else {
+      // Some older files use .protodevel; copy to a .proto temp file for protoc compatibility
+      // Preserve relative path from srcDir
+      val rel = IO.relativize(srcDir, f).getOrElse(f.getName)
+      val relProto = rel.stripSuffix(".protodevel") + ".proto"
+      val renamed = tmpDir / relProto
+      IO.createDirectory(renamed.getParentFile)
+      IO.copyFile(f, renamed, preserveLastModified = true)
+      renamed.getAbsolutePath
+    }
+    val cmd = Seq(
+      "protoc",
+      s"--proto_path=${srcDir.getAbsolutePath}",
+      s"--proto_path=${tmpDir.getAbsolutePath}",
+      s"--java_out=${outDir.getAbsolutePath}",
+      usePath
+    )
+    log.info(cmd.mkString(" "))
+    val code = Process(cmd, base).!(ProcessLogger(s => log.info(s), e => log.error(e)))
+    if (code != 0) sys.error(s"protoc failed for ${usePath}")
+  }
+}
+
+ThisBuild / generatePstMessages := {
+  val log = streams.value.log
+  val base = baseDirectory.value
+  val outSrc = base / "proto_src"
+  val pstToolClasses = base / "target" / "pst-tool-classes"
+  val pstProtoClasses = base / "target" / "pst-proto-classes"
+  val genMsgDir = base / "gen" / "messages"
+  IO.createDirectory(pstToolClasses)
+  IO.createDirectory(pstProtoClasses)
+  IO.createDirectory(genMsgDir)
+
+  // Compile proto_src Java to classes for reflection
+  // Exclude any generated google.protobuf runtime classes if present
+  val protoSources = (outSrc ** "*.java").get.filterNot { f =>
+    val p = f.getPath.replace('\\', '/')
+    p.contains("/com/google/protobuf/")
+  }
+  if (protoSources.isEmpty) sys.error("proto_src is empty — run generateProtos first.")
+  // Prefer a modern protobuf-java runtime jar (installed by tools/install-macos-deps.sh)
+  val protobufDir = base / "third_party" / "runtime" / "protobuf"
+  val protobufJar = {
+    val candidates = (protobufDir * "protobuf-java-*.jar").get
+    if (candidates.nonEmpty) candidates.maxBy(_.getName).getAbsolutePath
+    else (protobufDir / "protobuf-java-2.5.0.jar").getAbsolutePath // fallback if user didn't run deps script
+  }
+  val javacProto = Seq(
+    "javac",
+    "-g",
+    "-cp", protobufJar,
+    "-d", pstProtoClasses.getAbsolutePath
+  ) ++ protoSources.map(_.getAbsolutePath)
+  runCmd(log)(javacProto, base)
+
+  // Compile PST tool sources
+  val pstSources = (base / "src" / "org" / "waveprotocol" / "pst" ** "*.java").get
+  val antlrJar = (base / "third_party" / "codegen" / "antlr" / "antlr-3.2.jar").getAbsolutePath
+  val guavaJar = (base / "third_party" / "runtime" / "guava" / "guava-16.0.1.jar").getAbsolutePath
+  val commonsCliJar = (base / "third_party" / "runtime" / "commons_cli" / "commons-cli-1.2.jar").getAbsolutePath
+  val javacPst = Seq(
+    "javac",
+    "-g",
+    "-cp",
+      Seq(
+        antlrJar,
+        guavaJar,
+        commonsCliJar,
+        protobufJar,
+        pstProtoClasses.getAbsolutePath // for org.waveprotocol.protobuf.Extensions, etc.
+      ).mkString(java.io.File.pathSeparator),
+    "-d", pstToolClasses.getAbsolutePath
+  ) ++ pstSources.map(_.getAbsolutePath)
+  runCmd(log)(javacPst, base)
+
+  // Template files (as in Ant macros)
+  val tmplRoot = base / "src" / "org" / "waveprotocol" / "pst" / "templates"
+  val templates = Seq(
+    tmplRoot / "api" / "api.st",
+    tmplRoot / "builder" / "builder.st",
+    tmplRoot / "pojo" / "pojo.st",
+    tmplRoot / "jso" / "jso.st",
+    tmplRoot / "util" / "util.st",
+    tmplRoot / "gson" / "gson.st",
+    tmplRoot / "proto" / "proto.st"
+  ).map(_.getAbsolutePath)
+
+  // Proto descriptor class paths to generate messages for
+  def cls(rel: String) = (pstProtoClasses / rel).getAbsolutePath
+  val protosToGen = Seq(
+    "org/waveprotocol/box/search/SearchProto.class",
+    "org/waveprotocol/box/searches/SearchesProto.class",
+    "org/waveprotocol/box/contact/ContactsProto.class",
+    "org/waveprotocol/box/profile/ProfilesProto.class",
+    "org/waveprotocol/box/server/persistence/protos/ProtoSnapshotStoreData.class",
+    "org/waveprotocol/box/attachment/AttachmentProto.class",
+    "org/waveprotocol/wave/clientserver/ClientServer.class",
+    "org/waveprotocol/wave/clientserver/Rpc.class",
+    "org/waveprotocol/wave/federation/Proto.class",
+    "org/waveprotocol/wave/model/raw/Raw.class"
+  ).map(cls)
+
+  val cp = Seq(
+    pstToolClasses.getAbsolutePath,
+    pstProtoClasses.getAbsolutePath,
+    protobufJar,
+    antlrJar,
+    guavaJar,
+    commonsCliJar
+  ).mkString(java.io.File.pathSeparator)
+
+  protosToGen.foreach { protoClassFile =>
+    val args = Seq(
+      "-s", "pst",
+      "-d", genMsgDir.getAbsolutePath,
+      "-f", protoClassFile
+    ) ++ templates
+    val cmd = Seq("java", "-cp", cp, "org.waveprotocol.pst.PstMain") ++ args
+    runCmd(log)(cmd, base)
+  }
+}
+
+ThisBuild / generateGxp := {
+  val log = streams.value.log
+  val base = baseDirectory.value
+  val genDir = base / "gen" / "gxp"
+  IO.createDirectory(genDir)
+  // Call Ant target that already knows how to run GXP
+  val antCheck = Process(Seq("bash","-lc","command -v ant >/dev/null 2>&1; echo $?"), base).!!.trim
+  if (antCheck != "0") {
+    log.warn("Ant not found; skipping GXP generation. Some server pages may not compile.")
+  } else {
+    // Limit to the gen-gxp target to avoid full Ant compile
+    val code = Process(Seq("ant", "-q", "gen-gxp"), base).!(ProcessLogger(s => log.info(s), e => log.error(e)))
+    if (code != 0) sys.error("Ant gen-gxp failed")
+  }
+}
+
+ThisBuild / generateFlags := {
+  val log = streams.value.log
+  val base = baseDirectory.value
+  val genDir = base / "gen" / "flags" / "org" / "waveprotocol" / "box" / "clientflags"
+  val toolClasses = base / "target" / "flags-tool-classes"
+  IO.createDirectory(genDir)
+  IO.createDirectory(toolClasses)
+
+  // Compile the flag generator tool
+  val generatorSources = {
+    val flagsSrcs = (base / "src" / "org" / "waveprotocol" / "wave" / "util" / "flags" ** "*.java").get
+    val valueUtils = base / "src" / "org" / "waveprotocol" / "wave" / "model" / "util" / "ValueUtils.java"
+    if (valueUtils.exists) flagsSrcs :+ valueUtils else flagsSrcs
+  }
+  val runtimeJars = (base / "third_party" / "runtime" ** "*.jar").classpath
+    .map(_.data.getAbsolutePath)
+    // Exclude jars with broken manifests and legacy protobuf runtime
+    .filterNot { p =>
+      val n = new java.io.File(p).getName
+      n.startsWith("guava-treerangemap") || n == "protobuf-java-2.5.0.jar"
+    }
+  val cp = runtimeJars.mkString(java.io.File.pathSeparator)
+  val javacCmd = Seq("javac", "-g", "-cp", cp, "-d", toolClasses.getAbsolutePath) ++ generatorSources.map(_.getAbsolutePath)
+  runCmd(log)(javacCmd, base)
+
+  // Run the generator
+  val javaCp = (Seq(toolClasses.getAbsolutePath) ++ runtimeJars).mkString(java.io.File.pathSeparator)
+  val args = Seq(
+    (base / "client.default.config").getAbsolutePath,
+    "org.waveprotocol.box.clientflags",
+    genDir.getAbsolutePath + java.io.File.separator
+  )
+  val run = Seq("java", "-cp", javaCp, "org.waveprotocol.wave.util.flags.ClientFlagsGenerator") ++ args
+  runCmd(log)(run, base)
+}
+
+// Ensure codegen runs before compilation
+// Ensure ordering: PST depends on protos
+generatePstMessages := (generatePstMessages).dependsOn(generateProtos).value
+
+Compile / compile := (Compile / compile)
+  .dependsOn(generateProtos)
+  .dependsOn(generatePstMessages)
+  .dependsOn(generateFlags)
+  .dependsOn(generateGxp)
+  .value

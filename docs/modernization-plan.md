@@ -68,7 +68,7 @@ This document summarizes the current state of the Wiab.pro codebase (a fork of A
   - Add `project/build.properties` and `project/plugins.sbt`.
   - `build.sbt` with a root aggregator and subprojects mapping roughly to current Ant modules (box, model, common, client, server, federation, etc.). Keep it coarse initially: `proto`, `core`, `server`, `web-assets`.
 - Java toolchain:
-  - Enforce Java 17: `ThisBuild / javacOptions ++= Seq("--release", "11")` if we want Java 11 bytecode for compatibility, or target 17 directly. Start with `--release 11` to reduce surprises while running on 17.
+  - Enforce Java 17 runtime; compile with `--release 8` in Phase 1 to tolerate legacy `_` identifiers (reserved since Java 9). We can bump to `--release 11` after tidying sources.
   - Configure `fork := true` for run tasks.
 - Dependencies (initially unmanaged):
   - For stability, point `unmanagedJars` at `third_party/**` to consume vendored jars and avoid version drift.

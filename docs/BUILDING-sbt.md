@@ -4,8 +4,14 @@ This is the initial SBT skeleton to compile and run the server on modern JDKs. I
 
 ## Prerequisites
 
-- Java 17+ installed (Temurin recommended). The build targets `--release 11` for bytecode.
-- SBT 1.10+ installed. (Running SBT will attempt to download itself/plugins; compiling with the current setup should not require additional dependencies.)
+- Java 17+ installed (Temurin recommended). The build targets `--release 8` for bytecode in Phase 1 to accommodate legacy source (use of `_` identifiers).
+- SBT 1.10+ installed.
+- Protobuf compiler (`protoc`) available on PATH. Any modern version should work; `.protodevel` files are copied to `.proto` temporarily for compatibility. (Original project used protoc 2.5.0.)
+- Apache Ant installed (used to run the GXP generator task).
+
+Quick setup (macOS Apple Silicon)
+- Run: `bash tools/install-macos-deps.sh`
+- This uses Homebrew to install `protobuf` (protoc) and `ant`, and downloads a modern `protobuf-java` runtime jar (4.29.3) into `third_party/runtime/protobuf/` to match the generated sources.
 
 ## Layout and decisions
 
@@ -36,11 +42,13 @@ This is the initial SBT skeleton to compile and run the server on modern JDKs. I
 ## Notes
 
 - GWT client is not compiled by SBT yet. We will upgrade to GWT 2.12.2 and add a dedicated module in a later phase.
-- Protobuf/GXP/PST codegen is deferred to Phase 2. For now, `proto_src` (and any pre-generated sources) are compiled as-is.
+- SBT now performs basic code generation before compiling:
+  - Protobuf Java code generated from `src/**.proto` and `src/**.protodevel` into `proto_src/` using `protoc`.
+  - PST DTO sources generated into `gen/messages/` using the in-repo `pst` tool.
+  - GXP templates generated into `gen/gxp/` by invoking the existing Ant `gen-gxp` target.
 - Jetty upgrade to 9.4.x and JSR 356 WebSocket adoption are addressed in modernization plan and will follow once the SBT skeleton proves out.
 
 ## Troubleshooting
 
 - If SBT cannot resolve itself or plugins due to network restrictions, you can still compile if `third_party/` covers all runtime jars and no managed dependencies are defined (current setup). Running `sbt` requires internet on first use; consider using a local SBT launcher if necessary.
 - If `gen/` directories are missing, initial compile may still pass; features depending on generated sources may be unavailable until we add codegen tasks.
-
