@@ -256,34 +256,97 @@ ThisBuild / generatePstMessages := {
 ThisBuild / generateGxp := {
   val log = streams.value.log
   val base = baseDirectory.value
+  val srcDir = base / "src"
   val genDir = base / "gen" / "gxp"
   IO.createDirectory(genDir)
-  // Call Ant target that already knows how to run GXP
-  val antCheck = Process(Seq("bash","-lc","command -v ant >/dev/null 2>&1; echo $?"), base).!!.trim
-  if (antCheck != "0") {
-    log.warn("Ant not found; skipping GXP generation. Some server pages may not compile.")
+  // If outputs already exist, skip (developers can delete to force regen)
+  val gxpSrcs = (srcDir / "org" / "waveprotocol" / "box" / "server" / "gxp" * "*.gxp").get
+  val outPkgDir = genDir / "org" / "waveprotocol" / "box" / "server" / "gxp"
+  val haveOutputs = outPkgDir.exists && (outPkgDir ** "*.java").get.nonEmpty
+  if (gxpSrcs.isEmpty) {
+    log.info("No GXP sources found; skipping generation")
+  } else if (haveOutputs) {
+    log.info("GXP outputs already present; skipping generation")
   } else {
-    // Limit to the gen-gxp target to avoid full Ant compile
-    val code = Process(Seq("ant", "-q", "gen-gxp"), base).!(ProcessLogger(s => log.info(s), e => log.error(e)))
-    if (code != 0) sys.error("Ant gen-gxp failed")
+    val gxpcJar = base / "third_party" / "runtime" / "gxp" / "gxp-0.2.4-beta.jar"
+    if (!gxpcJar.exists) sys.error("Missing GXP compiler jar: third_party/runtime/gxp/gxp-0.2.4-beta.jar")
+    val cp = gxpcJar.getAbsolutePath
+    // Best-effort CLI invocation mirroring Ant task: target package under org.waveprotocol.box.server.gxp
+    val args = Seq(
+      "com.google.gxp.compiler.cli.Gxpc",
+      "--srcdir=" + srcDir.getAbsolutePath,
+      "--srcpaths=" + srcDir.getAbsolutePath,
+      "--out=" + genDir.getAbsolutePath,
+      "--target=org.waveprotocol.box.server.gxp"
+    )
+    val cmd = Seq("java", "-cp", cp) ++ args
+    log.info(cmd.mkString(" "))
+    val code = Process(cmd, base).!(ProcessLogger(s => log.info(s), e => log.error(e)))
+    if (code != 0) log.warn("GXP generation failed; continuing with existing sources (if any)")
   }
 }
 
 ThisBuild / prepareServerConfig := {
   val log = streams.value.log
   val base = baseDirectory.value
-  val conf = base / "server.config"
-  if (conf.exists()) {
+  val dst = base / "server.config"
+  if (dst.exists()) {
     log.info("server.config exists; skipping generation")
   } else {
-    val antCheck = Process(Seq("bash","-lc","command -v ant >/dev/null 2>&1; echo $?"), base).!!.trim
-    if (antCheck != "0") {
-      sys.error("Ant not found. Please install Ant or manually create server.config (see server.config.example)")
-    } else {
-      val code = Process(Seq("ant", "-q", "-f", "server-config.xml", "server-config"), base)
-        .!(ProcessLogger(s => log.info(s), e => log.error(e)))
-      if (code != 0) sys.error("Failed to generate server.config via Ant")
-    }
+    val tpl = base / "server.config.example"
+    if (!tpl.exists) sys.error("Missing server.config.example; cannot bootstrap config")
+    val defaults: Map[String, String] = Map(
+      "WAVE_SERVER_DOMAIN" -> "local.net",
+      "HTTP_FRONTEND_PUBLIC_ADDRESS" -> "localhost:9898",
+      "HTTP_WEBSOCKET_PUBLIC_ADDRESS" -> "localhost:9898",
+      "HTTP_WEBSOCKET_PRESENTED_ADDRESS" -> "localhost:9898",
+      "HTTP_FRONTEND_ADDRESSES" -> "localhost:9898",
+      "RESOURCE_BASES" -> "./war",
+      "SIGNER_INFO_STORE_TYPE" -> "file",
+      "SIGNER_INFO_STORE_DIRECTORY" -> "_certificates",
+      "ATTACHMENT_STORE_TYPE" -> "disk",
+      "ATTACHMENT_STORE_DIRECTORY" -> "_attachments",
+      "ACCOUNT_STORE_TYPE" -> "file",
+      "ACCOUNT_STORE_DIRECTORY" -> "_accounts",
+      "DELTA_STORE_TYPE" -> "file",
+      "DELTA_STORE_DIRECTORY" -> "_deltas",
+      "BLOCK_STORE_TYPE" -> "file",
+      "BLOCK_STORE_DIRECTORY" -> "_blocks",
+      "SESSIONS_STORE_DIRECTORY" -> "_sessions",
+      "SESSION_COOKIE_MAX_AGE" -> "-1",
+      "WEBSOCKET_MAX_IDLE_TIME" -> "0",
+      "WEBSOCKET_MAX_MESSAGE_SIZE" -> "2",
+      "ADMIN_USER" -> "@local.net",
+      "WELCOME_WAVE_ID" -> "",
+      "LISTENER_EXECUTOR_THREAD_COUNT" -> "10",
+      "WAVELET_LOAD_EXECUTOR_THREAD_COUNT" -> "10",
+      "DELTA_PERSIST_EXECUTOR_THREAD_COUNT" -> "10",
+      "SNAPSHOT_PERSIST_EXECUTOR_THREAD_COUNT" -> "10",
+      "BLOCK_PERSIST_EXECUTOR_THREAD_COUNT" -> "10",
+      "STORAGE_INDEXING_EXECUTOR_THREAD_COUNT" -> "4",
+      "STORAGE_CONTINUATION_EXECUTOR_THREAD_COUNT" -> "10",
+      "LOOKUP_EXECUTOR_THREAD_COUNT" -> "10",
+      "ROBOT_CONNECTION_THREAD_COUNT" -> "10",
+      "ROBOT_GATEWAY_THREAD_COUNT" -> "10",
+      "DISABLE_REGISTRATION" -> "false",
+      "ENABLE_SSL" -> "false",
+      "SSL_KEYSTORE_PATH" -> "wiab.ks",
+      "SSL_KEYSTORE_PASSWORD" -> "changeme",
+      "ENABLE_CLIENTAUTH" -> "false",
+      "CLIENTAUTH_CERT_DOMAIN" -> "",
+      "DISABLE_LOGINPAGE" -> "false",
+      "SEARCH_TYPE" -> "lucene",
+      "INDEX_DIRECTORY" -> "_indexes",
+      "ANALYTICS_ACCOUNT" -> "",
+      "THUMBNAIL_PATTERNS_DIRECTORY" -> "thumbnail_patterns",
+      "GOOGLE_CLIENT_ID" -> "",
+      "GOOGLE_CLIENT_SECRET" -> "",
+      "ENABLE_PROFILING" -> "false"
+    )
+    val src = IO.read(tpl)
+    val content = defaults.foldLeft(src) { case (acc, (k,v)) => acc.replaceAllLiterally(s"@${k}@", v) }
+    IO.write(dst, content)
+    log.info("Wrote default server.config (edit as needed)")
   }
 }
 

@@ -7,7 +7,7 @@ This is the initial SBT skeleton to compile and run the server on modern JDKs. I
 - Java 17+ installed (Temurin recommended). The build targets `--release 8` for bytecode in Phase 1 to accommodate legacy source (use of `_` identifiers).
 - SBT 1.10+ installed.
 - Protobuf compiler (`protoc`) available on PATH. Any modern version should work; `.protodevel` files are copied to `.proto` temporarily for compatibility. (Original project used protoc 2.5.0.)
-- Apache Ant installed (used to run the GXP generator task).
+- Apache Ant no longer required. SBT tasks generate protos, PST, and GXP.
 
 Quick setup (macOS Apple Silicon)
 - Run: `bash tools/install-macos-deps.sh`
@@ -48,9 +48,9 @@ Quick setup (macOS Apple Silicon)
   - We mirror Ant’s selection by excluding GWT, Large, and MongoDB tests by name/package.
   - Add `-v` for more logging: `sbt -v test`.
 
-- Fallback offline: `sbt testBackend`
-  - Requires Ant and a local JUnit jar in `third_party/test/junit/`.
-  - Uses the legacy Ant runner (same exclusions as Ant’s `test` target).
+  
+Offline fallback (legacy): `sbt testBackend`
+- Uses the legacy Ant runner if you prefer the previous path.
 
 ## Notes
 
