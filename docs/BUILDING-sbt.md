@@ -39,7 +39,10 @@ Quick setup (macOS Apple Silicon)
   - To override: `sbt "set Compile / javaOptions += \"-Dwave.server.config=/path/to/server.config\"" run`
 
 - Package fat JAR (later):
-  - After we switch to managed dependencies, enable `sbt-assembly` in `project/plugins.sbt` and set `assembly` settings in `build.sbt`.
+  - Build a runnable fat jar with:
+    - `sbt assembly`
+    - Output at `target/scala-*/wiab-pro-server-<version>.jar`
+    - Run: `java -jar target/scala-*/wiab-pro-server-<version>.jar` (uses default `-Dwave.server.config=server.config` when run via sbt; for direct java, pass the needed `-D...` flags).
 
 ## Backend tests
 

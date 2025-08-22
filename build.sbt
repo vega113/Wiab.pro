@@ -57,8 +57,22 @@ Compile / javaOptions ++= {
 }
 
 // Assembly settings (Phase 1 placeholder): enable when migrating off unmanaged jars
-// assembly / mainClass := (Compile / mainClass).value
-// assembly / assemblyJarName := s"${name.value}-server-${version.value}.jar"
+import sbtassembly.AssemblyPlugin.autoImport._
+import sbtassembly.MergeStrategy
+
+// Assembly: build a runnable fat JAR for ServerMain including unmanaged jars
+ThisBuild / assembly / mainClass := (Compile / mainClass).value
+ThisBuild / assembly / assemblyJarName := s"${name.value}-server-${version.value}.jar"
+ThisBuild / assembly / test := {}
+ThisBuild / assembly / assemblyMergeStrategy := {
+  case PathList("META-INF", xs @ _*) =>
+    val lower = xs.map(_.toLowerCase)
+    if (lower.exists(_.endsWith(".sf")) || lower.exists(_.endsWith(".dsa")) || lower.contains("manifest.mf")) MergeStrategy.discard
+    else if (lower.contains("services")) MergeStrategy.concat
+    else MergeStrategy.discard
+  case PathList("reference.conf") => MergeStrategy.concat
+  case x => MergeStrategy.first
+}
 
 // Optional: When moving to managed dependencies, uncomment and pin versions
 libraryDependencies ++= Seq(
