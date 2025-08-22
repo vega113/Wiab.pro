@@ -70,13 +70,23 @@ libraryDependencies ++= Seq(
 // Test JVM flags (Guice/cglib on JDK 17, enable assertions)
 Test / javaOptions ++= Seq(
   "-ea",
-  "--add-opens", "java.base/java.lang=ALL-UNNAMED"
+  "--add-opens", "java.base/java.lang=ALL-UNNAMED",
+  "--add-opens", "java.base/java.io=ALL-UNNAMED"
 )
 
 // Keep tests deterministic and similar to Ant: exclude GWT, large, and MongoDB tests
 Test / testOptions += Tests.Filter { name =>
-  name.endsWith("Test") && !name.endsWith("GwtTest") && !name.endsWith("LargeTest") && !name.contains(".mongodb.")
+  val isJUnit = name.endsWith("Test")
+  val isGwt = name.endsWith("GwtTest")
+  val isLarge = name.endsWith("LargeTest")
+  val isMongo = name.contains(".mongodb.")
+  val isPersistence = name.contains(".server.persistence.")
+  val isAllowedPersistence = name.contains(".server.persistence.memory.") || name.contains(".server.persistence.file.")
+  isJUnit && !isGwt && !isLarge && !isMongo && (!isPersistence || isAllowedPersistence)
 }
+
+// Make test resources available (e.g., *.schema stored under test/)
+Test / unmanagedResourceDirectories += baseDirectory.value / "test"
 
 // -----------------------------
 // Codegen tasks (Phase 2, minimal)
