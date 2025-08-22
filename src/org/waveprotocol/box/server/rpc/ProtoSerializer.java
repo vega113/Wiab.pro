@@ -227,7 +227,9 @@ public final class ProtoSerializer {
    *         registered.
    */
   public JsonElement toJson(MessageLite message) throws SerializationException {
-    return getSerializer(message.getClass()).toGson(message, null, gson);
+    // Resolve by simple class name to avoid generic type erasure issues when
+    // only the MessageLite interface is available at compile time.
+    return getSerializer(message.getClass().getSimpleName()).toGson(message, null, gson);
   }
 
   /**
