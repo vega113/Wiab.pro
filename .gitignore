@@ -2,3 +2,28 @@
 /project/target/
 /target/
 /Wiab.pro.iml
+/build/logs/
+/_indexes/write.lock
+/_accounts/welcome-bot@local.net.account
+/project/project/target/
+/_deltas/
+/_contacts/
+/_blocks/
+/_accounts/
+/_indexes/
+/_sessions/
+/_logs/
+
+# Root-level logs
+/*.log
+
+# Generated sources (do not commit)
+/proto_src/
+/gen/
+/org/waveprotocol/
+
+# Local sbt/coursier caches (pinned via .sbtopts)
+/.sbt-global/
+/.sbt-boot/
+/.ivy2/
+/.coursier-cache/

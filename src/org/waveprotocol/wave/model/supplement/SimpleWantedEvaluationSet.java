@@ -85,8 +85,19 @@ public class SimpleWantedEvaluationSet implements WantedEvaluationSet {
   public WantedEvaluation getMostRecent() {
     WantedEvaluation result = null;
     for (WantedEvaluation evaluation : evaluations) {
-      if ((result == null) || (evaluation.getTimestamp() > result.getTimestamp())) {
+      if (result == null) {
         result = evaluation;
+      } else {
+        long t1 = evaluation.getTimestamp();
+        long t0 = result.getTimestamp();
+        if (t1 > t0) {
+          result = evaluation;
+        } else if (t1 == t0) {
+          // Tie-break by the canonical comparator used for certainty and stability
+          if (WantedEvaluation.COMPARATOR.compare(evaluation, result) > 0) {
+            result = evaluation;
+          }
+        }
       }
     }
     return result == null ? createDefaultEvaluation() : result;

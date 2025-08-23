@@ -34,7 +34,6 @@ import org.waveprotocol.box.server.robots.OperationServiceRegistry;
 import org.waveprotocol.box.server.robots.util.ConversationUtil;
 import org.waveprotocol.box.server.rpc.ProtoSerializer.SerializationException;
 import org.waveprotocol.box.server.waveserver.WaveletProvider;
-import org.waveprotocol.box.webclient.search.SearchService;
 import org.waveprotocol.wave.model.wave.ParticipantId;
 import org.waveprotocol.wave.util.logging.Log;
 
@@ -145,13 +144,13 @@ public class SearchServlet extends AbstractSearchServlet {
     // those returned. If the searcher returns as many (or more) results as
     // requested, then assume that more results exist, but the total is unknown.
     // Otherwise, the total has been reached.
-    int totalGuess;
+    // UNKNOWN_SIZE constant (mirrors client SearchService.UNKNOWN_SIZE)
+    final int UNKNOWN_SIZE = -1;
     if (searchResult.getNumResults() >= searchRequest.getNumResults()) {
-      totalGuess = SearchService.UNKNOWN_SIZE;
+      return UNKNOWN_SIZE;
     } else {
-      totalGuess = searchRequest.getIndex() + searchResult.getNumResults();
+      return searchRequest.getIndex() + searchResult.getNumResults();
     }
-    return totalGuess;
   }
 
   /**

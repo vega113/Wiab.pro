@@ -98,6 +98,9 @@ public final class TitleHelper {
     return extractTitle(wave.getConversations());
   }
 
+  // Note: Client-only helper that accepted WaveContext has been removed from
+  // the shared server build to avoid coupling to webclient packages.
+
   public static String extractTitle(ConversationView conversations) {
     if (conversations == null) {
       return EMPTY_STRING;

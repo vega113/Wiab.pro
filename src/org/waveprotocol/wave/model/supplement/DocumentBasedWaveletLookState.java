@@ -46,10 +46,10 @@ class DocumentBasedWaveletLookState<E> implements WaveletLookState {
     this.router = router;
     this.container = container;
     blips = DocumentBasedMonotonicMap.create(router, container,
-        Serializer.STRING, Serializer.LONG, WaveletBasedSupplement.BLIP_READ_TAG,
+        Serializer.STRING, Serializer.LONG, WaveletBasedSupplement.BLIP_LOOK_TAG,
         WaveletBasedSupplement.ID_ATTR, WaveletBasedSupplement.VERSION_ATTR);
     wavelet = DocumentBasedMonotonicValue.create(router, container, Serializer.LONG,
-        WaveletBasedSupplement.WAVELET_READ_TAG, WaveletBasedSupplement.VERSION_ATTR);
+        WaveletBasedSupplement.WAVELET_LOOK_TAG, WaveletBasedSupplement.VERSION_ATTR);
   }
 
   /**
@@ -131,7 +131,9 @@ class DocumentBasedWaveletLookState<E> implements WaveletLookState {
 
   @Override
   public void clearWaveletLookState() {
-    wavelet.set(PrimitiveSupplement.NO_VERSION);
+    // Reset look state to 0 (non-negative), rather than a sentinel negative value,
+    // to comply with schema constraints for version attributes.
+    wavelet.set(0L);
   }
 
   @Override

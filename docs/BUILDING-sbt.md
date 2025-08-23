@@ -4,8 +4,13 @@ This is the initial SBT skeleton to compile and run the server on modern JDKs. I
 
 ## Prerequisites
 
-- Java 17+ installed (Temurin recommended). The build targets `--release 11` for bytecode.
-- SBT 1.10+ installed. (Running SBT will attempt to download itself/plugins; compiling with the current setup should not require additional dependencies.)
+- Java 17+ installed (Temurin recommended). The build targets `--release 8` for bytecode in Phase 1 to accommodate legacy source (use of `_` identifiers).
+- SBT 1.10+ installed.
+ - Apache Ant no longer required. SBT tasks generate protos, PST, and GXP.
+ - No need to install `protoc`: we use `sbt-protoc` with an embedded protoc (v3.25.x).
+
+Quick setup (macOS Apple Silicon)
+- Optional: `bash tools/install-macos-deps.sh` (only needed if you want local `ant` or to refresh the vendored protobuf-java jar; protoc is not required anymore.)
 
 ## Layout and decisions
 
@@ -24,23 +29,62 @@ This is the initial SBT skeleton to compile and run the server on modern JDKs. I
   - `sbt compile`
 
 - Run the server (from repo root):
-  - Ensure `server.config` exists (copy from `server.config.example` and edit as needed).
-  - `sbt run`
-  - Optional JVM flags (example):
-    - `sbt 'runMain org.waveprotocol.box.server.ServerMain'`
-    - Or edit `javaOptions` in `build.sbt` to include logging or config paths.
+  - First-time setup: `sbt prepareServerConfig` (generates `server.config` via SBT token-replacement with localhost defaults; no Ant needed)
+  - Then: `sbt run`
+  - Defaults in `build.sbt` set:
+    - `-Dwave.server.config=server.config`
+    - `-Djava.util.logging.config.file=wiab-logging.conf`
+    - `-Djava.security.auth.login.config=jaas.config`
+  - To override: `sbt "set Compile / javaOptions += \"-Dwave.server.config=/path/to/server.config\"" run`
+  - WebSocket endpoint: `/socket` (Socket.IO `/socket.io/*` is disabled in modernization Phase 3).
 
 - Package fat JAR (later):
-  - After we switch to managed dependencies, enable `sbt-assembly` in `project/plugins.sbt` and set `assembly` settings in `build.sbt`.
+  - Build a runnable fat jar with:
+    - `sbt assembly`
+    - Output at `target/scala-*/wiab-pro-server-<version>.jar`
+    - Run: `java -jar target/scala-*/wiab-pro-server-<version>.jar` (uses default `-Dwave.server.config=server.config` when run via sbt; for direct java, pass the needed `-D...` flags).
+
+## Backend tests
+
+- Default (managed via SBT): `sbt test`
+  - SBT downloads JUnit and the SBT JUnit interface automatically.
+  - We mirror Ant’s selection by excluding GWT, Large, and MongoDB tests by name/package.
+  - Additionally, federation/XMPP tests are excluded by default (deprecated subsystem).
+  - Add `-v` for more logging: `sbt -v test`.
+
+  
+Offline fallback (legacy): `sbt testBackend`
+- Uses the legacy Ant runner if you prefer the previous path.
 
 ## Notes
 
 - GWT client is not compiled by SBT yet. We will upgrade to GWT 2.12.2 and add a dedicated module in a later phase.
-- Protobuf/GXP/PST codegen is deferred to Phase 2. For now, `proto_src` (and any pre-generated sources) are compiled as-is.
+- SBT now performs basic code generation before compiling:
+  - Protobuf Java code generated from `src/**.proto` and `src/**.protodevel` into `proto_src/` using `sbt-protoc` (embedded protoc 3.25.x).
+    - A staging step converts `.protodevel` files to `.proto` and rewrites imports to `.proto` under `target/proto-pb-src` prior to `PB.generate`. This avoids path/relative import issues.
+  - PST DTO sources generated into `gen/messages/` using the in-repo `pst` tool.
+  - GXP templates generated into `gen/gxp/` by invoking the bundled GXP CLI (`com.google.gxp.compiler.cli.Gxpc`) directly. If generated sources already exist, generation is skipped.
+
+## Server Shims
+
+- Purpose: Allow server-only builds on JDK 17 without pulling the legacy webclient into the classpath while preserving future client compatibility.
+- Location: `gen/shims/` is on the server classpath. It contains minimal stand‑ins for client types the shared server code references.
+  - Provided shims:
+    - `org.waveprotocol.box.webclient.search.WaveContext` (conversations + wave accessors)
+    - `org.waveprotocol.box.server.rpc.render.view.builder.TagsViewBuilder` (minimal HTML builder without GWT deps)
+- When enabling the client:
+  - Remove `gen/shims/` from `Compile / unmanagedSourceDirectories`.
+  - Re-include the real webclient sources under a dedicated client module.
+  - The real `WaveContext` replaces the shim transparently (same FQN).
+
+## Recent changes
+
+- Protobuf staging now runs before `protoc`, preventing intermittent "Could not make proto path relative" errors when compiling staged files.
+- Simplified SBT task ordering to avoid races: `generatePstMessages` depends on `generateProtos`; `compile` depends on `generatePstMessages`, `generateFlags`, and `generateGxp`.
+- Removed an unused `raw.proto` import from `block-store.proto` (was only storing serialized strings/bytes), eliminating protoc warnings.
 - Jetty upgrade to 9.4.x and JSR 356 WebSocket adoption are addressed in modernization plan and will follow once the SBT skeleton proves out.
 
 ## Troubleshooting
 
 - If SBT cannot resolve itself or plugins due to network restrictions, you can still compile if `third_party/` covers all runtime jars and no managed dependencies are defined (current setup). Running `sbt` requires internet on first use; consider using a local SBT launcher if necessary.
 - If `gen/` directories are missing, initial compile may still pass; features depending on generated sources may be unavailable until we add codegen tasks.
-

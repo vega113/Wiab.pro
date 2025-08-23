@@ -19,7 +19,6 @@
 
 package org.waveprotocol.box.server;
 
-import com.google.gwt.logging.server.RemoteLoggingServiceImpl;
 import com.google.inject.Guice;
 import com.google.inject.Injector;
 import com.google.inject.Key;
@@ -39,26 +38,21 @@ import org.waveprotocol.box.server.persistence.PersistenceException;
 import org.waveprotocol.box.server.persistence.PersistenceModule;
 import org.waveprotocol.box.server.persistence.SignerInfoStore;
 import org.waveprotocol.box.server.robots.RobotApiModule;
-import org.waveprotocol.box.server.robots.RobotRegistrationServlet;
 import org.waveprotocol.box.server.robots.active.ActiveApiServlet;
 import org.waveprotocol.box.server.robots.agent.passwd.PasswordAdminRobot;
 import org.waveprotocol.box.server.robots.agent.passwd.PasswordRobot;
 import org.waveprotocol.box.server.robots.agent.registration.RegistrationRobot;
 import org.waveprotocol.box.server.robots.agent.welcome.WelcomeRobot;
-import org.waveprotocol.box.server.robots.dataapi.DataApiOAuthServlet;
 import org.waveprotocol.box.server.robots.dataapi.DataApiServlet;
 import org.waveprotocol.box.server.robots.passive.RobotsGateway;
 import org.waveprotocol.box.server.rpc.AttachmentInfoServlet;
 import org.waveprotocol.box.server.rpc.AttachmentServlet;
 import org.waveprotocol.box.server.rpc.AuthenticationServlet;
-import org.waveprotocol.box.server.rpc.ChangePasswordServlet;
 import org.waveprotocol.box.server.rpc.FetchContactsServlet;
 import org.waveprotocol.box.server.rpc.FetchProfilesServlet;
 import org.waveprotocol.box.server.rpc.FolderServlet;
 import org.waveprotocol.box.server.rpc.GadgetProviderServlet;
 import org.waveprotocol.box.server.rpc.GadgetProxyServlet;
-import org.waveprotocol.box.server.rpc.GoogleAuthenticationCallbackServlet;
-import org.waveprotocol.box.server.rpc.GoogleAuthenticationServlet;
 import org.waveprotocol.box.server.rpc.InitSeensWavelet;
 import org.waveprotocol.box.server.rpc.LocaleServlet;
 import org.waveprotocol.box.server.rpc.NotificationServlet;
@@ -72,9 +66,8 @@ import org.waveprotocol.box.server.rpc.SearchesServlet;
 import org.waveprotocol.box.server.rpc.ServerRpcProvider;
 import org.waveprotocol.box.server.rpc.SignOutServlet;
 import org.waveprotocol.box.server.rpc.SitemapServlet;
-import org.waveprotocol.box.server.rpc.UserRegistrationServlet;
-import org.waveprotocol.box.server.rpc.WaveClientServlet;
 import org.waveprotocol.box.server.rpc.WaveRefServlet;
+import org.waveprotocol.box.server.rpc.WaveClientServlet;
 import org.waveprotocol.box.server.rpc.render.WaveHtmlRendererBusSubscriber;
 import org.waveprotocol.box.server.search.SearchBusSubscriber;
 import org.waveprotocol.box.server.shutdown.ShutdownManager;
@@ -218,12 +211,9 @@ public class ServerMain {
     server.addServlet(AttachmentServlet.THUMBNAIL_URL + "/*", AttachmentServlet.class);
     server.addServlet(AttachmentInfoServlet.ATTACHMENTS_INFO_URL, AttachmentInfoServlet.class);
 
-    server.addServlet(SessionManager.SIGN_IN_URL, AuthenticationServlet.class);
-    server.addServlet(SessionManager.SIGN_IN_GOOGLE_URL, GoogleAuthenticationServlet.class);
-    server.addServlet(SessionManager.SIGN_IN_GOOGLE_CALLBACK_URL, GoogleAuthenticationCallbackServlet.class);
+    // Authentication disabled in server-only build
     server.addServlet("/auth/signout", SignOutServlet.class);
-    server.addServlet("/auth/register", UserRegistrationServlet.class);
-    server.addServlet("/auth/change_password", ChangePasswordServlet.class);
+    // Registration/password change disabled in server-only build
 
     server.addServlet("/search/*", SearchServlet.class);
     server.addServlet("/searches", SearchesServlet.class);
@@ -231,11 +221,10 @@ public class ServerMain {
     server.addServlet("/notification/*", NotificationServlet.class);
 
     server.addServlet("/robot/dataapi", DataApiServlet.class);
-    server.addServlet(DataApiOAuthServlet.DATA_API_OAUTH_PATH + "/*", DataApiOAuthServlet.class);
+    // Data API OAuth servlet disabled in server-only build
     server.addServlet("/robot/dataapi/rpc", DataApiServlet.class);
-    server.addServlet("/robot/register/*", RobotRegistrationServlet.class);
+    // Robot registration servlet disabled in server-only build
     server.addServlet("/robot/rpc", ActiveApiServlet.class);
-    server.addServlet("/webclient/remote_logging", RemoteLoggingServiceImpl.class);
     server.addServlet("/profile/*", FetchProfilesServlet.class);
     server.addServlet("/contact/*", FetchContactsServlet.class);
     server.addServlet("/waveref/*", WaveRefServlet.class);
@@ -259,6 +248,8 @@ public class ServerMain {
         Collections.singletonMap("HostHeader", gadgetServerHostname + ":" + gadgetServerPort);
     server.addServlet("/gadgets/*", GadgetProxyServlet.class, initParams);
 
+    // Login and client UI
+    server.addServlet("/auth/signin", AuthenticationServlet.class);
     server.addServlet("/", WaveClientServlet.class);
 
     // Profiling
@@ -327,8 +318,7 @@ public class ServerMain {
   }
 
   private static void setupJettyLogging() {
-    Properties properties = new Properties();
-    properties.setProperty("org.eclipse.jetty.LEVEL", "WARN");
-    org.eclipse.jetty.util.log.StdErrLog.setProperties(properties);
- }
+    // Jetty 9.4: configure logging via system properties; StdErrLog.setProperties was removed.
+    System.setProperty("org.eclipse.jetty.LEVEL", "WARN");
+  }
 }

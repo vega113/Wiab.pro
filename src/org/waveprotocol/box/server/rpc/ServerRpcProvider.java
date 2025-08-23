@@ -19,13 +19,6 @@
 
 package org.waveprotocol.box.server.rpc;
 
-import com.glines.socketio.server.SocketIOInbound;
-import com.glines.socketio.server.Transport;
-import com.glines.socketio.server.transport.FlashSocketTransport;
-import com.glines.socketio.server.transport.HTMLFileTransport;
-import com.glines.socketio.server.transport.JSONPPollingTransport;
-import com.glines.socketio.server.transport.XHRMultipartTransport;
-import com.glines.socketio.server.transport.XHRPollingTransport;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
@@ -71,8 +64,11 @@ import org.eclipse.jetty.server.AbstractNetworkConnector;
 import org.eclipse.jetty.server.Connector;
 import org.eclipse.jetty.server.Server;
 import org.eclipse.jetty.server.ServerConnector;
-import org.eclipse.jetty.server.nio.SelectChannelConnector;
-import org.eclipse.jetty.server.session.HashSessionManager;
+import org.eclipse.jetty.server.session.SessionHandler;
+import org.eclipse.jetty.server.HttpConfiguration;
+import org.eclipse.jetty.server.HttpConnectionFactory;
+import org.eclipse.jetty.server.SecureRequestCustomizer;
+import org.eclipse.jetty.server.SslConnectionFactory;
 import org.eclipse.jetty.servlet.DefaultServlet;
 import org.eclipse.jetty.servlet.ServletHolder;
 import org.eclipse.jetty.servlets.GzipFilter;
@@ -120,7 +116,7 @@ public class ServerRpcProvider {
   private final Integer flashsocketPolicyPort;
   private final Executor threadPool;
   private final SessionManager sessionManager;
-  private final org.eclipse.jetty.server.SessionManager jettySessionManager;
+  private final SessionHandler sessionHandler;
   private Server httpServer = null;
   private final boolean sslEnabled;
   private final String sslKeystorePath;
@@ -170,25 +166,7 @@ public class ServerRpcProvider {
     }
   }
 
-  static class SocketIOConnection extends Connection {
-    private final SocketIOServerChannel socketChannel;
-
-    @Inject
-    SocketIOConnection(ServerRpcProvider provider) {
-      super(provider);
-      socketChannel = new SocketIOServerChannel(this);
-      expectMessages(socketChannel);
-    }
-
-    @Override
-    protected void sendMessage(int sequenceNo, Message message) {
-      socketChannel.sendMessage(sequenceNo, message);
-    }
-
-    public SocketIOServerChannel getWebSocketServerChannel() {
-      return socketChannel;
-    }
-  }
+  // Socket.IO support removed during modernization
 
   static abstract class Connection implements ProtoCallback {
     private final Map<Integer, ServerRpcController> activeRpcs =
@@ -338,14 +316,14 @@ public class ServerRpcProvider {
    */
   public ServerRpcProvider(InetSocketAddress[] httpAddresses, Integer flashsocketPolicyPort,
       String[] resourceBases, Executor threadPool, SessionManager sessionManager,
-      org.eclipse.jetty.server.SessionManager jettySessionManager, String sessionStoreDir,
+      SessionHandler sessionHandler, String sessionStoreDir,
       boolean sslEnabled, String sslKeystorePath, String sslKeystorePassword) {
     this.httpAddresses = httpAddresses;
     this.flashsocketPolicyPort = flashsocketPolicyPort;
     this.resourceBases = resourceBases;
     this.threadPool = threadPool;
     this.sessionManager = sessionManager;
-    this.jettySessionManager = jettySessionManager;
+    this.sessionHandler = sessionHandler;
     this.sessionStoreDir = sessionStoreDir;
     this.sslEnabled = sslEnabled;
     this.sslKeystorePath = sslKeystorePath;
@@ -357,11 +335,11 @@ public class ServerRpcProvider {
    */
   public ServerRpcProvider(InetSocketAddress[] httpAddresses, Integer flashsocketPolicyPort,
       String[] resourceBases, SessionManager sessionManager,
-      org.eclipse.jetty.server.SessionManager jettySessionManager, String sessionStoreDir,
+      SessionHandler sessionHandler, String sessionStoreDir,
       boolean sslEnabled, String sslKeystorePath, String sslKeystorePassword,
       Executor executorService) {
     this(httpAddresses, flashsocketPolicyPort, resourceBases, executorService,
-        sessionManager, jettySessionManager, sessionStoreDir, sslEnabled, sslKeystorePath,
+        sessionManager, sessionHandler, sessionStoreDir, sslEnabled, sslKeystorePath,
         sslKeystorePassword);
   }
 
@@ -370,14 +348,14 @@ public class ServerRpcProvider {
       @Named(CoreSettings.HTTP_WEBSOCKET_PUBLIC_ADDRESS) String websocketAddress,
       @Named(CoreSettings.FLASHSOCKET_POLICY_PORT) Integer flashsocketPolicyPort,
       @Named(CoreSettings.RESOURCE_BASES) List<String> resourceBases,
-      SessionManager sessionManager, org.eclipse.jetty.server.SessionManager jettySessionManager,
+      SessionManager sessionManager, SessionHandler sessionHandler,
       @Named(CoreSettings.SESSIONS_STORE_DIRECTORY) String sessionStoreDir,
       @Named(CoreSettings.ENABLE_SSL) boolean sslEnabled,
       @Named(CoreSettings.SSL_KEYSTORE_PATH) String sslKeystorePath,
       @Named(CoreSettings.SSL_KEYSTORE_PASSWORD) String sslKeystorePassword,
       @ExecutorAnnotations.ClientServerExecutor Executor executorService) {
     this(parseAddressList(httpAddresses, websocketAddress), flashsocketPolicyPort, resourceBases
-        .toArray(new String[0]), sessionManager, jettySessionManager, sessionStoreDir,
+        .toArray(new String[0]), sessionManager, sessionHandler, sessionStoreDir,
         sslEnabled, sslKeystorePath, sslKeystorePassword, executorService);
   }
 
@@ -395,13 +373,12 @@ public class ServerRpcProvider {
 
     context.setParentLoaderPriority(true);
 
-    if (jettySessionManager != null) {
+    if (sessionHandler != null) {
       // This disables JSessionIDs in URLs redirects
       // see: http://stackoverflow.com/questions/7727534/how-do-you-disable-jsessionid-for-jetty-running-with-the-eclipse-jetty-maven-plu
       // and: http://jira.codehaus.org/browse/JETTY-467?focusedCommentId=114884&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-114884
-      jettySessionManager.setSessionIdPathParameterName(null);
-
-      context.getSessionHandler().setSessionManager(jettySessionManager);
+      sessionHandler.setSessionIdPathParameterName(null);
+      context.setSessionHandler(sessionHandler);
     }
     final ResourceCollection resources = new ResourceCollection(resourceBases);
     context.setBaseResource(resources);
@@ -439,16 +416,7 @@ public class ServerRpcProvider {
   }
 
   private void restoreSessions() {
-    try {
-      HashSessionManager hashSessionManager = (HashSessionManager) jettySessionManager;
-      hashSessionManager.setStoreDirectory(FileUtils.createDirIfNotExists(sessionStoreDir,
-          "Session persistence"));
-      hashSessionManager.setSavePeriod(60);
-      hashSessionManager.setMaxInactiveInterval(-1);
-      hashSessionManager.restoreSessions();
-    } catch (Exception e) {
-      LOG.warning("Cannot restore sessions");
-    }
+    // Jetty 9.4: Session restore via HashSessionManager not supported in this build.
   }
   public void addWebSocketServlets() {
     // Servlet where the websocket connection is served from.
@@ -456,36 +424,8 @@ public class ServerRpcProvider {
     // TODO(zamfi): fix to let messages span frames.
     wsholder.setInitParameter("bufferSize", "" + BUFFER_SIZE);
 
-    // Servlet where the websocket connection is served from.
-    ServletHolder sioholder = addServlet("/socket.io/*", WaveSocketIOServlet.class );
-    // TODO(zamfi): fix to let messages span frames.
-    sioholder.setInitParameter("bufferSize", "" + BUFFER_SIZE);
-    // Set flash policy server parameters
-    String flashPolicyServerHost = "localhost";
-    StringBuilder flashPolicyAllowedPorts = new StringBuilder();
-    /*
-     * Loop through addresses, collect list of ports, and determine if we are to use "localhost"
-     * of the AnyHost wildcard.
-     */
-    for (InetSocketAddress addr: httpAddresses) {
-      if (flashPolicyAllowedPorts.length() > 0) {
-        flashPolicyAllowedPorts.append(",");
-      }
-      flashPolicyAllowedPorts.append(addr.getPort());
-      if (!addr.getAddress().isLoopbackAddress()) {
-        // Until it's possible to pass a list of address, this is the only valid alternative.
-        flashPolicyServerHost = "0.0.0.0";
-      }
-    }
-
-    sioholder.setInitParameter(FlashSocketTransport.PARAM_FLASHPOLICY_SERVER_HOST,
-        flashPolicyServerHost);
-    sioholder.setInitParameter(FlashSocketTransport.PARAM_FLASHPOLICY_SERVER_PORT,
-        ""+flashsocketPolicyPort);
-    // TODO: Change to use the public http address and all other bound addresses.
-    sioholder.setInitParameter(FlashSocketTransport.PARAM_FLASHPOLICY_DOMAIN, "*");
-    sioholder.setInitParameter(FlashSocketTransport.PARAM_FLASHPOLICY_PORTS,
-        flashPolicyAllowedPorts.toString());
+    // Socket.IO endpoint disabled as part of modernization (Flash/JSONP/XHR-fallbacks removed).
+    // Previously mapped at "/socket.io/*" via WaveSocketIOServlet with Flash policy settings.
 
     // Serve the static content and GWT web client with the default servlet
     // (acts like a standard file-based web server).
@@ -550,17 +490,15 @@ public class ServerRpcProvider {
     }
   }
 
-  /**
-   * @return a list of {@link SelectChannelConnector} each bound to a host:port
-   *         pair form the list addresses.
-   */
   private List<Connector> getSelectChannelConnectors(InetSocketAddress[] httpAddresses) {
     List<Connector> list = Lists.newArrayList();
     String[] excludeCiphers = {"SSL_RSA_EXPORT_WITH_RC4_40_MD5", "SSL_RSA_EXPORT_WITH_DES40_CBC_SHA",
                                "SSL_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA", "SSL_RSA_WITH_DES_CBC_SHA",
                                "SSL_DHE_RSA_WITH_DES_CBC_SHA", "TLS_DHE_RSA_WITH_AES_128_CBC_SHA",
                                "SSL_DHE_RSA_WITH_3DES_EDE_CBC_SHA", "TLS_DHE_RSA_WITH_AES_256_CBC_SHA"};
-    SslContextFactory sslContextFactory = null;
+    SslContextFactory.Server sslContextFactory = null;
+    HttpConfiguration httpConfig = new HttpConfiguration();
+    httpConfig.addCustomizer(new SecureRequestCustomizer());
 
     if (sslEnabled) {
       Preconditions.checkState(sslKeystorePath != null && !sslKeystorePath.isEmpty(),
@@ -568,9 +506,9 @@ public class ServerRpcProvider {
       Preconditions.checkState(sslKeystorePassword != null && !sslKeystorePassword.isEmpty(),
           "SSL Keystore password left blank");
 
-      sslContextFactory = new SslContextFactory(sslKeystorePath);
+      sslContextFactory = new SslContextFactory.Server();
+      sslContextFactory.setKeyStorePath(sslKeystorePath);
       sslContextFactory.setKeyStorePassword(sslKeystorePassword);
-      sslContextFactory.setRenegotiationAllowed(false);
       sslContextFactory.setExcludeCipherSuites(excludeCiphers);
 
       // Note: we only actually needed client auth for AuthenticationServlet.
@@ -580,15 +518,16 @@ public class ServerRpcProvider {
     }
 
     for (InetSocketAddress address : httpAddresses) {
-      ServerConnector connector;
-      if (sslEnabled) {
-        connector = new ServerConnector(httpServer, sslContextFactory);
-      } else {
-        connector = new ServerConnector(httpServer);
-      }
+      ServerConnector connector =
+          sslEnabled
+              ? new ServerConnector(
+                  httpServer,
+                  new SslConnectionFactory(sslContextFactory, "http/1.1"),
+                  new HttpConnectionFactory(httpConfig))
+              : new ServerConnector(httpServer);
       connector.setHost(address.getAddress().getHostAddress());
       connector.setPort(address.getPort());
-      connector.setIdleTimeout(0);
+      // Use Jetty default idle timeout; previous code set 0 (no timeout).
       list.add(connector);
     }
 
@@ -638,46 +577,7 @@ public class ServerRpcProvider {
     }
   }
 
-  @SuppressWarnings("serial")
-  @Singleton
-  public static class WaveSocketIOServlet extends HttpServlet {
-
-    private final ServerRpcProvider provider;
-    private final Provider<SocketIOConnection> socketIOConnection;
-
-    @Inject
-    public WaveSocketIOServlet(ServerRpcProvider provider, Provider<SocketIOConnection> socketIOConnection) {
-      this.provider = provider;
-      this.socketIOConnection = socketIOConnection;
-    }
-
-    AbstractWaveSocketIOServlet socketIOServlet = new AbstractWaveSocketIOServlet( new Transport[] {
-        new XHRMultipartTransport(), new XHRPollingTransport(), new FlashSocketTransport(),
-        // TODO(akaplanov): restore JettyWebSocketTransport when it will updated to Jetty v9.
-        new JSONPPollingTransport(), new HTMLFileTransport()}) {
-      @Override
-      protected SocketIOInbound doSocketIOConnect(final HttpServletRequest req) {
-        return socketIOConnection.get().getWebSocketServerChannel();
-      }
-    };
-
-    @Override
-    public void init(ServletConfig config) throws ServletException {
-      socketIOServlet.init(config);
-    }
-
-    @Override
-    protected void service(HttpServletRequest req, HttpServletResponse resp)
-        throws ServletException, IOException {
-      socketIOServlet.service(req, resp);
-    }
-
-    @Override
-    public void service(ServletRequest req, ServletResponse res)
-        throws ServletException, IOException {
-      socketIOServlet.service(req, res);
-    }
-  }
+  // Socket.IO servlet removed during modernization
 
   /**
    * Returns the socket the WebSocket server is listening on.

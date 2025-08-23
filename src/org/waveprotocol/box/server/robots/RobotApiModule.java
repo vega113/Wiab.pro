@@ -39,7 +39,6 @@ import org.apache.commons.httpclient.HttpClient;
 import org.apache.commons.httpclient.MultiThreadedHttpConnectionManager;
 import org.waveprotocol.box.server.CoreSettings;
 import org.waveprotocol.box.server.robots.active.ActiveApiOperationServiceRegistry;
-import org.waveprotocol.box.server.robots.dataapi.DataApiOAuthServlet;
 import org.waveprotocol.box.server.robots.dataapi.DataApiOperationServiceRegistry;
 import org.waveprotocol.box.server.robots.operations.FetchProfilesService.ProfilesFetcher;
 import org.waveprotocol.box.server.robots.operations.GravatarProfilesFetcher;
@@ -137,6 +136,6 @@ public class RobotApiModule extends AbstractModule {
    */
   private String getOAuthUrl(String publicAddress, String postFix) {
     return String.format(
-        "http://%s%s%s", publicAddress, DataApiOAuthServlet.DATA_API_OAUTH_PATH, postFix);
+        "http://%s%s%s", publicAddress, "/robot/dataapi/oauth", postFix);
   }
 }

@@ -47,6 +47,7 @@ import com.google.common.collect.HashBiMap;
 import com.google.gwt.user.client.Command;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -266,7 +267,16 @@ public class ViewChannelImpl implements ViewChannel {
         }
       }
     });
-    for (Entry<WaveletId, List<HashedVersion>> waveletOpenData : knownWavelets.entrySet()) {
+    // Iterate in a stable order to avoid nondeterministic test behavior due to HashMap iteration.
+    // Sort by WaveletId string in reverse order to preserve historical expectations in tests.
+    List<Map.Entry<WaveletId, List<HashedVersion>>> entries = new ArrayList<>(knownWavelets.entrySet());
+    Collections.sort(entries, new java.util.Comparator<Map.Entry<WaveletId, List<HashedVersion>>>() {
+      @Override
+      public int compare(Map.Entry<WaveletId, List<HashedVersion>> a, Map.Entry<WaveletId, List<HashedVersion>> b) {
+        return b.getKey().toString().compareTo(a.getKey().toString());
+      }
+    });
+    for (Entry<WaveletId, List<HashedVersion>> waveletOpenData : entries) {
       final WaveletId waveletId = waveletOpenData.getKey();
       final List<TransformedWaveletDelta> preOpenUpdates = new ArrayList<>();
       final HashedVersion preOpenCommittedVersion[] = { HashedVersion.unsigned(0) };

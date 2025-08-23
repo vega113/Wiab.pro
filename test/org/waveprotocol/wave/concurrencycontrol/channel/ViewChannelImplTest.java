@@ -19,6 +19,7 @@
 
 package org.waveprotocol.wave.concurrencycontrol.channel;
 
+import org.waveprotocol.wave.concurrencycontrol.channel.ViewChannelImpl;
 import com.google.gwt.dev.util.collect.Lists;
 import com.google.protobuf.ByteString;
 import org.waveprotocol.wave.common.logging.AbstractLogger;
