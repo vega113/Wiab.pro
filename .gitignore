@@ -12,7 +12,10 @@
 /_accounts/
 /_indexes/
 /_sessions/
-/sbt-assembly.log
+/_logs/
+
+# Root-level logs
+/*.log
 
 # Generated sources (do not commit)
 /proto_src/
