@@ -17,3 +17,4 @@
 # Generated sources (do not commit)
 /proto_src/
 /gen/
+/org/waveprotocol/
