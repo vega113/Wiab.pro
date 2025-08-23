@@ -30,7 +30,9 @@ Compile / unmanagedJars ++= {
   all.filterNot { a =>
     val n = a.data.getName
     // Exclude jars with broken manifest and legacy protobuf runtime that conflicts with modern protoc output
-    n.startsWith("guava-treerangemap") || n == "protobuf-java-2.5.0.jar"
+    n.startsWith("guava-treerangemap") ||
+    n.startsWith("guava-gwt-") ||
+    n == "protobuf-java-2.5.0.jar"
   }
 }
 Test / unmanagedJars ++= (baseDirectory.value / "third_party" / "test" ** "*.jar").classpath
@@ -117,7 +119,7 @@ lazy val prepareProtosForPB = taskKey[Unit]("Stage .protodevel/.proto into targe
 lazy val generatePstMessages = taskKey[Unit]("Generate PST DTO sources into gen/messages")
 lazy val generateGxp = taskKey[Unit]("Generate GXP sources into gen/gxp via Ant")
 lazy val generateFlags = taskKey[Unit]("Generate ClientFlags and FlagConstants into gen/flags")
-lazy val prepareServerConfig = taskKey[Unit]("Generate server.config from server-config.xml when missing")
+lazy val prepareServerConfig = taskKey[Unit]("Generate server.config from server-config.example when missing")
 lazy val testBackend = taskKey[Unit]("Run backend unit tests via Ant (excludes GWT/large/mongodb)")
 
 def runCmd(log: Logger)(cmd: Seq[String], cwd: File): Unit = {
@@ -133,13 +135,17 @@ ThisBuild / prepareProtosForPB := {
   IO.delete(stageDir)
   IO.createDirectory(stageDir)
   // Collect existing .proto excluding bundled descriptor.proto
+  // We provide descriptor.proto via includePaths (src/) to avoid generating Java for it.
   val rawProtos = (srcDir ** "*.proto").get
     .filterNot(_.getPath.replace('\\','/').endsWith("/google/protobuf/descriptor.proto"))
   rawProtos.foreach { f =>
     val rel = IO.relativize(srcDir, f).getOrElse(f.getName)
     val dst = stageDir / rel
     IO.createDirectory(dst.getParentFile)
-    IO.copyFile(f, dst, preserveLastModified = true)
+    // Rewrite imports of .protodevel to .proto in staged copy
+    val txt = IO.read(f)
+    val patched = txt.replace(".protodevel", ".proto")
+    IO.write(dst, patched)
   }
   // Copy .protodevel to staged .proto
   val protodevels = (srcDir ** "*.protodevel").get
@@ -148,16 +154,27 @@ ThisBuild / prepareProtosForPB := {
     val relProto = rel.stripSuffix(".protodevel") + ".proto"
     val dst = stageDir / relProto
     IO.createDirectory(dst.getParentFile)
-    IO.copyFile(f, dst, preserveLastModified = true)
+    // Copy as .proto (content typically already references proper imports)
+    val txt = IO.read(f)
+    IO.write(dst, txt)
   }
   if (rawProtos.isEmpty && protodevels.isEmpty) log.warn("No .proto/.protodevel files found under src/")
 }
 
-// Configure sbt-protoc to generate Java sources into proto_src using staged inputs
+// sbt-protoc: use embedded protoc to generate Java directly into proto_src
+// Protoc version is managed by sbt-protoc; proto2 syntax is supported.
+ThisBuild / PB.protocVersion := "3.25.3"
+
 Compile / PB.protoSources := Seq(baseDirectory.value / "target" / "proto-pb-src")
-Compile / PB.includePaths ++= Seq(baseDirectory.value / "src")
-Compile / PB.targets := Seq(sbtprotoc.ProtocPlugin.autoImport.PB.gens.java -> (baseDirectory.value / "proto_src"))
+// Include staged protos and original src for google/protobuf/descriptor.proto
+Compile / PB.includePaths := Seq(
+  baseDirectory.value / "target" / "proto-pb-src",
+  baseDirectory.value / "src"
+)
+Compile / PB.targets := Seq(PB.gens.java -> (baseDirectory.value / "proto_src"))
+// Ensure staging runs before protoc
 Compile / PB.generate := (Compile / PB.generate).dependsOn(prepareProtosForPB).value
+
 
 ThisBuild / generatePstMessages := {
   val log = streams.value.log
@@ -176,7 +193,7 @@ ThisBuild / generatePstMessages := {
     val p = f.getPath.replace('\\', '/')
     p.contains("/com/google/protobuf/")
   }
-  if (protoSources.isEmpty) sys.error("proto_src is empty — run generateProtos first.")
+  if (protoSources.isEmpty) sys.error("proto_src is empty — run Compile / PB.generate first.")
   // Prefer a modern protobuf-java runtime jar (installed by tools/install-macos-deps.sh)
   val protobufDir = base / "third_party" / "runtime" / "protobuf"
   val protobufJar = {
@@ -408,12 +425,11 @@ ThisBuild / generateFlags := {
 }
 
 // Ensure codegen runs before compilation
-// Ensure ordering: PST depends on protos
+// Ensure ordering: PST depends on sbt-protoc (which itself ensures staging first)
 generatePstMessages := (generatePstMessages).dependsOn(Compile / PB.generate).value
 
 Compile / compile := (Compile / compile)
-  .dependsOn(Compile / PB.generate)
-  .dependsOn(generatePstMessages)
+  .dependsOn(generatePstMessages) // transitively runs prepareProtosForPB and generateProtos
   .dependsOn(generateFlags)
   .dependsOn(generateGxp)
   .value

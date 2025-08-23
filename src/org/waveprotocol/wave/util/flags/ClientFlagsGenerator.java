@@ -73,6 +73,7 @@ public class ClientFlagsGenerator {
     saveToFile(generatedFilesDir + CLIENT_FLAGS_CLASS_NAME + ".java");    
   }
   
+  @SuppressWarnings("unchecked")
   private static List<Parameter> extractParametersFromDefaultConfigFile(String fileName) {
     try {
       List<Parameter> parameters = new ArrayList<>();

@@ -6,12 +6,11 @@ This is the initial SBT skeleton to compile and run the server on modern JDKs. I
 
 - Java 17+ installed (Temurin recommended). The build targets `--release 8` for bytecode in Phase 1 to accommodate legacy source (use of `_` identifiers).
 - SBT 1.10+ installed.
-- Protobuf compiler (`protoc`) available on PATH. Any modern version should work; `.protodevel` files are copied to `.proto` temporarily for compatibility. (Original project used protoc 2.5.0.)
-- Apache Ant no longer required. SBT tasks generate protos, PST, and GXP.
+ - Apache Ant no longer required. SBT tasks generate protos, PST, and GXP.
+ - No need to install `protoc`: we use `sbt-protoc` with an embedded protoc (v3.25.x).
 
 Quick setup (macOS Apple Silicon)
-- Run: `bash tools/install-macos-deps.sh`
-- This uses Homebrew to install `protobuf` (protoc) and `ant`, and downloads a modern `protobuf-java` runtime jar (4.29.3) into `third_party/runtime/protobuf/` to match the generated sources.
+- Optional: `bash tools/install-macos-deps.sh` (only needed if you want local `ant` or to refresh the vendored protobuf-java jar; protoc is not required anymore.)
 
 ## Layout and decisions
 
@@ -30,7 +29,7 @@ Quick setup (macOS Apple Silicon)
   - `sbt compile`
 
 - Run the server (from repo root):
-  - First-time setup: `sbt prepareServerConfig` (generates `server.config` via Ant with localhost defaults)
+  - First-time setup: `sbt prepareServerConfig` (generates `server.config` via SBT token-replacement with localhost defaults; no Ant needed)
   - Then: `sbt run`
   - Defaults in `build.sbt` set:
     - `-Dwave.server.config=server.config`
@@ -60,9 +59,16 @@ Offline fallback (legacy): `sbt testBackend`
 
 - GWT client is not compiled by SBT yet. We will upgrade to GWT 2.12.2 and add a dedicated module in a later phase.
 - SBT now performs basic code generation before compiling:
-  - Protobuf Java code generated from `src/**.proto` and `src/**.protodevel` into `proto_src/` using `protoc`.
+  - Protobuf Java code generated from `src/**.proto` and `src/**.protodevel` into `proto_src/` using `sbt-protoc` (embedded protoc 3.25.x).
+    - A staging step converts `.protodevel` files to `.proto` and rewrites imports to `.proto` under `target/proto-pb-src` prior to `PB.generate`. This avoids path/relative import issues.
   - PST DTO sources generated into `gen/messages/` using the in-repo `pst` tool.
-  - GXP templates generated into `gen/gxp/` by invoking the existing Ant `gen-gxp` target.
+  - GXP templates generated into `gen/gxp/` by invoking the bundled GXP CLI (`com.google.gxp.compiler.cli.Gxpc`) directly. If generated sources already exist, generation is skipped.
+
+## Recent changes
+
+- Protobuf staging now runs before `protoc`, preventing intermittent "Could not make proto path relative" errors when compiling staged files.
+- Simplified SBT task ordering to avoid races: `generatePstMessages` depends on `generateProtos`; `compile` depends on `generatePstMessages`, `generateFlags`, and `generateGxp`.
+- Removed an unused `raw.proto` import from `block-store.proto` (was only storing serialized strings/bytes), eliminating protoc warnings.
 - Jetty upgrade to 9.4.x and JSR 356 WebSocket adoption are addressed in modernization plan and will follow once the SBT skeleton proves out.
 
 ## Troubleshooting

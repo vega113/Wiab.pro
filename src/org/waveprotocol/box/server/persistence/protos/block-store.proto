@@ -17,8 +17,6 @@
 
 syntax = "proto2";
 
-import "org/waveprotocol/wave/model/raw/raw.proto";
-
 package protoblockstore;
 
 option java_package = "org.waveprotocol.box.server.persistence.protos";
@@ -158,4 +156,3 @@ message BlockHeaderRecord {
   /** Last modified version. */
   required uint64 lastModifiedVersion = 9;
 }
-
