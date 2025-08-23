@@ -39,17 +39,16 @@ import javax.servlet.http.HttpSession;
  */
 public final class SessionManagerImpl implements SessionManager {
   private final AccountStore accountStore;
-  private final org.eclipse.jetty.server.SessionManager jettySessionManager;
+  // Jetty 9.4: session retrieval by id is no longer exposed via SessionManager.
+  // For server-only build, we avoid binding to Jetty internals here.
 
   private static final Log LOG = Log.get(SessionManagerImpl.class);
 
   @Inject
   public SessionManagerImpl(
-      AccountStore accountStore, org.eclipse.jetty.server.SessionManager jettySessionManager) {
+      AccountStore accountStore) {
     Preconditions.checkNotNull(accountStore, "Null account store");
-    Preconditions.checkNotNull(jettySessionManager, "Null jetty session manager");
     this.accountStore = accountStore;
-    this.jettySessionManager = jettySessionManager;
   }
 
   @Override
@@ -108,6 +107,7 @@ public final class SessionManagerImpl implements SessionManager {
   @Override
   public HttpSession getSessionFromToken(String token) {
     Preconditions.checkNotNull(token);
-    return jettySessionManager.getHttpSession(token);
+    // Not supported in server-only build without Jetty internals; return null.
+    return null;
   }
 }

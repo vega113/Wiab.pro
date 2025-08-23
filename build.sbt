@@ -29,6 +29,18 @@ Compile / unmanagedSources := (Compile / unmanagedSources).value.filterNot { f =
   // Exclude client trees only when under src/, not shims
   (isSrc && p.contains("/org/waveprotocol/box/webclient/")) ||
   (isSrc && p.contains("/org/waveprotocol/wave/client/")) ||
+  (isSrc && p.contains("/org/waveprotocol/wave/communication/gwt/")) ||
+  (isSrc && p.contains("/com/google/gwt/")) ||
+  (isSrc && p.contains("/com/google/wave/api/")) ||
+  (isSrc && p.contains("/org/waveprotocol/box/stat/")) ||
+  (isSrc && p.contains("/org/waveprotocol/box/expimp/")) ||
+  // GXP-dependent server RPC pages
+  (isSrc && p.endsWith("/org/waveprotocol/box/server/rpc/WaveClientServlet.java")) ||
+  (isSrc && p.endsWith("/org/waveprotocol/box/server/rpc/UserRegistrationServlet.java")) ||
+  (isSrc && p.endsWith("/org/waveprotocol/box/server/rpc/ChangePasswordServlet.java")) ||
+  (isSrc && p.endsWith("/org/waveprotocol/box/server/rpc/AuthenticationServlet.java")) ||
+  (isSrc && p.endsWith("/org/waveprotocol/box/server/rpc/GoogleAuthenticationServlet.java")) ||
+  (isSrc && p.endsWith("/org/waveprotocol/box/server/rpc/GoogleAuthenticationCallbackServlet.java")) ||
   // Exclude Socket.IO server shims
   p.endsWith("/org/waveprotocol/box/server/rpc/AbstractWaveSocketIOServlet.java") ||
   p.endsWith("/org/waveprotocol/box/server/rpc/SocketIOServerChannel.java") ||
@@ -39,27 +51,43 @@ Compile / unmanagedSources := (Compile / unmanagedSources).value.filterNot { f =
   (isSrc && p.endsWith("/org/waveprotocol/box/server/rpc/render/view/ModelAsViewProvider.java")) ||
   // Legacy helpers with client coupling that are unnecessary for server run
   p.endsWith("/org/waveprotocol/wave/concurrencycontrol/channel/ViewChannelImpl.java") ||
-  p.endsWith("/org/waveprotocol/wave/migration/helpers/FixLinkAnnotationsFilter.java")
+  p.endsWith("/org/waveprotocol/wave/migration/helpers/FixLinkAnnotationsFilter.java") ||
+  // Exclude servlets that depend on GXP-generated classes when GXP generation is disabled
+  p.endsWith("/org/waveprotocol/box/server/robots/RobotRegistrationServlet.java") ||
+  p.endsWith("/org/waveprotocol/box/server/robots/dataapi/DataApiOAuthServlet.java") ||
+  p.endsWith("/org/waveprotocol/box/server/rpc/AuthenticationServlet.java") ||
+  // Exclude generated GWT JSO implementations under gen/messages
+  p.contains("/gen/messages/") && p.contains("/jso/")
 }
 
 Test / unmanagedSourceDirectories += baseDirectory.value / "test"
 
-// Bring in vendored jars from third_party to minimize drift initially
-// Filter out jars with broken MANIFEST Class-Path entries (e.g., guava-treerangemap* referencing ${lib-dir})
-Compile / unmanagedJars ++= {
-  val all = (baseDirectory.value / "third_party" ** "*.jar").classpath
-  all.filterNot { a =>
-    val n = a.data.getName
-    val p = a.data.getPath.replace('\\','/')
-    // Exclude jars with broken manifest and legacy protobuf runtime that conflicts with modern protoc output,
-    // and exclude some problematic jars
-    n.startsWith("guava-treerangemap") ||
-    n.startsWith("guava-gwt-") ||
-    n == "protobuf-java-2.5.0.jar" ||
-    p.contains("/third_party/runtime/socketio/")
-  }
+// Bring in vendored jars from third_party (filtered). Assign rather than append to avoid duplicates/precedence issues.
+def filteredThirdParty(cp: Seq[Attributed[File]]) = cp.filterNot { a =>
+  val n = a.data.getName
+  val p = a.data.getPath.replace('\\','/')
+  // Exclude jars with broken manifest, legacy protobuf runtime, and Jetty/socketio vendored jars (we use managed Jetty).
+  n.startsWith("guava-treerangemap") ||
+  n.startsWith("guava-gwt-") ||
+  n == "protobuf-java-2.5.0.jar" ||
+  p.contains("/third_party/runtime/socketio/") ||
+  p.contains("/third_party/runtime/jetty/") ||
+  n.startsWith("gwt-dev") ||
+  n.startsWith("websocket-") ||
+  n == "servlet-api-3.1.jar"
 }
-Test / unmanagedJars ++= (baseDirectory.value / "third_party" / "test" ** "*.jar").classpath
+
+Compile / unmanagedJars := {
+  val all = (baseDirectory.value / "third_party" ** "*.jar").classpath
+  filteredThirdParty(all)
+}
+
+Test / unmanagedJars := {
+  val all = (baseDirectory.value / "third_party" ** "*.jar").classpath
+  val filtered = filteredThirdParty(all)
+  val testOnly = (baseDirectory.value / "third_party" / "test" ** "*.jar").classpath
+  filtered ++ testOnly
+}
 
 // Serve static assets from war/ via classpath resources (Jetty will still serve filesystem if desired)
 Compile / resourceDirectories += baseDirectory.value / "war"
@@ -100,11 +128,42 @@ ThisBuild / assembly / assemblyMergeStrategy := {
   case x => MergeStrategy.first
 }
 
-// Optional: When moving to managed dependencies, uncomment and pin versions
+// Managed dependencies (Jetty 9.4.x javax.servlet stack)
+lazy val JettyV = "9.4.54.v20240208"
+
 libraryDependencies ++= Seq(
   // Test stack: run JUnit tests via sbt
   "junit" % "junit" % "4.13.2" % Test,
-  "com.novocode" % "junit-interface" % "0.11" % Test
+  "com.novocode" % "junit-interface" % "0.11" % Test,
+  // Jetty 9.4.x (javax.servlet)
+  "org.eclipse.jetty" % "jetty-server" % JettyV,
+  "org.eclipse.jetty" % "jetty-servlet" % JettyV,
+  "org.eclipse.jetty" % "jetty-servlets" % JettyV,
+  "org.eclipse.jetty" % "jetty-webapp" % JettyV,
+  "org.eclipse.jetty" % "jetty-proxy" % JettyV,
+  "org.eclipse.jetty.websocket" % "websocket-servlet" % JettyV,
+  "org.eclipse.jetty.websocket" % "websocket-server" % JettyV,
+  // javax.servlet API
+  "javax.servlet" % "javax.servlet-api" % "3.1.0",
+  // Utilities
+  "commons-io" % "commons-io" % "2.15.1"
+)
+
+// Force Jetty modules to 9.4.x in case of transitive version conflicts
+dependencyOverrides ++= Seq(
+  "org.eclipse.jetty" % "jetty-util" % JettyV,
+  "org.eclipse.jetty" % "jetty-io" % JettyV,
+  "org.eclipse.jetty" % "jetty-http" % JettyV,
+  "org.eclipse.jetty" % "jetty-xml" % JettyV,
+  "org.eclipse.jetty" % "jetty-server" % JettyV,
+  "org.eclipse.jetty" % "jetty-servlet" % JettyV,
+  "org.eclipse.jetty" % "jetty-servlets" % JettyV,
+  "org.eclipse.jetty" % "jetty-webapp" % JettyV,
+  "org.eclipse.jetty.websocket" % "websocket-api" % JettyV,
+  "org.eclipse.jetty.websocket" % "websocket-common" % JettyV,
+  "org.eclipse.jetty.websocket" % "websocket-servlet" % JettyV,
+  "org.eclipse.jetty.websocket" % "websocket-server" % JettyV,
+  "org.eclipse.jetty.websocket" % "websocket-client" % JettyV
 )
 
 // Test JVM flags (Guice/cglib on JDK 17, enable assertions)
@@ -141,6 +200,37 @@ Test / unmanagedSources := (Test / unmanagedSources).value.filterNot { f =>
   p.contains("/test/org/waveprotocol/wave/concurrencycontrol/") ||
   p.contains("/test/org/waveprotocol/wave/migration/") ||
   p.contains("/test/org/waveprotocol/wave/model/document/util/")
+}
+
+// Ensure `sbt clean` removes generated sources only (dependencies/caches are preserved)
+cleanFiles ++= Seq(
+  baseDirectory.value / "proto_src",
+  baseDirectory.value / "gen" / "gxp",
+  baseDirectory.value / "gen" / "messages",
+  baseDirectory.value / "gen" / "flags"
+)
+
+// Deep clean task: removes generated sources and local sbt/coursier caches pinned via .sbtopts
+lazy val deepClean = taskKey[Unit]("Remove generated sources and project-local caches (.sbt-boot, .sbt-global, .ivy2, .coursier-cache)")
+ThisBuild / deepClean := {
+  val log  = streams.value.log
+  val base = baseDirectory.value
+  val gen  = Seq(
+    base / "proto_src",
+    base / "gen" / "gxp",
+    base / "gen" / "messages",
+    base / "gen" / "flags",
+    base / "target" / "proto-pb-src"
+  )
+  val caches = Seq(
+    base / ".sbt-boot",
+    base / ".sbt-global",
+    base / ".ivy2",
+    base / ".coursier-cache"
+  )
+  val logs = Seq(base / "_logs")
+  IO.delete(gen ++ caches ++ logs)
+  log.info("Deep clean: removed generated sources and local caches.")
 }
 
 // -----------------------------

@@ -27,7 +27,7 @@ import com.google.inject.TypeLiteral;
 import com.google.inject.name.Named;
 import com.google.inject.name.Names;
 
-import org.eclipse.jetty.server.session.HashSessionManager;
+import org.eclipse.jetty.server.session.SessionHandler;
 import org.waveprotocol.box.server.authentication.SessionManager;
 import org.waveprotocol.box.server.authentication.SessionManagerImpl;
 import org.waveprotocol.box.server.robots.register.RobotRegistrar;
@@ -132,10 +132,10 @@ public class ServerModule extends AbstractModule {
 
   @Provides
   @Singleton
-  public org.eclipse.jetty.server.SessionManager provideSessionManager(
+  public SessionHandler provideSessionHandler(
       @Named(CoreSettings.SESSION_COOKIE_MAX_AGE) int sessionCookieMaxAge) {
-    HashSessionManager sessionManager = new HashSessionManager();
-    sessionManager.getSessionCookieConfig().setMaxAge(sessionCookieMaxAge);
-    return sessionManager;
+    SessionHandler handler = new SessionHandler();
+    handler.getSessionCookieConfig().setMaxAge(sessionCookieMaxAge);
+    return handler;
   }
 }

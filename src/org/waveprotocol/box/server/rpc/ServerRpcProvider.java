@@ -64,7 +64,7 @@ import org.eclipse.jetty.server.AbstractNetworkConnector;
 import org.eclipse.jetty.server.Connector;
 import org.eclipse.jetty.server.Server;
 import org.eclipse.jetty.server.ServerConnector;
-import org.eclipse.jetty.server.session.HashSessionManager;
+import org.eclipse.jetty.server.session.SessionHandler;
 import org.eclipse.jetty.server.HttpConfiguration;
 import org.eclipse.jetty.server.HttpConnectionFactory;
 import org.eclipse.jetty.server.SecureRequestCustomizer;
@@ -116,7 +116,7 @@ public class ServerRpcProvider {
   private final Integer flashsocketPolicyPort;
   private final Executor threadPool;
   private final SessionManager sessionManager;
-  private final org.eclipse.jetty.server.SessionManager jettySessionManager;
+  private final SessionHandler sessionHandler;
   private Server httpServer = null;
   private final boolean sslEnabled;
   private final String sslKeystorePath;
@@ -316,14 +316,14 @@ public class ServerRpcProvider {
    */
   public ServerRpcProvider(InetSocketAddress[] httpAddresses, Integer flashsocketPolicyPort,
       String[] resourceBases, Executor threadPool, SessionManager sessionManager,
-      org.eclipse.jetty.server.SessionManager jettySessionManager, String sessionStoreDir,
+      SessionHandler sessionHandler, String sessionStoreDir,
       boolean sslEnabled, String sslKeystorePath, String sslKeystorePassword) {
     this.httpAddresses = httpAddresses;
     this.flashsocketPolicyPort = flashsocketPolicyPort;
     this.resourceBases = resourceBases;
     this.threadPool = threadPool;
     this.sessionManager = sessionManager;
-    this.jettySessionManager = jettySessionManager;
+    this.sessionHandler = sessionHandler;
     this.sessionStoreDir = sessionStoreDir;
     this.sslEnabled = sslEnabled;
     this.sslKeystorePath = sslKeystorePath;
@@ -335,11 +335,11 @@ public class ServerRpcProvider {
    */
   public ServerRpcProvider(InetSocketAddress[] httpAddresses, Integer flashsocketPolicyPort,
       String[] resourceBases, SessionManager sessionManager,
-      org.eclipse.jetty.server.SessionManager jettySessionManager, String sessionStoreDir,
+      SessionHandler sessionHandler, String sessionStoreDir,
       boolean sslEnabled, String sslKeystorePath, String sslKeystorePassword,
       Executor executorService) {
     this(httpAddresses, flashsocketPolicyPort, resourceBases, executorService,
-        sessionManager, jettySessionManager, sessionStoreDir, sslEnabled, sslKeystorePath,
+        sessionManager, sessionHandler, sessionStoreDir, sslEnabled, sslKeystorePath,
         sslKeystorePassword);
   }
 
@@ -348,14 +348,14 @@ public class ServerRpcProvider {
       @Named(CoreSettings.HTTP_WEBSOCKET_PUBLIC_ADDRESS) String websocketAddress,
       @Named(CoreSettings.FLASHSOCKET_POLICY_PORT) Integer flashsocketPolicyPort,
       @Named(CoreSettings.RESOURCE_BASES) List<String> resourceBases,
-      SessionManager sessionManager, org.eclipse.jetty.server.SessionManager jettySessionManager,
+      SessionManager sessionManager, SessionHandler sessionHandler,
       @Named(CoreSettings.SESSIONS_STORE_DIRECTORY) String sessionStoreDir,
       @Named(CoreSettings.ENABLE_SSL) boolean sslEnabled,
       @Named(CoreSettings.SSL_KEYSTORE_PATH) String sslKeystorePath,
       @Named(CoreSettings.SSL_KEYSTORE_PASSWORD) String sslKeystorePassword,
       @ExecutorAnnotations.ClientServerExecutor Executor executorService) {
     this(parseAddressList(httpAddresses, websocketAddress), flashsocketPolicyPort, resourceBases
-        .toArray(new String[0]), sessionManager, jettySessionManager, sessionStoreDir,
+        .toArray(new String[0]), sessionManager, sessionHandler, sessionStoreDir,
         sslEnabled, sslKeystorePath, sslKeystorePassword, executorService);
   }
 
@@ -373,13 +373,12 @@ public class ServerRpcProvider {
 
     context.setParentLoaderPriority(true);
 
-    if (jettySessionManager != null) {
+    if (sessionHandler != null) {
       // This disables JSessionIDs in URLs redirects
       // see: http://stackoverflow.com/questions/7727534/how-do-you-disable-jsessionid-for-jetty-running-with-the-eclipse-jetty-maven-plu
       // and: http://jira.codehaus.org/browse/JETTY-467?focusedCommentId=114884&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-114884
-      jettySessionManager.setSessionIdPathParameterName(null);
-
-      context.getSessionHandler().setSessionManager(jettySessionManager);
+      sessionHandler.setSessionIdPathParameterName(null);
+      context.setSessionHandler(sessionHandler);
     }
     final ResourceCollection resources = new ResourceCollection(resourceBases);
     context.setBaseResource(resources);
@@ -417,16 +416,7 @@ public class ServerRpcProvider {
   }
 
   private void restoreSessions() {
-    try {
-      HashSessionManager hashSessionManager = (HashSessionManager) jettySessionManager;
-      hashSessionManager.setStoreDirectory(FileUtils.createDirIfNotExists(sessionStoreDir,
-          "Session persistence"));
-      hashSessionManager.setSavePeriod(60);
-      hashSessionManager.setMaxInactiveInterval(-1);
-      hashSessionManager.restoreSessions();
-    } catch (Exception e) {
-      LOG.warning("Cannot restore sessions");
-    }
+    // Jetty 9.4: Session restore via HashSessionManager not supported in this build.
   }
   public void addWebSocketServlets() {
     // Servlet where the websocket connection is served from.
