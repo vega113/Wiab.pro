@@ -21,3 +21,9 @@
 /proto_src/
 /gen/
 /org/waveprotocol/
+
+# Local sbt/coursier caches (pinned via .sbtopts)
+/.sbt-global/
+/.sbt-boot/
+/.ivy2/
+/.coursier-cache/

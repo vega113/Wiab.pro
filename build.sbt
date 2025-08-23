@@ -18,8 +18,29 @@ Compile / unmanagedSourceDirectories ++= Seq(
   baseDirectory.value / "proto_src",
   baseDirectory.value / "gen" / "gxp",
   baseDirectory.value / "gen" / "messages",
-  baseDirectory.value / "gen" / "flags"
+  baseDirectory.value / "gen" / "flags",
+  baseDirectory.value / "gen" / "shims"
 )
+
+// Exclude GWT client and legacy Socket.IO server shims from compilation
+Compile / unmanagedSources := (Compile / unmanagedSources).value.filterNot { f =>
+  val p = f.getPath.replace('\\', '/')
+  val isSrc = p.contains("/src/")
+  // Exclude client trees only when under src/, not shims
+  (isSrc && p.contains("/org/waveprotocol/box/webclient/")) ||
+  (isSrc && p.contains("/org/waveprotocol/wave/client/")) ||
+  // Exclude Socket.IO server shims
+  p.endsWith("/org/waveprotocol/box/server/rpc/AbstractWaveSocketIOServlet.java") ||
+  p.endsWith("/org/waveprotocol/box/server/rpc/SocketIOServerChannel.java") ||
+  p.endsWith("/org/waveprotocol/box/webclient/client/WaveSocketFactory.java") ||
+  // Specific render view classes that couple to client (keep core render enabled).
+  // Exclude only if coming from src/, allow shims under gen/shims.
+  (isSrc && p.endsWith("/org/waveprotocol/box/server/rpc/render/view/builder/TagsViewBuilder.java")) ||
+  (isSrc && p.endsWith("/org/waveprotocol/box/server/rpc/render/view/ModelAsViewProvider.java")) ||
+  // Legacy helpers with client coupling that are unnecessary for server run
+  p.endsWith("/org/waveprotocol/wave/concurrencycontrol/channel/ViewChannelImpl.java") ||
+  p.endsWith("/org/waveprotocol/wave/migration/helpers/FixLinkAnnotationsFilter.java")
+}
 
 Test / unmanagedSourceDirectories += baseDirectory.value / "test"
 
@@ -29,10 +50,13 @@ Compile / unmanagedJars ++= {
   val all = (baseDirectory.value / "third_party" ** "*.jar").classpath
   all.filterNot { a =>
     val n = a.data.getName
-    // Exclude jars with broken manifest and legacy protobuf runtime that conflicts with modern protoc output
+    val p = a.data.getPath.replace('\\','/')
+    // Exclude jars with broken manifest and legacy protobuf runtime that conflicts with modern protoc output,
+    // and exclude some problematic jars
     n.startsWith("guava-treerangemap") ||
     n.startsWith("guava-gwt-") ||
-    n == "protobuf-java-2.5.0.jar"
+    n == "protobuf-java-2.5.0.jar" ||
+    p.contains("/third_party/runtime/socketio/")
   }
 }
 Test / unmanagedJars ++= (baseDirectory.value / "third_party" / "test" ** "*.jar").classpath
@@ -63,7 +87,7 @@ import sbtassembly.AssemblyPlugin.autoImport._
 import sbtassembly.MergeStrategy
 
 // Assembly: build a runnable fat JAR for ServerMain including unmanaged jars
-ThisBuild / assembly / mainClass := (Compile / mainClass).value
+assembly / mainClass := (Compile / mainClass).value
 ThisBuild / assembly / assemblyJarName := s"${name.value}-server-${version.value}.jar"
 ThisBuild / assembly / test := {}
 ThisBuild / assembly / assemblyMergeStrategy := {
@@ -107,6 +131,17 @@ Test / testOptions += Tests.Argument(TestFrameworks.JUnit, "-v")
 
 // Make test resources available (e.g., *.schema stored under test/)
 Test / unmanagedResourceDirectories += baseDirectory.value / "test"
+
+// Exclude client/GWT-dependent tests from compilation (server-only phase)
+Test / unmanagedSources := (Test / unmanagedSources).value.filterNot { f =>
+  val p = f.getPath.replace('\\', '/')
+  p.contains("/org/waveprotocol/wave/client/") ||
+  p.contains("/org/waveprotocol/box/webclient/") ||
+  p.contains("/org/waveprotocol/box/server/rpc/render/") ||
+  p.contains("/test/org/waveprotocol/wave/concurrencycontrol/") ||
+  p.contains("/test/org/waveprotocol/wave/migration/") ||
+  p.contains("/test/org/waveprotocol/wave/model/document/util/")
+}
 
 // -----------------------------
 // Codegen tasks (Phase 2, minimal)
