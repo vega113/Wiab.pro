@@ -19,13 +19,6 @@
 
 package org.waveprotocol.box.server.rpc;
 
-import com.glines.socketio.server.SocketIOInbound;
-import com.glines.socketio.server.Transport;
-import com.glines.socketio.server.transport.FlashSocketTransport;
-import com.glines.socketio.server.transport.HTMLFileTransport;
-import com.glines.socketio.server.transport.JSONPPollingTransport;
-import com.glines.socketio.server.transport.XHRMultipartTransport;
-import com.glines.socketio.server.transport.XHRPollingTransport;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
@@ -71,8 +64,11 @@ import org.eclipse.jetty.server.AbstractNetworkConnector;
 import org.eclipse.jetty.server.Connector;
 import org.eclipse.jetty.server.Server;
 import org.eclipse.jetty.server.ServerConnector;
-import org.eclipse.jetty.server.nio.SelectChannelConnector;
 import org.eclipse.jetty.server.session.HashSessionManager;
+import org.eclipse.jetty.server.HttpConfiguration;
+import org.eclipse.jetty.server.HttpConnectionFactory;
+import org.eclipse.jetty.server.SecureRequestCustomizer;
+import org.eclipse.jetty.server.SslConnectionFactory;
 import org.eclipse.jetty.servlet.DefaultServlet;
 import org.eclipse.jetty.servlet.ServletHolder;
 import org.eclipse.jetty.servlets.GzipFilter;
@@ -170,25 +166,7 @@ public class ServerRpcProvider {
     }
   }
 
-  static class SocketIOConnection extends Connection {
-    private final SocketIOServerChannel socketChannel;
-
-    @Inject
-    SocketIOConnection(ServerRpcProvider provider) {
-      super(provider);
-      socketChannel = new SocketIOServerChannel(this);
-      expectMessages(socketChannel);
-    }
-
-    @Override
-    protected void sendMessage(int sequenceNo, Message message) {
-      socketChannel.sendMessage(sequenceNo, message);
-    }
-
-    public SocketIOServerChannel getWebSocketServerChannel() {
-      return socketChannel;
-    }
-  }
+  // Socket.IO support removed during modernization
 
   static abstract class Connection implements ProtoCallback {
     private final Map<Integer, ServerRpcController> activeRpcs =
@@ -522,10 +500,6 @@ public class ServerRpcProvider {
     }
   }
 
-  /**
-   * @return a list of {@link SelectChannelConnector} each bound to a host:port
-   *         pair form the list addresses.
-   */
   private List<Connector> getSelectChannelConnectors(InetSocketAddress[] httpAddresses) {
     List<Connector> list = Lists.newArrayList();
     String[] excludeCiphers = {"SSL_RSA_EXPORT_WITH_RC4_40_MD5", "SSL_RSA_EXPORT_WITH_DES40_CBC_SHA",
@@ -533,6 +507,8 @@ public class ServerRpcProvider {
                                "SSL_DHE_RSA_WITH_DES_CBC_SHA", "TLS_DHE_RSA_WITH_AES_128_CBC_SHA",
                                "SSL_DHE_RSA_WITH_3DES_EDE_CBC_SHA", "TLS_DHE_RSA_WITH_AES_256_CBC_SHA"};
     SslContextFactory sslContextFactory = null;
+    HttpConfiguration httpConfig = new HttpConfiguration();
+    httpConfig.addCustomizer(new SecureRequestCustomizer());
 
     if (sslEnabled) {
       Preconditions.checkState(sslKeystorePath != null && !sslKeystorePath.isEmpty(),
@@ -540,9 +516,9 @@ public class ServerRpcProvider {
       Preconditions.checkState(sslKeystorePassword != null && !sslKeystorePassword.isEmpty(),
           "SSL Keystore password left blank");
 
-      sslContextFactory = new SslContextFactory(sslKeystorePath);
+      sslContextFactory = new SslContextFactory();
+      sslContextFactory.setKeyStorePath(sslKeystorePath);
       sslContextFactory.setKeyStorePassword(sslKeystorePassword);
-      sslContextFactory.setRenegotiationAllowed(false);
       sslContextFactory.setExcludeCipherSuites(excludeCiphers);
 
       // Note: we only actually needed client auth for AuthenticationServlet.
@@ -552,15 +528,16 @@ public class ServerRpcProvider {
     }
 
     for (InetSocketAddress address : httpAddresses) {
-      ServerConnector connector;
-      if (sslEnabled) {
-        connector = new ServerConnector(httpServer, sslContextFactory);
-      } else {
-        connector = new ServerConnector(httpServer);
-      }
+      ServerConnector connector =
+          sslEnabled
+              ? new ServerConnector(
+                  httpServer,
+                  new SslConnectionFactory(sslContextFactory, "http/1.1"),
+                  new HttpConnectionFactory(httpConfig))
+              : new ServerConnector(httpServer);
       connector.setHost(address.getAddress().getHostAddress());
       connector.setPort(address.getPort());
-      connector.setIdleTimeout(0);
+      // Use Jetty default idle timeout; previous code set 0 (no timeout).
       list.add(connector);
     }
 
@@ -610,46 +587,7 @@ public class ServerRpcProvider {
     }
   }
 
-  @SuppressWarnings("serial")
-  @Singleton
-  public static class WaveSocketIOServlet extends HttpServlet {
-
-    private final ServerRpcProvider provider;
-    private final Provider<SocketIOConnection> socketIOConnection;
-
-    @Inject
-    public WaveSocketIOServlet(ServerRpcProvider provider, Provider<SocketIOConnection> socketIOConnection) {
-      this.provider = provider;
-      this.socketIOConnection = socketIOConnection;
-    }
-
-    AbstractWaveSocketIOServlet socketIOServlet = new AbstractWaveSocketIOServlet( new Transport[] {
-        new XHRMultipartTransport(), new XHRPollingTransport(), new FlashSocketTransport(),
-        // TODO(akaplanov): restore JettyWebSocketTransport when it will updated to Jetty v9.
-        new JSONPPollingTransport(), new HTMLFileTransport()}) {
-      @Override
-      protected SocketIOInbound doSocketIOConnect(final HttpServletRequest req) {
-        return socketIOConnection.get().getWebSocketServerChannel();
-      }
-    };
-
-    @Override
-    public void init(ServletConfig config) throws ServletException {
-      socketIOServlet.init(config);
-    }
-
-    @Override
-    protected void service(HttpServletRequest req, HttpServletResponse resp)
-        throws ServletException, IOException {
-      socketIOServlet.service(req, resp);
-    }
-
-    @Override
-    public void service(ServletRequest req, ServletResponse res)
-        throws ServletException, IOException {
-      socketIOServlet.service(req, res);
-    }
-  }
+  // Socket.IO servlet removed during modernization
 
   /**
    * Returns the socket the WebSocket server is listening on.

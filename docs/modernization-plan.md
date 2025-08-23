@@ -23,6 +23,9 @@ This document summarizes the current state of the Wiab.pro codebase (a fork of A
 - Disabled legacy Socket.IO endpoint mapping (`/socket.io/*`) in `ServerRpcProvider.addWebSocketServlets`.
   - Removes Flash/JSONP/XHR fallbacks; only Jetty WebSocket servlet remains at `/socket`.
   - Socket.IO classes remain in the tree for now but are unused; scheduled for removal after Jetty upgrade lands.
+- Introduced server shims to keep server build decoupled from the webclient while preserving APIs:
+  - `gen/shims/org/waveprotocol/box/webclient/search/WaveContext` provides only `getConversations()`
+  - Shared code (e.g., `TitleHelper`) still compiles against the shim; the real client class will replace it when the client module is enabled.
 
 Planned next steps (per phases):
 - Replace the batched `protoc` invocation with `sbt-protoc` (or `protoc-jar`) so `protoc` is fully managed by SBT.
@@ -125,8 +128,9 @@ Deliverable: `sbt compile` generates protos, PST DTOs, and GXP sources without e
 ### Phase 3 – Server Dependency Modernization (still javax.servlet)
 
 - Jetty:
-  - Upgrade to Jetty 9.4.x (last javax.servlet line; compatible with Java 17).
-  - Update imports/usages if any deprecated APIs changed (e.g., connector setup). Current code largely uses `ServerConnector` already; ensure no lingering `SelectChannelConnector` usage.
+  - Upgraded to Jetty 9.4.x (managed deps). Vendored Jetty jars excluded from classpath.
+  - Updated SSL connector setup to use `SslContextFactory.Server`, `SslConnectionFactory`, and `HttpConnectionFactory` with a `SecureRequestCustomizer`.
+  - Removed legacy `SelectChannelConnector` import; only `ServerConnector` is used.
 - WebSockets:
   - Continue to use Jetty WebSocketServlet for now.
   - Remove legacy Socket.IO and FlashSocket transports (`com.glines.socketio.*`, `FlashSocketTransport`) and all related init parameters.
@@ -142,7 +146,7 @@ Deliverable: `sbt compile` generates protos, PST DTOs, and GXP sources without e
 - Other libraries (stability first):
   - Keep protobuf 2.5.0, Guava 16.0.1, Gson 2.2.2, Lucene 3.5, etc., during this phase to reduce blast radius.
 
-Deliverable: server runs on Java 17 with Jetty 9.4, using standard WebSockets only.
+Deliverable: server runs on Java 17 with Jetty 9.4, using standard WebSockets only. (Socket.IO disabled.)
 
 ### Server Container Strategy (Jetty vs. Alternatives)
 

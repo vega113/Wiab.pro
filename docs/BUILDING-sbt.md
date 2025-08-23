@@ -65,6 +65,18 @@ Offline fallback (legacy): `sbt testBackend`
   - PST DTO sources generated into `gen/messages/` using the in-repo `pst` tool.
   - GXP templates generated into `gen/gxp/` by invoking the bundled GXP CLI (`com.google.gxp.compiler.cli.Gxpc`) directly. If generated sources already exist, generation is skipped.
 
+## Server Shims
+
+- Purpose: Allow server-only builds on JDK 17 without pulling the legacy webclient into the classpath while preserving future client compatibility.
+- Location: `gen/shims/` is on the server classpath. It contains minimal stand‑ins for client types the shared server code references.
+  - Provided shims:
+    - `org.waveprotocol.box.webclient.search.WaveContext` (conversations + wave accessors)
+    - `org.waveprotocol.box.server.rpc.render.view.builder.TagsViewBuilder` (minimal HTML builder without GWT deps)
+- When enabling the client:
+  - Remove `gen/shims/` from `Compile / unmanagedSourceDirectories`.
+  - Re-include the real webclient sources under a dedicated client module.
+  - The real `WaveContext` replaces the shim transparently (same FQN).
+
 ## Recent changes
 
 - Protobuf staging now runs before `protoc`, preventing intermittent "Could not make proto path relative" errors when compiling staged files.
