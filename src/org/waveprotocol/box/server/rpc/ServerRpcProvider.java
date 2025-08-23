@@ -71,7 +71,7 @@ import org.eclipse.jetty.server.SecureRequestCustomizer;
 import org.eclipse.jetty.server.SslConnectionFactory;
 import org.eclipse.jetty.servlet.DefaultServlet;
 import org.eclipse.jetty.servlet.ServletHolder;
-import org.eclipse.jetty.servlets.GzipFilter;
+import org.eclipse.jetty.server.handler.gzip.GzipHandler;
 import org.eclipse.jetty.util.resource.ResourceCollection;
 import org.eclipse.jetty.util.ssl.SslContextFactory;
 import org.eclipse.jetty.webapp.WebAppContext;
@@ -402,8 +402,11 @@ public class ServerRpcProvider {
 
       context.addEventListener(contextListener);
       context.addFilter(GuiceFilter.class, "/*", EnumSet.allOf(DispatcherType.class));
-      context.addFilter(GzipFilter.class, "/webclient/*", EnumSet.allOf(DispatcherType.class));
-      httpServer.setHandler(context);
+      // Jetty 9.4: Prefer GzipHandler over deprecated GzipFilter
+      GzipHandler gzip = new GzipHandler();
+      gzip.setIncludedPaths("/webclient/*", "/static/*");
+      gzip.setHandler(context);
+      httpServer.setHandler(gzip);
 
       httpServer.start();
       restoreSessions();
@@ -431,6 +434,7 @@ public class ServerRpcProvider {
     // (acts like a standard file-based web server).
     addServlet("/static/*", DefaultServlet.class);
     addServlet("/webclient/*", DefaultServlet.class);
+    addServlet("/render/*", DefaultServlet.class);
   }
 
   public ServletModule getServletModule(final Injector injector) {
@@ -477,9 +481,12 @@ public class ServerRpcProvider {
             if (!addresses.contains(address)) {
               addresses.add(address);
             } else {
-              LOG.warning(
-                  "Ignoring duplicate address in http addresses list: Duplicate entry '" + str
-                      + "' resolved to " + address.getAddress().getHostAddress());
+              // Avoid warning if duplicate comes from the websocketAddress value
+              if (!str.equals(websocketAddress)) {
+                LOG.warning(
+                    "Ignoring duplicate address in http addresses list: Duplicate entry '" + str
+                        + "' resolved to " + address.getAddress().getHostAddress());
+              }
             }
           } catch (IOException e) {
             LOG.severe("Unable to process address " + str, e);

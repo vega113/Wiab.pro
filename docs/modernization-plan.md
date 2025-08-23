@@ -23,6 +23,13 @@ This document summarizes the current state of the Wiab.pro codebase (a fork of A
 - Disabled legacy Socket.IO endpoint mapping (`/socket.io/*`) in `ServerRpcProvider.addWebSocketServlets`.
   - Removes Flash/JSONP/XHR fallbacks; only Jetty WebSocket servlet remains at `/socket`.
   - Socket.IO classes remain in the tree for now but are unused; scheduled for removal after Jetty upgrade lands.
+- GXP generation fixed: use `gxpc` with `--source` + `--dir` + `--output_language java`, passing all `*.gxp` templates.
+- Re-enabled login and client pages:
+  - `/auth/signin` → `AuthenticationServlet` (GXP-backed)
+  - `/` → `WaveClientServlet` (GXP-backed)
+- Static mappings added for non-GWT pages: `/render/*` served by DefaultServlet.
+- Replaced deprecated `GzipFilter` with `GzipHandler` (Jetty 9.4), enabled for `/webclient/*` and `/static/*`.
+- Removed noisy duplicate address warning when the websocket address equals one of the HTTP listener addresses.
 - Introduced server shims to keep server build decoupled from the webclient while preserving APIs:
   - `gen/shims/org/waveprotocol/box/webclient/search/WaveContext` provides only `getConversations()`
   - Shared code (e.g., `TitleHelper`) still compiles against the shim; the real client class will replace it when the client module is enabled.

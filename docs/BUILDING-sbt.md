@@ -37,6 +37,10 @@ Quick setup (macOS Apple Silicon)
     - `-Djava.security.auth.login.config=jaas.config`
   - To override: `sbt "set Compile / javaOptions += \"-Dwave.server.config=/path/to/server.config\"" run`
   - WebSocket endpoint: `/socket` (Socket.IO `/socket.io/*` is disabled in modernization Phase 3).
+  - HTTP endpoints:
+    - `/auth/signin` (GXP-backed login page)
+    - `/` (Wave client page; redirects to signin when not authenticated)
+    - `/static/*`, `/render/*`, `/webclient/*` (served by Jetty DefaultServlet; GWT bundle not built in this phase)
 
 - Package fat JAR (later):
   - Build a runnable fat jar with:
@@ -59,6 +63,7 @@ Offline fallback (legacy): `sbt testBackend`
 ## Notes
 
 - GWT client is not compiled by SBT yet. We will upgrade to GWT 2.12.2 and add a dedicated module in a later phase.
+- Jetty gzip: migrated from deprecated `GzipFilter` to `GzipHandler` (enabled for `/webclient/*` and `/static/*`).
 - SBT now performs basic code generation before compiling:
   - Protobuf Java code generated from `src/**.proto` and `src/**.protodevel` into `proto_src/` using `sbt-protoc` (embedded protoc 3.25.x).
     - A staging step converts `.protodevel` files to `.proto` and rewrites imports to `.proto` under `target/proto-pb-src` prior to `PB.generate`. This avoids path/relative import issues.
