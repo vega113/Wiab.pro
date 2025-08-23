@@ -13,3 +13,7 @@
 /_indexes/
 /_sessions/
 /sbt-assembly.log
+
+# Generated sources (do not commit)
+/proto_src/
+/gen/
