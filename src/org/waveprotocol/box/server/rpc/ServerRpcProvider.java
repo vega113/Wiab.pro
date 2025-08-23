@@ -496,7 +496,7 @@ public class ServerRpcProvider {
                                "SSL_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA", "SSL_RSA_WITH_DES_CBC_SHA",
                                "SSL_DHE_RSA_WITH_DES_CBC_SHA", "TLS_DHE_RSA_WITH_AES_128_CBC_SHA",
                                "SSL_DHE_RSA_WITH_3DES_EDE_CBC_SHA", "TLS_DHE_RSA_WITH_AES_256_CBC_SHA"};
-    SslContextFactory sslContextFactory = null;
+    SslContextFactory.Server sslContextFactory = null;
     HttpConfiguration httpConfig = new HttpConfiguration();
     httpConfig.addCustomizer(new SecureRequestCustomizer());
 
@@ -506,7 +506,7 @@ public class ServerRpcProvider {
       Preconditions.checkState(sslKeystorePassword != null && !sslKeystorePassword.isEmpty(),
           "SSL Keystore password left blank");
 
-      sslContextFactory = new SslContextFactory();
+      sslContextFactory = new SslContextFactory.Server();
       sslContextFactory.setKeyStorePath(sslKeystorePath);
       sslContextFactory.setKeyStorePassword(sslKeystorePassword);
       sslContextFactory.setExcludeCipherSuites(excludeCiphers);

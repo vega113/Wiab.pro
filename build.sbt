@@ -31,9 +31,9 @@ Compile / unmanagedSources := (Compile / unmanagedSources).value.filterNot { f =
   (isSrc && p.contains("/org/waveprotocol/wave/client/")) ||
   (isSrc && p.contains("/org/waveprotocol/wave/communication/gwt/")) ||
   (isSrc && p.contains("/com/google/gwt/")) ||
-  (isSrc && p.contains("/com/google/wave/api/")) ||
-  (isSrc && p.contains("/org/waveprotocol/box/stat/")) ||
   (isSrc && p.contains("/org/waveprotocol/box/expimp/")) ||
+  // Exclude stat shims since we have the real source files
+  (p.contains("/gen/shims/") && p.contains("/org/waveprotocol/box/stat/")) ||
   // GXP-dependent server RPC pages
   (isSrc && p.endsWith("/org/waveprotocol/box/server/rpc/WaveClientServlet.java")) ||
   (isSrc && p.endsWith("/org/waveprotocol/box/server/rpc/UserRegistrationServlet.java")) ||
@@ -57,7 +57,10 @@ Compile / unmanagedSources := (Compile / unmanagedSources).value.filterNot { f =
   p.endsWith("/org/waveprotocol/box/server/robots/dataapi/DataApiOAuthServlet.java") ||
   p.endsWith("/org/waveprotocol/box/server/rpc/AuthenticationServlet.java") ||
   // Exclude generated GWT JSO implementations under gen/messages
-  p.contains("/gen/messages/") && p.contains("/jso/")
+  p.contains("/gen/messages/") && p.contains("/jso/") ||
+  // Exclude GWT-only JSON serializers that reference JSO implementations
+  (isSrc && p.endsWith("/org/waveprotocol/wave/model/raw/serialization/JsoSerializerAdaptor.java")) ||
+  (isSrc && p.endsWith("/org/waveprotocol/wave/model/raw/serialization/JsoSerializer.java"))
 }
 
 Test / unmanagedSourceDirectories += baseDirectory.value / "test"
@@ -145,6 +148,8 @@ libraryDependencies ++= Seq(
   "org.eclipse.jetty.websocket" % "websocket-server" % JettyV,
   // javax.servlet API
   "javax.servlet" % "javax.servlet-api" % "3.1.0",
+  // Protobuf runtime for generated sources
+  "com.google.protobuf" % "protobuf-java" % "3.25.3",
   // Utilities
   "commons-io" % "commons-io" % "2.15.1"
 )

@@ -314,8 +314,7 @@ public class ServerMain {
   }
 
   private static void setupJettyLogging() {
-    Properties properties = new Properties();
-    properties.setProperty("org.eclipse.jetty.LEVEL", "WARN");
-    org.eclipse.jetty.util.log.StdErrLog.setProperties(properties);
- }
+    // Jetty 9.4: configure logging via system properties; StdErrLog.setProperties was removed.
+    System.setProperty("org.eclipse.jetty.LEVEL", "WARN");
+  }
 }
