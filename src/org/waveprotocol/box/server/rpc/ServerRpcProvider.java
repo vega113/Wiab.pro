@@ -86,7 +86,7 @@ import javax.websocket.Endpoint;
 import javax.websocket.EndpointConfig;
 import javax.websocket.Session;
 import javax.websocket.server.ServerEndpointConfig;
-import org.eclipse.jetty.websocket.jsr356.server.ServerContainer;
+import javax.websocket.server.ServerContainer;
 import org.eclipse.jetty.websocket.jsr356.server.deploy.WebSocketServerContainerInitializer;
 import org.waveprotocol.box.server.CoreSettings;
 import org.waveprotocol.box.server.executor.ExecutorAnnotations;
@@ -490,6 +490,12 @@ public class ServerRpcProvider {
 
     Jsr356WebSocketChannel getChannel() {
       return socketChannel;
+    }
+
+    @Override
+    @Timed
+    protected void sendMessage(int sequenceNo, Message message) {
+      socketChannel.sendMessage(sequenceNo, message);
     }
   }
 

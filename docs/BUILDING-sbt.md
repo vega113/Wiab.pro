@@ -37,10 +37,11 @@ Quick setup (macOS Apple Silicon)
     - `-Djava.security.auth.login.config=jaas.config`
   - To override: `sbt "set Compile / javaOptions += \"-Dwave.server.config=/path/to/server.config\"" run`
 - WebSocket endpoint: `/socket` via JSR 356 (javax.websocket). Socket.IO `/socket.io/*` is disabled in modernization Phase 3.
-  - HTTP endpoints:
+- HTTP endpoints:
     - `/auth/signin` (GXP-backed login page)
     - `/` (Wave client page; redirects to signin when not authenticated)
     - `/static/*`, `/render/*`, `/webclient/*` (served by Jetty DefaultServlet; GWT bundle not built in this phase)
+    - `/static/ws-test.html` (simple page to test WebSocket handshake at `/socket`)
 
 - Package fat JAR (later):
   - Build a runnable fat jar with:
