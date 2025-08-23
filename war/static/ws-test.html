@@ -61,11 +61,12 @@
     }
 
     // Safe no-op message: TransportAuthenticationRequest with dummy token
+    // NOTE: PST JSON uses numeric field keys; token is field "1"
     function sendAuth() {
       const wrapper = {
         messageType: 'TransportAuthenticationRequest',
         sequenceNumber: seq++,
-        message: { token: 'dummy' }
+        message: { "1": 'dummy' }
       };
       sendWrapper(wrapper);
     }
@@ -94,4 +95,3 @@
   <script>document.getElementById('ep').textContent = wsURL();</script>
 </body>
 </html>
-

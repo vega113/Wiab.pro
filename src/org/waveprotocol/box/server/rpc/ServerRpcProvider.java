@@ -84,6 +84,7 @@ import org.eclipse.jetty.websocket.servlet.WebSocketServletFactory;
 import javax.websocket.CloseReason;
 import javax.websocket.Endpoint;
 import javax.websocket.EndpointConfig;
+import javax.websocket.MessageHandler;
 import javax.websocket.Session;
 import javax.websocket.server.ServerEndpointConfig;
 import javax.websocket.server.ServerContainer;
@@ -189,8 +190,6 @@ public class ServerRpcProvider {
     private final ServerRpcProvider provider;
 
     /**
-     * @param loggedInUser The currently logged in user, or null if no user is
-     *        logged in.
      * @param provider
      */
     public Connection(ServerRpcProvider provider) {
@@ -511,7 +510,12 @@ public class ServerRpcProvider {
     public void onOpen(Session session, EndpointConfig config) {
       connection = new Jsr356WebSocketConnection(provider);
       connection.getChannel().bind(session);
-      session.addMessageHandler(String.class, msg -> connection.getChannel().handleMessageString(msg));
+      session.addMessageHandler(new MessageHandler.Whole<String>() {
+        @Override
+        public void onMessage(String msg) {
+          connection.getChannel().handleMessageString(msg);
+        }
+      });
     }
 
     @Override
