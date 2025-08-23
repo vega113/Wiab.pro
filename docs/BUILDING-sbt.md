@@ -36,7 +36,7 @@ Quick setup (macOS Apple Silicon)
     - `-Djava.util.logging.config.file=wiab-logging.conf`
     - `-Djava.security.auth.login.config=jaas.config`
   - To override: `sbt "set Compile / javaOptions += \"-Dwave.server.config=/path/to/server.config\"" run`
-  - WebSocket endpoint: `/socket` (Socket.IO `/socket.io/*` is disabled in modernization Phase 3).
+- WebSocket endpoint: `/socket` via JSR 356 (javax.websocket). Socket.IO `/socket.io/*` is disabled in modernization Phase 3.
   - HTTP endpoints:
     - `/auth/signin` (GXP-backed login page)
     - `/` (Wave client page; redirects to signin when not authenticated)

@@ -30,6 +30,12 @@ This document summarizes the current state of the Wiab.pro codebase (a fork of A
 - Static mappings added for non-GWT pages: `/render/*` served by DefaultServlet.
 - Replaced deprecated `GzipFilter` with `GzipHandler` (Jetty 9.4), enabled for `/webclient/*` and `/static/*`.
 - Removed noisy duplicate address warning when the websocket address equals one of the HTTP listener addresses.
+
+JSR 356 WebSockets (in progress)
+- Added `javax.websocket-api` and Jetty's `javax-websocket-server-impl`.
+- Registered a standard JSR 356 endpoint at `/socket` using `WebSocketServerContainerInitializer`.
+- Implemented an adapter endpoint that reuses existing `WebSocketChannel` message framing and `ProtoCallback` pipeline, keeping higher layers unchanged.
+- This removes the container coupling to Jetty’s `WebSocketServlet` while staying on Jetty 9.4.
 - Introduced server shims to keep server build decoupled from the webclient while preserving APIs:
   - `gen/shims/org/waveprotocol/box/webclient/search/WaveContext` provides only `getConversations()`
   - Shared code (e.g., `TitleHelper`) still compiles against the shim; the real client class will replace it when the client module is enabled.

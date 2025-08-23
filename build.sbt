@@ -145,6 +145,9 @@ libraryDependencies ++= Seq(
   "org.eclipse.jetty" % "jetty-proxy" % JettyV,
   "org.eclipse.jetty.websocket" % "websocket-servlet" % JettyV,
   "org.eclipse.jetty.websocket" % "websocket-server" % JettyV,
+  // JSR 356 (javax.websocket) API + Jetty 9.4 server implementation
+  "javax.websocket" % "javax.websocket-api" % "1.1",
+  "org.eclipse.jetty.websocket" % "javax-websocket-server-impl" % JettyV,
   // javax.servlet API
   "javax.servlet" % "javax.servlet-api" % "3.1.0",
   // Protobuf runtime for generated sources
