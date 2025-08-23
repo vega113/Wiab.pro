@@ -19,6 +19,11 @@ This document summarizes the current state of the Wiab.pro codebase (a fork of A
 - Tests: `sbt test` excludes GWT/Large/MongoDB and federation packages; verbosity enabled for debugging.
 - Packaging: `sbt-assembly` configured to produce a runnable fat JAR for `ServerMain`.
 
+### Phase 3 progress
+- Disabled legacy Socket.IO endpoint mapping (`/socket.io/*`) in `ServerRpcProvider.addWebSocketServlets`.
+  - Removes Flash/JSONP/XHR fallbacks; only Jetty WebSocket servlet remains at `/socket`.
+  - Socket.IO classes remain in the tree for now but are unused; scheduled for removal after Jetty upgrade lands.
+
 Planned next steps (per phases):
 - Replace the batched `protoc` invocation with `sbt-protoc` (or `protoc-jar`) so `protoc` is fully managed by SBT.
 - Begin Phase 3 dependency modernization (Jetty 9.4.x, remove legacy Socket.IO/Flash transports) once current server remains stable on JDK 17.

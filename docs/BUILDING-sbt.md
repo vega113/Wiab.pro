@@ -36,6 +36,7 @@ Quick setup (macOS Apple Silicon)
     - `-Djava.util.logging.config.file=wiab-logging.conf`
     - `-Djava.security.auth.login.config=jaas.config`
   - To override: `sbt "set Compile / javaOptions += \"-Dwave.server.config=/path/to/server.config\"" run`
+  - WebSocket endpoint: `/socket` (Socket.IO `/socket.io/*` is disabled in modernization Phase 3).
 
 - Package fat JAR (later):
   - Build a runnable fat jar with:

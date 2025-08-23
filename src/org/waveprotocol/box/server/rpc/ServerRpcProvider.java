@@ -456,36 +456,8 @@ public class ServerRpcProvider {
     // TODO(zamfi): fix to let messages span frames.
     wsholder.setInitParameter("bufferSize", "" + BUFFER_SIZE);
 
-    // Servlet where the websocket connection is served from.
-    ServletHolder sioholder = addServlet("/socket.io/*", WaveSocketIOServlet.class );
-    // TODO(zamfi): fix to let messages span frames.
-    sioholder.setInitParameter("bufferSize", "" + BUFFER_SIZE);
-    // Set flash policy server parameters
-    String flashPolicyServerHost = "localhost";
-    StringBuilder flashPolicyAllowedPorts = new StringBuilder();
-    /*
-     * Loop through addresses, collect list of ports, and determine if we are to use "localhost"
-     * of the AnyHost wildcard.
-     */
-    for (InetSocketAddress addr: httpAddresses) {
-      if (flashPolicyAllowedPorts.length() > 0) {
-        flashPolicyAllowedPorts.append(",");
-      }
-      flashPolicyAllowedPorts.append(addr.getPort());
-      if (!addr.getAddress().isLoopbackAddress()) {
-        // Until it's possible to pass a list of address, this is the only valid alternative.
-        flashPolicyServerHost = "0.0.0.0";
-      }
-    }
-
-    sioholder.setInitParameter(FlashSocketTransport.PARAM_FLASHPOLICY_SERVER_HOST,
-        flashPolicyServerHost);
-    sioholder.setInitParameter(FlashSocketTransport.PARAM_FLASHPOLICY_SERVER_PORT,
-        ""+flashsocketPolicyPort);
-    // TODO: Change to use the public http address and all other bound addresses.
-    sioholder.setInitParameter(FlashSocketTransport.PARAM_FLASHPOLICY_DOMAIN, "*");
-    sioholder.setInitParameter(FlashSocketTransport.PARAM_FLASHPOLICY_PORTS,
-        flashPolicyAllowedPorts.toString());
+    // Socket.IO endpoint disabled as part of modernization (Flash/JSONP/XHR-fallbacks removed).
+    // Previously mapped at "/socket.io/*" via WaveSocketIOServlet with Flash policy settings.
 
     // Serve the static content and GWT web client with the default servlet
     // (acts like a standard file-based web server).
