@@ -35,10 +35,10 @@ Compile / unmanagedSources := (Compile / unmanagedSources).value.filterNot { f =
   // Exclude stat shims since we have the real source files
   (p.contains("/gen/shims/") && p.contains("/org/waveprotocol/box/stat/")) ||
   // GXP-dependent server RPC pages
-  (isSrc && p.endsWith("/org/waveprotocol/box/server/rpc/WaveClientServlet.java")) ||
+  // WaveClientServlet enabled when GXP generation works
   (isSrc && p.endsWith("/org/waveprotocol/box/server/rpc/UserRegistrationServlet.java")) ||
   (isSrc && p.endsWith("/org/waveprotocol/box/server/rpc/ChangePasswordServlet.java")) ||
-  (isSrc && p.endsWith("/org/waveprotocol/box/server/rpc/AuthenticationServlet.java")) ||
+  // AuthenticationServlet enabled for login flow
   (isSrc && p.endsWith("/org/waveprotocol/box/server/rpc/GoogleAuthenticationServlet.java")) ||
   (isSrc && p.endsWith("/org/waveprotocol/box/server/rpc/GoogleAuthenticationCallbackServlet.java")) ||
   // Exclude Socket.IO server shims
@@ -55,7 +55,6 @@ Compile / unmanagedSources := (Compile / unmanagedSources).value.filterNot { f =
   // Exclude servlets that depend on GXP-generated classes when GXP generation is disabled
   p.endsWith("/org/waveprotocol/box/server/robots/RobotRegistrationServlet.java") ||
   p.endsWith("/org/waveprotocol/box/server/robots/dataapi/DataApiOAuthServlet.java") ||
-  p.endsWith("/org/waveprotocol/box/server/rpc/AuthenticationServlet.java") ||
   // Exclude generated GWT JSO implementations under gen/messages
   p.contains("/gen/messages/") && p.contains("/jso/") ||
   // Exclude GWT-only JSON serializers that reference JSO implementations
@@ -247,7 +246,7 @@ import sbtprotoc.ProtocPlugin.autoImport._
 
 lazy val prepareProtosForPB = taskKey[Unit]("Stage .protodevel/.proto into target/proto-pb-src for sbt-protoc")
 lazy val generatePstMessages = taskKey[Unit]("Generate PST DTO sources into gen/messages")
-lazy val generateGxp = taskKey[Unit]("Generate GXP sources into gen/gxp via Ant")
+lazy val generateGxp = taskKey[Unit]("Generate GXP sources into gen/gxp with gxpc")
 lazy val generateFlags = taskKey[Unit]("Generate ClientFlags and FlagConstants into gen/flags")
 lazy val prepareServerConfig = taskKey[Unit]("Generate server.config from server-config.example when missing")
 lazy val testBackend = taskKey[Unit]("Run backend unit tests via Ant (excludes GWT/large/mongodb)")
@@ -424,14 +423,13 @@ ThisBuild / generateGxp := {
     val gxpcJar = base / "third_party" / "runtime" / "gxp" / "gxp-0.2.4-beta.jar"
     if (!gxpcJar.exists) sys.error("Missing GXP compiler jar: third_party/runtime/gxp/gxp-0.2.4-beta.jar")
     val cp = gxpcJar.getAbsolutePath
-    // Best-effort CLI invocation mirroring Ant task: target package under org.waveprotocol.box.server.gxp
+    // Invoke gxpc CLI: set source base, output dir, and language; pass all .gxp files as inputs
     val args = Seq(
       "com.google.gxp.compiler.cli.Gxpc",
-      "--srcdir=" + srcDir.getAbsolutePath,
-      "--srcpaths=" + srcDir.getAbsolutePath,
-      "--out=" + genDir.getAbsolutePath,
-      "--target=org.waveprotocol.box.server.gxp"
-    )
+      "--source", srcDir.getAbsolutePath,
+      "--dir", genDir.getAbsolutePath,
+      "--output_language", "java"
+    ) ++ gxpSrcs.map(_.getAbsolutePath)
     val cmd = Seq("java", "-cp", cp) ++ args
     log.info(cmd.mkString(" "))
     val code = Process(cmd, base).!(ProcessLogger(s => log.info(s), e => log.error(e)))

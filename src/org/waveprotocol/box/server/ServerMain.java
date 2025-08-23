@@ -47,6 +47,7 @@ import org.waveprotocol.box.server.robots.dataapi.DataApiServlet;
 import org.waveprotocol.box.server.robots.passive.RobotsGateway;
 import org.waveprotocol.box.server.rpc.AttachmentInfoServlet;
 import org.waveprotocol.box.server.rpc.AttachmentServlet;
+import org.waveprotocol.box.server.rpc.AuthenticationServlet;
 import org.waveprotocol.box.server.rpc.FetchContactsServlet;
 import org.waveprotocol.box.server.rpc.FetchProfilesServlet;
 import org.waveprotocol.box.server.rpc.FolderServlet;
@@ -66,6 +67,7 @@ import org.waveprotocol.box.server.rpc.ServerRpcProvider;
 import org.waveprotocol.box.server.rpc.SignOutServlet;
 import org.waveprotocol.box.server.rpc.SitemapServlet;
 import org.waveprotocol.box.server.rpc.WaveRefServlet;
+import org.waveprotocol.box.server.rpc.WaveClientServlet;
 import org.waveprotocol.box.server.rpc.render.WaveHtmlRendererBusSubscriber;
 import org.waveprotocol.box.server.search.SearchBusSubscriber;
 import org.waveprotocol.box.server.shutdown.ShutdownManager;
@@ -246,7 +248,9 @@ public class ServerMain {
         Collections.singletonMap("HostHeader", gadgetServerHostname + ":" + gadgetServerPort);
     server.addServlet("/gadgets/*", GadgetProxyServlet.class, initParams);
 
-    // WaveClientServlet depends on GXP-generated pages; disabled in server-only build
+    // Login and client UI
+    server.addServlet("/auth/signin", AuthenticationServlet.class);
+    server.addServlet("/", WaveClientServlet.class);
 
     // Profiling
     server.addFilter("/*", RequestScopeFilter.class);
