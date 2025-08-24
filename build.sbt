@@ -86,9 +86,10 @@ Compile / unmanagedSources := {
           s.startsWith("import javax.servlet") || s.startsWith("import javax.websocket")
         }
       }
-      val excludeRobots = p.contains("/org/waveprotocol/box/server/robots/") ||
-                          p.contains("/org/waveprotocol/examples/robots/") ||
-                          p.contains("/com/google/wave/api/robot/")
+      val excludeRobots = (
+        p.contains("/src/org/waveprotocol/box/server/robots/") ||
+        p.contains("/org/waveprotocol/examples/robots/")
+      )
       val excludeAttachments = p.contains("/org/waveprotocol/box/server/attachment/")
       val excludeRender = p.contains("/org/waveprotocol/box/server/rpc/render/") ||
                           p.endsWith("/org/waveprotocol/box/server/rpc/RenderSharedWaveServlet.java") ||
@@ -100,10 +101,11 @@ Compile / unmanagedSources := {
       val excludeHtmlModule = p.endsWith("/org/waveprotocol/box/server/HtmlModule.java")
       val excludeRegistrationUtil = p.endsWith("/org/waveprotocol/box/server/util/RegistrationUtil.java")
       val excludeWaveDigester = p.endsWith("/org/waveprotocol/box/server/waveserver/WaveDigester.java")
+      val excludeSearch = p.contains("/org/waveprotocol/box/server/search/")
       val excludeDefaultServerModule = p.endsWith("/org/waveprotocol/box/server/ServerModule.java")
       val excludeDefaultMappings = p.endsWith("/org/waveprotocol/box/server/http/JettyServletMappingsConfigurer.java")
       val excludePersistenceModule = p.endsWith("/org/waveprotocol/box/server/persistence/PersistenceModule.java")
-      excludeByName || excludeByImport || excludeRobots || excludeAttachments || excludeRender || excludeSearchProfile || excludeMongo || excludeHtmlModule || excludeRegistrationUtil || excludeWaveDigester || excludeDefaultServerModule || excludeDefaultMappings || excludePersistenceModule
+      excludeByName || excludeByImport || excludeRobots || excludeAttachments || excludeRender || excludeSearchProfile || excludeMongo || excludeHtmlModule || excludeRegistrationUtil || excludeWaveDigester || excludeDefaultServerModule || excludeDefaultMappings || excludePersistenceModule || excludeSearch
     }
   } else files
 }

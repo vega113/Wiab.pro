@@ -203,13 +203,7 @@ public class AuthenticationServlet extends HttpServlet {
           String email = decodeEmailFromCertificate((byte[])rdn.getValue());
           if (email.endsWith("@" + clientAuthCertDomain)) {
             Preconditions.checkState(WaveIdentifiers.isValidIdentifier(email), "The decoded email is not a valid wave identifier");
-            ParticipantId id = ParticipantId.of(email);
-            if (!RegistrationUtil.doesAccountExist(accountStore, id)) {
-              if (!isRegistrationDisabled) {
-                if (!RegistrationUtil.createAccountAndGreeting(accountStore, id, null, welcomeBot)) { return null; }
-              } else { throw new InvalidNameException("User doesn't already exist, and registration disabled by administrator"); }
-            }
-            return id;
+            return ParticipantId.of(email);
           }
         }
       }
