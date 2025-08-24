@@ -108,7 +108,7 @@ public class DeltaWaveletStateMap {
                 }
               }, waveletLoadingExecutor);
             }
-          }, MoreExecutors.sameThreadExecutor());
+          }, MoreExecutors.directExecutor());
         }
       }).build(new CacheLoader<WaveletName, ListenableFuture<DeltaWaveletState>>() {
 

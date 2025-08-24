@@ -621,6 +621,6 @@ public abstract class ElementSerializer {
   }
 
   private static boolean isEmptyOrWhitespace(String value) {
-    return value == null || CharMatcher.WHITESPACE.matchesAllOf(value);
+    return value == null || CharMatcher.whitespace().matchesAllOf(value);
   }
 }
