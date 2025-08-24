@@ -112,7 +112,8 @@ Compile / unmanagedSources := {
       val excludeDefaultServerModule = p.endsWith("/src/org/waveprotocol/box/server/ServerModule.java")
       val excludeDefaultMappings = p.endsWith("/src/org/waveprotocol/box/server/http/JettyServletMappingsConfigurer.java")
       val excludePersistenceModule = p.endsWith("/src/org/waveprotocol/box/server/persistence/PersistenceModule.java")
-      excludeByName || excludeByImport || excludeRobots || excludeAttachments || excludeRender || excludeSearchProfile || excludeMongo || excludeHtmlModule || excludeRegistrationUtil || excludeWaveDigester || excludeDefaultServerModule || excludeDefaultMappings || excludePersistenceModule || excludeSearch || excludeLucenePersistence || excludeMigration || excludeRobotHttpConn || excludeDataTools
+      val excludeGenShims = p.contains("/gen/shims/")
+      excludeByName || excludeByImport || excludeRobots || excludeAttachments || excludeRender || excludeSearchProfile || excludeMongo || excludeHtmlModule || excludeRegistrationUtil || excludeWaveDigester || excludeDefaultServerModule || excludeDefaultMappings || excludePersistenceModule || excludeSearch || excludeLucenePersistence || excludeMigration || excludeRobotHttpConn || excludeDataTools || excludeGenShims
     }
   } else files
 }
