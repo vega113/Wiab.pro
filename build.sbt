@@ -7,10 +7,12 @@ ThisBuild / version      := "0.1.0-SNAPSHOT"
 // Compile Java first, Scala later (we'll add Scala modules in future phases)
 Compile / compileOrder := CompileOrder.JavaThenScala
 
-// Target Java 8 bytecode while running on JDK 17+
-// Rationale: legacy sources use '_' identifiers which became reserved in Java 9.
-// Compiling with --release 8 avoids those errors for Phase 1 bootstrapping.
-javacOptions ++= Seq("--release", "8")
+// Target bytecode by mode:
+// - Default (javax): use --release 8 to accommodate legacy sources
+// - Jakarta mode: use --release 11 because jakarta.servlet-api 5+ requires Java 11 bytecode
+javacOptions ++= {
+  if ((ThisBuild / jakartaMode).value) Seq("--release", "11") else Seq("--release", "8")
+}
 
 // Include top-level legacy source layout and generated sources
 Compile / unmanagedSourceDirectories ++= Seq(
