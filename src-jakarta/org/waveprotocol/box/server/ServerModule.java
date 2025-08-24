@@ -85,6 +85,11 @@ public class ServerModule extends AbstractModule {
         .to(WaveServerImpl.class);
     bind(WaveletFederationProvider.class).annotatedWith(FederationHostBridge.class)
         .to(WaveServerImpl.class);
+    // Also bind the opposite directions to satisfy Jakarta injector
+    bind(WaveletFederationListener.Factory.class).annotatedWith(FederationHostBridge.class)
+        .to(WaveServerImpl.class);
+    bind(WaveletFederationProvider.class).annotatedWith(FederationRemoteBridge.class)
+        .to(WaveServerImpl.class);
 
     install(waveServerModule);
     TypeLiteral<List<String>> certs = new TypeLiteral<List<String>>() {};
