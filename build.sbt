@@ -132,32 +132,59 @@ ThisBuild / assembly / assemblyMergeStrategy := {
   case x => MergeStrategy.first
 }
 
-// Managed dependencies (Jetty 9.4.x javax.servlet stack)
-lazy val JettyV = "9.4.54.v20240208"
+// Managed dependencies
+lazy val JettyV         = "9.4.54.v20240208"          // javax servlet stack (default)
+lazy val JettyJakartaV  = "11.0.20"                    // jakarta servlet stack (scaffold)
+lazy val JakartaServletV = "5.0.0"                     // jakarta.servlet-api
+lazy val JakartaWsV      = "2.0.0"                     // jakarta.websocket-api
 
-libraryDependencies ++= Seq(
+// Build-time flag (scaffold): enable Jakarta dependencies when true
+lazy val jakartaMode = settingKey[Boolean]("Enable Jakarta servlet/websocket dependencies (scaffold; default false)")
+ThisBuild / jakartaMode := sys.props.get("jakarta").exists(_.trim.toLowerCase == "true")
+
+// Dependencies independent of container choice
+lazy val coreDeps = Seq(
   // Test stack: run JUnit tests via sbt
   "junit" % "junit" % "4.13.2" % Test,
   "com.novocode" % "junit-interface" % "0.11" % Test,
-  // Jetty 9.4.x (javax.servlet)
-  "org.eclipse.jetty" % "jetty-server" % JettyV,
-  "org.eclipse.jetty" % "jetty-servlet" % JettyV,
-  "org.eclipse.jetty" % "jetty-servlets" % JettyV,
-  "org.eclipse.jetty" % "jetty-webapp" % JettyV,
-  "org.eclipse.jetty" % "jetty-proxy" % JettyV,
-  // Route Jetty logs to SLF4J (via Slf4jLog in jetty-util) and use a simple console backend
+  // Logging backend
   "org.slf4j" % "slf4j-simple" % "1.7.36",
-  // Jetty JSR-356 implementation (no Jetty-specific WebSocketServlets)
-  // JSR 356 (javax.websocket) API + Jetty 9.4 server implementation
-  "javax.websocket" % "javax.websocket-api" % "1.1",
-  "org.eclipse.jetty.websocket" % "javax-websocket-server-impl" % JettyV,
-  // javax.servlet API
-  "javax.servlet" % "javax.servlet-api" % "3.1.0",
   // Protobuf runtime for generated sources
   "com.google.protobuf" % "protobuf-java" % "3.25.3",
   // Utilities
   "commons-io" % "commons-io" % "2.15.1"
 )
+
+// Container-specific dependencies (javax vs jakarta)
+lazy val containerDeps = Def.setting {
+  if (jakartaMode.value) Seq(
+    // Jetty Jakarta stack (scaffold; not enabled by default)
+    "org.eclipse.jetty" % "jetty-server"  % JettyJakartaV,
+    "org.eclipse.jetty" % "jetty-servlet" % JettyJakartaV,
+    "org.eclipse.jetty" % "jetty-servlets" % JettyJakartaV,
+    "org.eclipse.jetty" % "jetty-webapp" % JettyJakartaV,
+    "org.eclipse.jetty" % "jetty-proxy"   % JettyJakartaV,
+    // Jakarta APIs
+    "jakarta.servlet"    % "jakarta.servlet-api"    % JakartaServletV,
+    "jakarta.websocket"  % "jakarta.websocket-api"  % JakartaWsV,
+    // Jetty JSR-356 Jakarta implementation (artifact name may vary across Jetty versions)
+    "org.eclipse.jetty.websocket" % "jakarta-websocket-server-impl" % JettyJakartaV
+  ) else Seq(
+    // Jetty 9.4.x (javax.servlet)
+    "org.eclipse.jetty" % "jetty-server"  % JettyV,
+    "org.eclipse.jetty" % "jetty-servlet" % JettyV,
+    "org.eclipse.jetty" % "jetty-servlets"% JettyV,
+    "org.eclipse.jetty" % "jetty-webapp"  % JettyV,
+    "org.eclipse.jetty" % "jetty-proxy"   % JettyV,
+    // JSR 356 (javax.servlet stack)
+    "javax.websocket" % "javax.websocket-api" % "1.1",
+    "org.eclipse.jetty.websocket" % "javax-websocket-server-impl" % JettyV,
+    // javax.servlet API
+    "javax.servlet" % "javax.servlet-api" % "3.1.0"
+  )
+}
+
+libraryDependencies ++= (coreDeps ++ containerDeps.value)
 
 // Force Jetty modules to 9.4.x in case of transitive version conflicts
 dependencyOverrides ++= Seq(
