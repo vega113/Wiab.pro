@@ -370,21 +370,9 @@ public class ServerRpcProvider {
 
     try {
       final Injector parentInjector = injector;
-
       final ServletModule servletModule = getServletModule(parentInjector);
-
-      ServletContextListener contextListener = new GuiceServletContextListener() {
-
-        private final Injector childInjector = parentInjector.createChildInjector(servletModule);
-
-        @Override
-        protected Injector getInjector() {
-          return childInjector;
-        }
-      };
-
-      context.addEventListener(contextListener);
-      context.addFilter(GuiceFilter.class, "/*", EnumSet.allOf(DispatcherType.class));
+      injector.getInstance(org.waveprotocol.box.server.http.WebAppConfigurer.class)
+          .wire(context, parentInjector, servletModule);
       // Delegate HTTP handler configuration to container-specific adapter
       injector.getInstance(HttpHandlerConfigurer.class).configure(httpServer, context);
 
