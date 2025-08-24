@@ -101,11 +101,15 @@ Compile / unmanagedSources := {
       val excludeHtmlModule = p.endsWith("/org/waveprotocol/box/server/HtmlModule.java")
       val excludeRegistrationUtil = p.endsWith("/org/waveprotocol/box/server/util/RegistrationUtil.java")
       val excludeWaveDigester = p.endsWith("/org/waveprotocol/box/server/waveserver/WaveDigester.java")
-      val excludeSearch = p.contains("/org/waveprotocol/box/server/search/")
+      val excludeSearch = p.contains("/org/waveprotocol/box/server/search/") ||
+                          p.endsWith("/org/waveprotocol/box/server/SearchModule.java")
+      val excludeLucenePersistence = p.contains("/org/waveprotocol/box/server/persistence/lucene/")
+      val excludeMigration = p.endsWith("/org/waveprotocol/box/server/persistence/migration/DataUtil.java")
+      val excludeRobotHttpConn = p.endsWith("/com/google/wave/api/robot/HttpRobotConnection.java")
       val excludeDefaultServerModule = p.endsWith("/org/waveprotocol/box/server/ServerModule.java")
       val excludeDefaultMappings = p.endsWith("/org/waveprotocol/box/server/http/JettyServletMappingsConfigurer.java")
       val excludePersistenceModule = p.endsWith("/org/waveprotocol/box/server/persistence/PersistenceModule.java")
-      excludeByName || excludeByImport || excludeRobots || excludeAttachments || excludeRender || excludeSearchProfile || excludeMongo || excludeHtmlModule || excludeRegistrationUtil || excludeWaveDigester || excludeDefaultServerModule || excludeDefaultMappings || excludePersistenceModule || excludeSearch
+      excludeByName || excludeByImport || excludeRobots || excludeAttachments || excludeRender || excludeSearchProfile || excludeMongo || excludeHtmlModule || excludeRegistrationUtil || excludeWaveDigester || excludeDefaultServerModule || excludeDefaultMappings || excludePersistenceModule || excludeSearch || excludeLucenePersistence || excludeMigration || excludeRobotHttpConn
     }
   } else files
 }

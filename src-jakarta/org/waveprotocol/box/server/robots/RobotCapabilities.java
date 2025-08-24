@@ -1,5 +1,6 @@
 package org.waveprotocol.box.server.robots;
 
+import com.google.wave.api.ProtocolVersion;
 import com.google.wave.api.event.EventType;
 import com.google.wave.api.robot.Capability;
 import java.util.Map;
@@ -8,16 +9,15 @@ import java.util.Map;
 public class RobotCapabilities {
   private final Map<EventType, Capability> capabilities;
   private final String capabilitiesHash;
-  private final String version;
+  private final ProtocolVersion protocolVersion;
 
-  public RobotCapabilities(Map<EventType, Capability> capabilitiesMap, String capabilitiesHash, String version) {
+  public RobotCapabilities(Map<EventType, Capability> capabilitiesMap, String capabilitiesHash, ProtocolVersion protocolVersion) {
     this.capabilities = capabilitiesMap;
     this.capabilitiesHash = capabilitiesHash;
-    this.version = version;
+    this.protocolVersion = protocolVersion;
   }
 
   public Map<EventType, Capability> getCapabilitiesMap() { return capabilities; }
   public String getCapabilitiesHash() { return capabilitiesHash; }
-  public String getVersion() { return version; }
+  public ProtocolVersion getProtocolVersion() { return protocolVersion; }
 }
-
