@@ -41,17 +41,31 @@ Adapters (container decoupling)
 Dependencies
 - Managed Jetty 9.4.x and JSR 356 (`javax.websocket-api` + Jetty `javax-websocket-server-impl`). Vendored Jetty/socket.io jars excluded from classpath.
 
-### Phase 3C – Jakarta Migration Prep (completed: scaffold)
-Build toggle and scaffolding are in place to compile/run against a Jakarta stack (Jetty 11) while keeping javax as the default during transition.
+### Phase 3C – Jakarta Migration (in progress: compile + run)
+Build toggle and adapters are in place to compile and run on a Jakarta stack (Jetty 11) while keeping the default javax stack during transition.
 
 Delivered:
-- SBT `jakartaMode` setting (default false). Enable with `sbt -Djakarta=true run`.
-- Parallel Jakarta dependency set (`jakarta.servlet`, `jakarta.websocket`, Jetty 11) and adapter implementations under `src-jakarta/`.
-- JSR 356 registrar implemented for both stacks. Application code stays container-agnostic via adapters.
+- SBT `jakartaMode` (default false). Enable with `sbt -Djakarta=true compile` or `run`.
+- Jakarta adapters under `src-jakarta/` (HTTP, WebSocket, servlet wiring). Standard JSR 356 endpoint at `/socket`.
+- Jakarta ServerMain with minimal runtime: static mappings, `/statusz/socket`, login and root client pages, request timing/scope filters.
+- Jakarta PersistenceModule (memory/file only) to avoid MongoDB until ported.
+- Dependency upgrade for runtime on Java 17: Guice 5.1.0 + Guava 32.1.3-jre (and guice-servlet/assistedinject). Patched server sources for modern Guava APIs.
+- Logging aligned per stack: slf4j-simple 2.0.x (Jakarta) and 1.7.x (javax).
 
-Next validation: exercise `/statusz/socket` and the websocket test page under both modes. Flip default to Jakarta after stability is proven.
+Current scope/exclusions (Jakarta-only, to be unwound):
+- Robots registration and active robot modules
+- Render/web template helpers under `server/rpc/render/*`
+- Search module and Lucene persistence utilities
+- MongoDB persistence and migration tools
 
-See `docs/jakarta-migration.md` for usage details.
+Status: `sbt -Djakarta=true compile` green; `run` starts Jetty 11 and binds. If port `9898` is busy, override via `server.config` or `-DHTTP_FRONTEND_ADDRESSES`.
+
+Next steps:
+- Re-enable Search + render in Jakarta by porting/isolating remaining javax-era pieces.
+- Add CI matrix (javax + Jakarta) and gradually remove Jakarta excludes.
+- Consider flipping the default to Jakarta after parity and stability.
+
+See `docs/jakarta-migration.md` for updated usage.
 
 JSR 356 WebSockets (done)
 - `javax.websocket-api` + Jetty `javax-websocket-server-impl` added.

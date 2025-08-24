@@ -1,6 +1,6 @@
 # Jakarta Migration Prep (Plan and Flags)
 
-This document outlines the approach to migrate the server from the legacy `javax.*` stack (Jetty 9.4 / javax.servlet 3.1) to the modern `jakarta.*` stack (Jetty 11/12 or alternative containers), without changing application behavior. The build toggle and adapter scaffolding are implemented; Jakarta mode is off by default.
+This document outlines the approach to migrate the server from the legacy `javax.*` stack (Jetty 9.4 / javax.servlet 3.1) to the modern `jakarta.*` stack (Jetty 11/12 or alternative containers), without changing application behavior. The build toggle and adapters are implemented; Jakarta mode is off by default. Jakarta mode compiles and runs with a minimal runtime.
 
 ## Goals
 
@@ -31,8 +31,16 @@ This document outlines the approach to migrate the server from the legacy `javax
 
 - Build-time toggle for Jakarta mode is implemented:
   - SBT setting key: `jakartaMode` (default false)
-  - Enable via CLI: `sbt -Djakarta=true run` (or `sbt "set ThisBuild / jakartaMode := true" run`)
+  - Enable via CLI: `sbt -Djakarta=true compile` or `sbt -Djakarta=true run`
   - When enabled: dependencies and adapters switch to Jakarta variants; Jakarta sources under `src-jakarta/` are used.
+  - Java bytecode: Jakarta mode compiles with `--release 11`; default javax compiles with `--release 8`.
+
+Dependencies and versions in Jakarta mode:
+- Jetty 11.x (jakarta.servlet), websocket-jakarta-server
+- Jakarta APIs: `jakarta.servlet:5.x`, `jakarta.websocket:2.x`
+- Guice 5.1.0 (+ servlet + assistedinject)
+- Guava 32.1.3-jre
+- slf4j-simple 2.0.x
 - Dependency mapping (javax → jakarta):
   - `javax.servlet:javax.servlet-api:3.1.0` → `jakarta.servlet:jakarta.servlet-api:5.0.x`
   - `javax.websocket:javax.websocket-api:1.1` → `jakarta.websocket:jakarta.websocket-api:2.0.x`
@@ -43,8 +51,8 @@ This document outlines the approach to migrate the server from the legacy `javax
 
 - Keep both modes runnable during transition; CI matrix can build both javax and jakarta to ensure parity.
 - Validate `/statusz/socket` and the WebSocket handshake test page across both modes.
-  - Current Jakarta mode wires minimal servlets: static resources (`/static/*`, `/webclient/*`, `/render/*`) and `/statusz/socket`.
-  - Login and other dynamic pages may be enabled later after servlet DI strategy is finalized.
+  - Jakarta mode wires minimal servlets: static resources (`/static/*`, `/webclient/*`, `/render/*`), `/statusz/socket`, login (`/auth/signin`), and root (`/`).
+  - Persistence uses memory/file by default; MongoDB and migration tools are not wired yet.
 - Logging via SLF4J remains unchanged; ensure container logging bridges are compatible.
 
 ## Phased Migration Plan
@@ -68,8 +76,27 @@ This document outlines the approach to migrate the server from the legacy `javax
 - WebSocket differences across containers: continue to use standard JSR 356 adapters to reduce surface area.
 - Third-party jars in `third_party/`: continue excluding vendored Jetty in the classpath to avoid conflicts.
 
+## Running Jakarta Mode
+
+- First time: `sbt -Djakarta=true compile`
+- Run the server: `sbt -Djakarta=true run`
+- If port 9898 is in use, change in `server.config` (`HTTP_FRONTEND_ADDRESSES`) or override via:
+  - `sbt -Djakarta=true "set Compile / javaOptions += \"-DHTTP_FRONTEND_ADDRESSES=localhost:9899\"" run`
+- Verify:
+  - Status: `http://localhost:9898/statusz/socket` (or your port)
+  - WebSocket: `http://localhost:9898/static/ws-test.html` connects to `/socket`
+
+## Current Exclusions (Jakarta)
+
+- Robots registration and active robot modules
+- `server/rpc/render/*` template helpers
+- Search module and Lucene persistence
+- MongoDB persistence and migration tools
+
+These are temporary to keep Jakarta runtime minimal; we will re-enable them sequentially.
+
 ## Next Steps (actionable)
 
-- Validate Jakarta mode end-to-end (compile, run, `/statusz/socket`, WebSocket handshake test page).
-- Fill any remaining gaps in Jakarta adapters if issues arise during validation.
+- Re-enable Search and render helpers by porting or isolating javax-era dependencies under `src-jakarta/`.
+- Wire MongoDB persistence or keep memory/file only.
 - Once parity is established, consider flipping the default to Jakarta mode and keep `javax` as a fallback for a transition period.

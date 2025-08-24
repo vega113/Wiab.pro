@@ -36,7 +36,7 @@ Quick setup (macOS Apple Silicon)
     - `-Djava.util.logging.config.file=wiab-logging.conf`
     - `-Djava.security.auth.login.config=jaas.config`
   - To override: `sbt "set Compile / javaOptions += \"-Dwave.server.config=/path/to/server.config\"" run`
-- WebSocket endpoint: `/socket` via JSR 356 (javax.websocket). Socket.IO `/socket.io/*` is disabled.
+- WebSocket endpoint: `/socket` via JSR 356. Socket.IO `/socket.io/*` is disabled.
 - Status: `/statusz/socket` returns websocket/http address info (JSON)
 - HTTP endpoints:
     - `/auth/signin` (GXP-backed login page)
@@ -72,6 +72,22 @@ Offline fallback (legacy): `sbt testBackend`
   - PST DTO sources generated into `gen/messages/` using the in-repo `pst` tool.
   - GXP templates generated into `gen/gxp/` by invoking the bundled GXP CLI (`com.google.gxp.compiler.cli.Gxpc`) directly. If generated sources already exist, generation is skipped.
 
+## Jakarta Mode
+
+- Enable Jakarta (Jetty 11, jakarta.servlet):
+  - Compile: `sbt -Djakarta=true compile`
+  - Run: `sbt -Djakarta=true run`
+- Bytecode: Jakarta builds with `--release 11`; default javax builds with `--release 8`.
+- Endpoints (Jakarta):
+  - `/statusz/socket` (JSON status)
+  - `/socket` (JSR 356 WebSocket)
+  - `/static/*`, `/webclient/*`, `/render/*` (static)
+  - `/auth/signin`, `/` (login + client page)
+- Persistence (Jakarta): memory/file only; MongoDB and migration tools are not wired yet.
+- If port 9898 is busy: update `HTTP_FRONTEND_ADDRESSES` in `server.config` (e.g., `localhost:9899`) or set `-DHTTP_FRONTEND_ADDRESSES=...` via `Compile / javaOptions`.
+
+Current Jakarta-only excludes (to be unwound): robots, render helpers, search, MongoDB persistence/migration.
+
 ## Server Adapters & Shims
 
 - Purpose: decouple container specifics and allow server-only builds on JDK 17 without pulling the legacy webclient into the classpath while preserving future client compatibility.
@@ -94,9 +110,10 @@ Offline fallback (legacy): `sbt testBackend`
 - Protobuf staging now runs before `protoc`, preventing intermittent "Could not make proto path relative" errors when compiling staged files.
 - Simplified SBT task ordering to avoid races: `generatePstMessages` depends on `generateProtos`; `compile` depends on `generatePstMessages`, `generateFlags`, and `generateGxp`.
 - Removed an unused `raw.proto` import from `block-store.proto` (was only storing serialized strings/bytes), eliminating protoc warnings.
-- Jetty upgraded to 9.4.x (managed deps). WebSockets now use standard JSR 356 (javax.websocket) at `/socket` via a registrar.
-- Jakarta migration scaffold added: enable Jakarta mode with `sbt -Djakarta=true run` to build against Jetty 11 and Jakarta APIs.
-  - Jakarta adapters live under `src-jakarta/`.
+- Jetty upgraded: javax stack on 9.4.x; Jakarta stack on Jetty 11 (JSR 356 registrar).
+- Jakarta mode compiles and runs a minimal server; enable with `sbt -Djakarta=true`.
+- Dependencies: Guice 5.1.0 + Guava 32.1.3-jre; slf4j-simple 2.0.x (Jakarta) / 1.7.x (javax).
+- Guava API patches: `CharMatcher.whitespace()` and `MoreExecutors.directExecutor()` in server code.
 
 ## Troubleshooting
 
