@@ -145,8 +145,7 @@ libraryDependencies ++= Seq(
   "org.eclipse.jetty" % "jetty-servlets" % JettyV,
   "org.eclipse.jetty" % "jetty-webapp" % JettyV,
   "org.eclipse.jetty" % "jetty-proxy" % JettyV,
-  // Route Jetty logs to SLF4J and use a simple console backend
-  "org.eclipse.jetty" % "jetty-slf4j-impl" % JettyV,
+  // Route Jetty logs to SLF4J (via Slf4jLog in jetty-util) and use a simple console backend
   "org.slf4j" % "slf4j-simple" % "1.7.36",
   // Jetty JSR-356 implementation (no Jetty-specific WebSocketServlets)
   // JSR 356 (javax.websocket) API + Jetty 9.4 server implementation
