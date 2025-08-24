@@ -77,7 +77,7 @@ Compile / unmanagedSources := {
     files.filterNot { f =>
       val p = f.getPath.replace('\\','/')
       val isSrc = p.contains("/src/")
-      val excludeByName = p.endsWith("/org/waveprotocol/box/server/ServerMain.java")
+      val excludeByName = isSrc && p.endsWith("/org/waveprotocol/box/server/ServerMain.java")
       val excludeByImport = isSrc && {
         // Read a few lines to detect javax servlet/websocket usage
         val lines = try IO.readLines(f) catch { case _: Throwable => Nil }
@@ -111,9 +111,8 @@ Compile / unmanagedSources := {
       val excludeRobotHttpConn = p.endsWith("/src/com/google/wave/api/robot/HttpRobotConnection.java")
       val excludeDefaultServerModule = p.endsWith("/src/org/waveprotocol/box/server/ServerModule.java")
       val excludeDefaultMappings = p.endsWith("/src/org/waveprotocol/box/server/http/JettyServletMappingsConfigurer.java")
-      val excludePersistenceModule = p.endsWith("/src/org/waveprotocol/box/server/persistence/PersistenceModule.java")
       val excludeGenShims = p.contains("/gen/shims/") && !p.endsWith("/gen/shims/org/waveprotocol/box/webclient/search/WaveContext.java")
-      excludeByName || excludeByImport || excludeRobots || excludeAttachments || excludeRender || excludeSearchProfile || excludeMongo || excludeHtmlModule || excludeRegistrationUtil || excludeWaveDigester || excludeDefaultServerModule || excludeDefaultMappings || excludePersistenceModule || excludeSearch || excludeLucenePersistence || excludeMigration || excludeRobotHttpConn || excludeDataTools || excludeGenShims
+      excludeByName || excludeByImport || excludeRobots || excludeAttachments || excludeRender || excludeSearchProfile || excludeMongo || excludeHtmlModule || excludeRegistrationUtil || excludeWaveDigester || excludeDefaultServerModule || excludeDefaultMappings || excludeSearch || excludeLucenePersistence || excludeMigration || excludeRobotHttpConn || excludeDataTools || excludeGenShims
     }
   } else files
 }
