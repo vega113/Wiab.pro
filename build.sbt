@@ -90,28 +90,28 @@ Compile / unmanagedSources := {
         p.contains("/src/org/waveprotocol/box/server/robots/") ||
         p.contains("/org/waveprotocol/examples/robots/")
       )
-      val excludeAttachments = p.contains("/org/waveprotocol/box/server/attachment/")
-      val excludeRender = p.contains("/org/waveprotocol/box/server/rpc/render/") ||
-                          p.endsWith("/org/waveprotocol/box/server/rpc/RenderSharedWaveServlet.java") ||
-                          p.endsWith("/org/waveprotocol/box/server/rpc/WavelistRenderServlet.java")
-      val excludeSearchProfile = p.endsWith("/org/waveprotocol/box/server/rpc/FetchProfilesServlet.java") ||
-                                 p.endsWith("/org/waveprotocol/box/server/rpc/AbstractSearchServlet.java") ||
-                                 p.endsWith("/org/waveprotocol/box/server/rpc/InitSeensWavelet.java")
-      val excludeMongo = p.contains("/org/waveprotocol/box/server/persistence/mongodb/")
-      val excludeHtmlModule = p.endsWith("/org/waveprotocol/box/server/HtmlModule.java")
-      val excludeRegistrationUtil = p.endsWith("/org/waveprotocol/box/server/util/RegistrationUtil.java")
-      val excludeWaveDigester = p.endsWith("/org/waveprotocol/box/server/waveserver/WaveDigester.java")
-      val excludeSearch = p.contains("/org/waveprotocol/box/server/search/") ||
-                          p.endsWith("/org/waveprotocol/box/server/SearchModule.java")
-      val excludeLucenePersistence = p.contains("/org/waveprotocol/box/server/persistence/lucene/")
-      val excludeMigration = p.endsWith("/org/waveprotocol/box/server/persistence/migration/DataUtil.java")
-      val excludeDataTools = p.endsWith("/org/waveprotocol/box/server/DataMigrationTool.java") ||
-                             p.endsWith("/org/waveprotocol/box/server/DataPreparationTool.java") ||
-                             p.endsWith("/org/waveprotocol/box/server/persistence/migration/DeltaPreparator.java")
-      val excludeRobotHttpConn = p.endsWith("/com/google/wave/api/robot/HttpRobotConnection.java")
-      val excludeDefaultServerModule = p.endsWith("/org/waveprotocol/box/server/ServerModule.java")
-      val excludeDefaultMappings = p.endsWith("/org/waveprotocol/box/server/http/JettyServletMappingsConfigurer.java")
-      val excludePersistenceModule = p.endsWith("/org/waveprotocol/box/server/persistence/PersistenceModule.java")
+      val excludeAttachments = p.contains("/src/org/waveprotocol/box/server/attachment/")
+      val excludeRender = p.contains("/src/org/waveprotocol/box/server/rpc/render/") ||
+                          p.endsWith("/src/org/waveprotocol/box/server/rpc/RenderSharedWaveServlet.java") ||
+                          p.endsWith("/src/org/waveprotocol/box/server/rpc/WavelistRenderServlet.java")
+      val excludeSearchProfile = p.endsWith("/src/org/waveprotocol/box/server/rpc/FetchProfilesServlet.java") ||
+                                 p.endsWith("/src/org/waveprotocol/box/server/rpc/AbstractSearchServlet.java") ||
+                                 p.endsWith("/src/org/waveprotocol/box/server/rpc/InitSeensWavelet.java")
+      val excludeMongo = p.contains("/src/org/waveprotocol/box/server/persistence/mongodb/")
+      val excludeHtmlModule = p.endsWith("/src/org/waveprotocol/box/server/HtmlModule.java")
+      val excludeRegistrationUtil = p.endsWith("/src/org/waveprotocol/box/server/util/RegistrationUtil.java")
+      val excludeWaveDigester = p.endsWith("/src/org/waveprotocol/box/server/waveserver/WaveDigester.java")
+      val excludeSearch = p.contains("/src/org/waveprotocol/box/server/search/") ||
+                          p.endsWith("/src/org/waveprotocol/box/server/SearchModule.java")
+      val excludeLucenePersistence = p.contains("/src/org/waveprotocol/box/server/persistence/lucene/")
+      val excludeMigration = p.endsWith("/src/org/waveprotocol/box/server/persistence/migration/DataUtil.java")
+      val excludeDataTools = p.endsWith("/src/org/waveprotocol/box/server/DataMigrationTool.java") ||
+                             p.endsWith("/src/org/waveprotocol/box/server/DataPreparationTool.java") ||
+                             p.endsWith("/src/org/waveprotocol/box/server/persistence/migration/DeltaPreparator.java")
+      val excludeRobotHttpConn = p.endsWith("/src/com/google/wave/api/robot/HttpRobotConnection.java")
+      val excludeDefaultServerModule = p.endsWith("/src/org/waveprotocol/box/server/ServerModule.java")
+      val excludeDefaultMappings = p.endsWith("/src/org/waveprotocol/box/server/http/JettyServletMappingsConfigurer.java")
+      val excludePersistenceModule = p.endsWith("/src/org/waveprotocol/box/server/persistence/PersistenceModule.java")
       excludeByName || excludeByImport || excludeRobots || excludeAttachments || excludeRender || excludeSearchProfile || excludeMongo || excludeHtmlModule || excludeRegistrationUtil || excludeWaveDigester || excludeDefaultServerModule || excludeDefaultMappings || excludePersistenceModule || excludeSearch || excludeLucenePersistence || excludeMigration || excludeRobotHttpConn || excludeDataTools
     }
   } else files
