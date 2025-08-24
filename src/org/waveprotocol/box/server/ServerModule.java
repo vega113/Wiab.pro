@@ -40,6 +40,8 @@ import org.waveprotocol.box.server.http.ConnectorConfigurer;
 import org.waveprotocol.box.server.http.JettyConnectorConfigurer;
 import org.waveprotocol.box.server.http.WebAppConfigurer;
 import org.waveprotocol.box.server.http.JettyWebAppConfigurer;
+import org.waveprotocol.box.server.http.ResourceBaseConfigurer;
+import org.waveprotocol.box.server.http.JettyResourceBaseConfigurer;
 import org.waveprotocol.box.server.http.ServletMappingsConfigurer;
 import org.waveprotocol.box.server.http.JettyServletMappingsConfigurer;
 import org.waveprotocol.box.server.ws.WebSocketRegistrar;
@@ -108,6 +110,7 @@ public class ServerModule extends AbstractModule {
     bind(ServletMappingsConfigurer.class).to(JettyServletMappingsConfigurer.class).in(Singleton.class);
     bind(ConnectorConfigurer.class).to(JettyConnectorConfigurer.class).in(Singleton.class);
     bind(WebAppConfigurer.class).to(JettyWebAppConfigurer.class).in(Singleton.class);
+    bind(ResourceBaseConfigurer.class).to(JettyResourceBaseConfigurer.class).in(Singleton.class);
     bind(WebSocketRegistrar.class).to(JettyJsr356Registrar.class).in(Singleton.class);
 
     bind(RobotRegistrar.class).to(RobotRegistrarImpl.class);

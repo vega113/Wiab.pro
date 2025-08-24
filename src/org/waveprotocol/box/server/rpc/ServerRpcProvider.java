@@ -357,8 +357,8 @@ public class ServerRpcProvider {
       sessionHandler.setSessionIdPathParameterName(null);
       context.setSessionHandler(sessionHandler);
     }
-    final ResourceCollection resources = new ResourceCollection(resourceBases);
-    context.setBaseResource(resources);
+    injector.getInstance(org.waveprotocol.box.server.http.ResourceBaseConfigurer.class)
+        .configure(context, resourceBases);
 
     // Static content mappings
     injector.getInstance(org.waveprotocol.box.server.http.ServletMappingsConfigurer.class)
