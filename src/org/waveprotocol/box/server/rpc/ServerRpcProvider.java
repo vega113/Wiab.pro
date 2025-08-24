@@ -69,7 +69,7 @@ import org.eclipse.jetty.server.HttpConfiguration;
 import org.eclipse.jetty.server.HttpConnectionFactory;
 import org.eclipse.jetty.server.SecureRequestCustomizer;
 import org.eclipse.jetty.server.SslConnectionFactory;
-import org.eclipse.jetty.servlet.ServletHolder;
+// no direct Jetty servlet holder usage; mappings are container-neutral
 import org.waveprotocol.box.server.http.HttpHandlerConfigurer;
 import org.eclipse.jetty.util.resource.ResourceCollection;
 import org.eclipse.jetty.util.ssl.SslContextFactory;
@@ -402,12 +402,12 @@ public class ServerRpcProvider {
         // in path "/" with our WaveClientServlet. Any other way to do this?
         // Related question (unanswered 08-Apr-2011)
         // http://web.archiveorange.com/archive/v/d0LdlXf1kN0OXyPNyQZp
-        for (Pair<String, ServletHolder> servlet : servletRegistry) {
-          String url = servlet.getFirst();
+        for (ServletMapping mapping : servletRegistry) {
+          String url = mapping.url;
           @SuppressWarnings("unchecked")
-          Class<HttpServlet> clazz = (Class<HttpServlet>) servlet.getSecond().getHeldClass();
-          Map<String,String> params = servlet.getSecond().getInitParameters();
-          serve(url).with(clazz,params);
+          Class<HttpServlet> clazz = (Class<HttpServlet>) mapping.clazz;
+          Map<String,String> params = mapping.initParams;
+          serve(url).with(clazz, params);
           bind(clazz).in(Singleton.class);
         }
 
@@ -463,12 +463,9 @@ public class ServerRpcProvider {
    * Returns the socket the WebSocket server is listening on.
    */
   public SocketAddress getWebSocketAddress() {
-    if (httpServer == null) {
-      return null;
-    } else {
-      AbstractNetworkConnector c = (AbstractNetworkConnector)httpServer.getConnectors()[0];
-      return new InetSocketAddress(c.getHost(), c.getLocalPort());
-    }
+    // Report the first configured HTTP address as the bound websocket endpoint.
+    if (httpAddresses == null || httpAddresses.length == 0) return null;
+    return httpAddresses[0];
   }
 
   /**
@@ -496,10 +493,20 @@ public class ServerRpcProvider {
     }
   }
 
-  /**
-   * List of servlets
-   */
-  List<Pair<String, ServletHolder>> servletRegistry = Lists.newArrayList();
+  /** Simple mapping record for servlets (container-neutral). */
+  static class ServletMapping {
+    final String url;
+    final Class<? extends HttpServlet> clazz;
+    final Map<String, String> initParams;
+    ServletMapping(String url, Class<? extends HttpServlet> clazz, Map<String, String> params) {
+      this.url = url;
+      this.clazz = clazz;
+      this.initParams = params == null ? Maps.<String,String>newHashMap() : params;
+    }
+  }
+
+  /** List of servlet mappings. */
+  List<ServletMapping> servletRegistry = Lists.newArrayList();
 
   /**
    * List of filters
@@ -515,14 +522,9 @@ public class ServerRpcProvider {
    * @param initParams the map with init params, can be null or empty.
    * @return the {@link ServletHolder} that holds the servlet.
    */
-  public ServletHolder addServlet(String urlPattern, Class<? extends HttpServlet> servlet,
+  public void addServlet(String urlPattern, Class<? extends HttpServlet> servlet,
       @Nullable Map<String, String> initParams) {
-    ServletHolder servletHolder = new ServletHolder(servlet);
-    if (initParams != null) {
-      servletHolder.setInitParameters(initParams);
-    }
-    servletRegistry.add(new Pair<>(urlPattern, servletHolder));
-    return servletHolder;
+    servletRegistry.add(new ServletMapping(urlPattern, servlet, initParams));
   }
 
   /**
@@ -543,7 +545,7 @@ public class ServerRpcProvider {
    * @param servlet the servlet class to bind to the specified paths.
    * @return the {@link ServletHolder} that holds the servlet.
    */
-  public ServletHolder addServlet(String urlPattern, Class<? extends HttpServlet> servlet) {
-    return addServlet(urlPattern, servlet, null);
+  public void addServlet(String urlPattern, Class<? extends HttpServlet> servlet) {
+    addServlet(urlPattern, servlet, null);
   }
 }
