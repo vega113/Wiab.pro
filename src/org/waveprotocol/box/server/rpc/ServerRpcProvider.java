@@ -337,7 +337,9 @@ public class ServerRpcProvider {
   public void startWebSocketServer(final Injector injector) {
     httpServer = new Server();
 
-    List<Connector> connectors = getSelectChannelConnectors(httpAddresses);
+    List<Connector> connectors = injector
+        .getInstance(org.waveprotocol.box.server.http.ConnectorConfigurer.class)
+        .buildConnectors(httpServer, httpAddresses, sslEnabled, sslKeystorePath, sslKeystorePassword);
     if (connectors.isEmpty()) {
       LOG.severe("No valid http end point address provided!");
     }
@@ -463,49 +465,7 @@ public class ServerRpcProvider {
     }
   }
 
-  private List<Connector> getSelectChannelConnectors(InetSocketAddress[] httpAddresses) {
-    List<Connector> list = Lists.newArrayList();
-    String[] excludeCiphers = {"SSL_RSA_EXPORT_WITH_RC4_40_MD5", "SSL_RSA_EXPORT_WITH_DES40_CBC_SHA",
-                               "SSL_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA", "SSL_RSA_WITH_DES_CBC_SHA",
-                               "SSL_DHE_RSA_WITH_DES_CBC_SHA", "TLS_DHE_RSA_WITH_AES_128_CBC_SHA",
-                               "SSL_DHE_RSA_WITH_3DES_EDE_CBC_SHA", "TLS_DHE_RSA_WITH_AES_256_CBC_SHA"};
-    SslContextFactory.Server sslContextFactory = null;
-    HttpConfiguration httpConfig = new HttpConfiguration();
-    httpConfig.addCustomizer(new SecureRequestCustomizer());
-
-    if (sslEnabled) {
-      Preconditions.checkState(sslKeystorePath != null && !sslKeystorePath.isEmpty(),
-          "SSL Keystore path left blank");
-      Preconditions.checkState(sslKeystorePassword != null && !sslKeystorePassword.isEmpty(),
-          "SSL Keystore password left blank");
-
-      sslContextFactory = new SslContextFactory.Server();
-      sslContextFactory.setKeyStorePath(sslKeystorePath);
-      sslContextFactory.setKeyStorePassword(sslKeystorePassword);
-      sslContextFactory.setExcludeCipherSuites(excludeCiphers);
-
-      // Note: we only actually needed client auth for AuthenticationServlet.
-      // Using Need instead of Want prevents web-sockets from working on
-      // Chrome.
-      sslContextFactory.setWantClientAuth(true);
-    }
-
-    for (InetSocketAddress address : httpAddresses) {
-      ServerConnector connector =
-          sslEnabled
-              ? new ServerConnector(
-                  httpServer,
-                  new SslConnectionFactory(sslContextFactory, "http/1.1"),
-                  new HttpConnectionFactory(httpConfig))
-              : new ServerConnector(httpServer);
-      connector.setHost(address.getAddress().getHostAddress());
-      connector.setPort(address.getPort());
-      // Use Jetty default idle timeout; previous code set 0 (no timeout).
-      list.add(connector);
-    }
-
-    return list;
-  }
+  // Connector creation delegated to ConnectorConfigurer
 
   // Legacy Jetty WebSocketServlet removed (JSR 356 endpoint is used instead)
 
