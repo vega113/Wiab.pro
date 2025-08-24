@@ -105,11 +105,14 @@ Compile / unmanagedSources := {
                           p.endsWith("/org/waveprotocol/box/server/SearchModule.java")
       val excludeLucenePersistence = p.contains("/org/waveprotocol/box/server/persistence/lucene/")
       val excludeMigration = p.endsWith("/org/waveprotocol/box/server/persistence/migration/DataUtil.java")
+      val excludeDataTools = p.endsWith("/org/waveprotocol/box/server/DataMigrationTool.java") ||
+                             p.endsWith("/org/waveprotocol/box/server/DataPreparationTool.java") ||
+                             p.endsWith("/org/waveprotocol/box/server/persistence/migration/DeltaPreparator.java")
       val excludeRobotHttpConn = p.endsWith("/com/google/wave/api/robot/HttpRobotConnection.java")
       val excludeDefaultServerModule = p.endsWith("/org/waveprotocol/box/server/ServerModule.java")
       val excludeDefaultMappings = p.endsWith("/org/waveprotocol/box/server/http/JettyServletMappingsConfigurer.java")
       val excludePersistenceModule = p.endsWith("/org/waveprotocol/box/server/persistence/PersistenceModule.java")
-      excludeByName || excludeByImport || excludeRobots || excludeAttachments || excludeRender || excludeSearchProfile || excludeMongo || excludeHtmlModule || excludeRegistrationUtil || excludeWaveDigester || excludeDefaultServerModule || excludeDefaultMappings || excludePersistenceModule || excludeSearch || excludeLucenePersistence || excludeMigration || excludeRobotHttpConn
+      excludeByName || excludeByImport || excludeRobots || excludeAttachments || excludeRender || excludeSearchProfile || excludeMongo || excludeHtmlModule || excludeRegistrationUtil || excludeWaveDigester || excludeDefaultServerModule || excludeDefaultMappings || excludePersistenceModule || excludeSearch || excludeLucenePersistence || excludeMigration || excludeRobotHttpConn || excludeDataTools
     }
   } else files
 }
