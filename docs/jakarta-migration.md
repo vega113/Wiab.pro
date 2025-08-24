@@ -1,6 +1,6 @@
 # Jakarta Migration Prep (Plan and Flags)
 
-This document outlines the plan to migrate the server from the legacy `javax.*` stack (Jetty 9.4 / javax.servlet 3.1) to the modern `jakarta.*` stack (Jetty 11/12 or alternative containers), without changing application behavior. This is a preparation guide — no code changes are activated by default.
+This document outlines the approach to migrate the server from the legacy `javax.*` stack (Jetty 9.4 / javax.servlet 3.1) to the modern `jakarta.*` stack (Jetty 11/12 or alternative containers), without changing application behavior. The build toggle and adapter scaffolding are implemented; Jakarta mode is off by default.
 
 ## Goals
 
@@ -18,33 +18,33 @@ This document outlines the plan to migrate the server from the legacy `javax.*` 
   - Tomcat 10+ (Jakarta namespace)
   - Undertow (Jakarta namespace)
 
-## Source Changes (anticipated, not yet applied)
+## Source Changes (scaffolded)
 
-- Namespace updates:
-  - `javax.servlet.*` → `jakarta.servlet.*`
-  - `javax.websocket.*` → `jakarta.websocket.*`
-  - Replace any container-specific classes (Jetty 9.4) with Jakarta-compliant equivalents provided by the chosen container.
-- Adapters ensure these are localized primarily to:
-  - `org.waveprotocol.box.server.http.*`
-  - `org.waveprotocol.box.server.ws.*`
-  - Minimal touch points in `ServerRpcProvider` where adapters are invoked.
+- Namespace updates are localized to Jakarta-specific sources under `src-jakarta/`:
+  - `jakarta.servlet.*` and `jakarta.websocket.*` imports exist in parallel adapter implementations.
+  - Application code stays container-agnostic via adapters:
+    - `org.waveprotocol.box.server.http.*`
+    - `org.waveprotocol.box.server.ws.*`
+    - Minimal touch points in `ServerRpcProvider` where adapters are invoked.
 
 ## Build Strategy & Flags
 
-- Add a build-time toggle for Jakarta mode (to be implemented):
-  - SBT setting key (planned): `jakartaMode := false`
-  - CLI override (planned): `sbt -Djakarta=true ...` or `sbt "set ThisBuild / jakartaMode := true" ...`
-  - When enabled: swap dependencies and adapter implementations to Jakarta variants.
+- Build-time toggle for Jakarta mode is implemented:
+  - SBT setting key: `jakartaMode` (default false)
+  - Enable via CLI: `sbt -Djakarta=true run` (or `sbt "set ThisBuild / jakartaMode := true" run`)
+  - When enabled: dependencies and adapters switch to Jakarta variants; Jakarta sources under `src-jakarta/` are used.
 - Dependency mapping (javax → jakarta):
   - `javax.servlet:javax.servlet-api:3.1.0` → `jakarta.servlet:jakarta.servlet-api:5.0.x`
   - `javax.websocket:javax.websocket-api:1.1` → `jakarta.websocket:jakarta.websocket-api:2.0.x`
   - `org.eclipse.jetty:jetty-*-9.4.x` → `org.eclipse.jetty:jetty-*-11.x/12.x` (Jakarta)
-  - `org.eclipse.jetty.websocket:javax-websocket-server-impl` → `org.eclipse.jetty.websocket:jakarta-websocket-server-impl` (or container-provided JSR-356 for Jakarta)
+  - `org.eclipse.jetty.websocket:javax-websocket-server-impl` → `org.eclipse.jetty.websocket:websocket-jakarta-server` (JSR‑356 impl for Jetty 11)
 
 ## Packaging & Compatibility
 
 - Keep both modes runnable during transition; CI matrix can build both javax and jakarta to ensure parity.
 - Validate `/statusz/socket` and the WebSocket handshake test page across both modes.
+  - Current Jakarta mode wires minimal servlets: static resources (`/static/*`, `/webclient/*`, `/render/*`) and `/statusz/socket`.
+  - Login and other dynamic pages may be enabled later after servlet DI strategy is finalized.
 - Logging via SLF4J remains unchanged; ensure container logging bridges are compatible.
 
 ## Phased Migration Plan
@@ -70,7 +70,6 @@ This document outlines the plan to migrate the server from the legacy `javax.*` 
 
 ## Next Steps (actionable)
 
-- Implement `jakartaMode` SBT flag (without flipping defaults).
-- Add Jakarta dependency set (commented or behind `jakartaMode`).
-- Provide Jakarta adapter implementations mirroring current Jetty ones (kept unused until the flag is enabled).
-
+- Validate Jakarta mode end-to-end (compile, run, `/statusz/socket`, WebSocket handshake test page).
+- Fill any remaining gaps in Jakarta adapters if issues arise during validation.
+- Once parity is established, consider flipping the default to Jakarta mode and keep `javax` as a fallback for a transition period.

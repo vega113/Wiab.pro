@@ -1,0 +1,74 @@
+/**
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+
+package org.waveprotocol.box.server;
+
+import com.google.inject.Guice;
+import com.google.inject.Injector;
+import com.google.inject.Key;
+import com.google.inject.Module;
+import com.google.inject.name.Names;
+import org.apache.commons.configuration.ConfigurationException;
+import org.waveprotocol.box.server.executor.ExecutorsModule;
+import org.waveprotocol.box.server.rpc.ServerRpcProvider;
+import org.waveprotocol.box.server.rpc.SocketStatusServlet;
+import org.waveprotocol.box.server.waveserver.WaveServerException;
+import org.waveprotocol.wave.util.logging.Log;
+import org.waveprotocol.wave.util.settings.SettingsBinder;
+
+/**
+ * Jakarta-mode Server entrypoint (minimal wiring): starts Jetty 11 with static resources,
+ * JSR-356 websocket endpoint at /socket, and /statusz/socket JSON endpoint.
+ *
+ * This avoids javax.servlet-based Guice filter wiring and heavy servlet registration.
+ */
+public class ServerMain {
+  private static final String PROPERTIES_FILE_KEY = "wave.server.config";
+  private static final Log LOG = Log.get(ServerMain.class);
+
+  public static void main(String... args) {
+    try {
+      Module coreSettings = SettingsBinder.bindSettings(PROPERTIES_FILE_KEY, CoreSettings.class);
+      run(coreSettings);
+    } catch (ConfigurationException | WaveServerException e) {
+      LOG.severe("Error running server:", e);
+    }
+  }
+
+  public static void run(Module coreSettings) throws ConfigurationException, WaveServerException {
+    Injector injector = Guice.createInjector(coreSettings);
+    Module profilingModule = injector.getInstance(StatModule.class);
+    ExecutorsModule executorsModule = injector.getInstance(ExecutorsModule.class);
+    injector = injector.createChildInjector(profilingModule, executorsModule);
+
+    // Bring in server and persistence modules (bindings are container-agnostic)
+    Module serverModule = injector.getInstance(ServerModule.class);
+    Module persistenceModule = injector.getInstance(PersistenceModule.class);
+    injector = injector.createChildInjector(serverModule, persistenceModule);
+
+    ServerRpcProvider server = injector.getInstance(ServerRpcProvider.class);
+
+    // Minimal servlet mapping for health/status verification
+    server.addServlet("/statusz/socket", SocketStatusServlet.class);
+
+    LOG.info("Starting server (Jakarta mode)");
+    server.startWebSocketServer(injector);
+  }
+}
+

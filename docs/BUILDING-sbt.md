@@ -36,7 +36,7 @@ Quick setup (macOS Apple Silicon)
     - `-Djava.util.logging.config.file=wiab-logging.conf`
     - `-Djava.security.auth.login.config=jaas.config`
   - To override: `sbt "set Compile / javaOptions += \"-Dwave.server.config=/path/to/server.config\"" run`
-- WebSocket endpoint: `/socket` via JSR 356 (javax.websocket). Socket.IO `/socket.io/*` is disabled in modernization Phase 3.
+- WebSocket endpoint: `/socket` via JSR 356 (javax.websocket). Socket.IO `/socket.io/*` is disabled.
 - Status: `/statusz/socket` returns websocket/http address info (JSON)
 - HTTP endpoints:
     - `/auth/signin` (GXP-backed login page)
@@ -44,7 +44,7 @@ Quick setup (macOS Apple Silicon)
     - `/static/*`, `/render/*`, `/webclient/*` (served by Jetty DefaultServlet; GWT bundle not built in this phase)
     - `/static/ws-test.html` (simple page to test WebSocket handshake at `/socket`)
 
-- Package fat JAR (later):
+- Package fat JAR:
   - Build a runnable fat jar with:
     - `sbt assembly`
     - Output at `target/scala-*/wiab-pro-server-<version>.jar`
@@ -65,7 +65,7 @@ Offline fallback (legacy): `sbt testBackend`
 ## Notes
 
 - GWT client is not compiled by SBT yet. We will upgrade to GWT 2.12.2 and add a dedicated module in a later phase.
-- Jetty gzip: migrated from deprecated `GzipFilter` to `GzipHandler` (enabled for `/webclient/*` and `/static/*`).
+- Jetty gzip: migrated from deprecated `GzipFilter` to `GzipHandler` (enabled for `/webclient/*`, `/static/*`, and `/render/*`).
 - SBT now performs basic code generation before compiling:
   - Protobuf Java code generated from `src/**.proto` and `src/**.protodevel` into `proto_src/` using `sbt-protoc` (embedded protoc 3.25.x).
     - A staging step converts `.protodevel` files to `.proto` and rewrites imports to `.proto` under `target/proto-pb-src` prior to `PB.generate`. This avoids path/relative import issues.
@@ -75,7 +75,7 @@ Offline fallback (legacy): `sbt testBackend`
 ## Server Adapters & Shims
 
 - Purpose: decouple container specifics and allow server-only builds on JDK 17 without pulling the legacy webclient into the classpath while preserving future client compatibility.
-- Location: 
+- Location:
   - Adapters: `org.waveprotocol.box.server.ws` and `org.waveprotocol.box.server.http`
     - `WebSocketRegistrar` (Jetty impl registers `/socket` endpoint)
     - `HttpHandlerConfigurer` (Jetty impl wires gzip + handler chain)
@@ -94,7 +94,9 @@ Offline fallback (legacy): `sbt testBackend`
 - Protobuf staging now runs before `protoc`, preventing intermittent "Could not make proto path relative" errors when compiling staged files.
 - Simplified SBT task ordering to avoid races: `generatePstMessages` depends on `generateProtos`; `compile` depends on `generatePstMessages`, `generateFlags`, and `generateGxp`.
 - Removed an unused `raw.proto` import from `block-store.proto` (was only storing serialized strings/bytes), eliminating protoc warnings.
-- Jetty upgrade to 9.4.x and JSR 356 WebSocket adoption are addressed in modernization plan and will follow once the SBT skeleton proves out.
+- Jetty upgraded to 9.4.x (managed deps). WebSockets now use standard JSR 356 (javax.websocket) at `/socket` via a registrar.
+- Jakarta migration scaffold added: enable Jakarta mode with `sbt -Djakarta=true run` to build against Jetty 11 and Jakarta APIs.
+  - Jakarta adapters live under `src-jakarta/`.
 
 ## Troubleshooting
 
