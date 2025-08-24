@@ -44,6 +44,7 @@ Compile / unmanagedSources := (Compile / unmanagedSources).value.filterNot { f =
   // Exclude Socket.IO server shims
   p.endsWith("/org/waveprotocol/box/server/rpc/AbstractWaveSocketIOServlet.java") ||
   p.endsWith("/org/waveprotocol/box/server/rpc/SocketIOServerChannel.java") ||
+  p.endsWith("/org/waveprotocol/box/server/rpc/WebSocketClientRpcChannel.java") ||
   p.endsWith("/org/waveprotocol/box/webclient/client/WaveSocketFactory.java") ||
   // Specific render view classes that couple to client (keep core render enabled).
   // Exclude only if coming from src/, allow shims under gen/shims.
@@ -143,8 +144,7 @@ libraryDependencies ++= Seq(
   "org.eclipse.jetty" % "jetty-servlets" % JettyV,
   "org.eclipse.jetty" % "jetty-webapp" % JettyV,
   "org.eclipse.jetty" % "jetty-proxy" % JettyV,
-  "org.eclipse.jetty.websocket" % "websocket-servlet" % JettyV,
-  "org.eclipse.jetty.websocket" % "websocket-server" % JettyV,
+  // Jetty JSR-356 implementation (no Jetty-specific WebSocketServlets)
   // JSR 356 (javax.websocket) API + Jetty 9.4 server implementation
   "javax.websocket" % "javax.websocket-api" % "1.1",
   "org.eclipse.jetty.websocket" % "javax-websocket-server-impl" % JettyV,

@@ -75,11 +75,6 @@ import org.eclipse.jetty.server.handler.gzip.GzipHandler;
 import org.eclipse.jetty.util.resource.ResourceCollection;
 import org.eclipse.jetty.util.ssl.SslContextFactory;
 import org.eclipse.jetty.webapp.WebAppContext;
-import org.eclipse.jetty.websocket.servlet.ServletUpgradeRequest;
-import org.eclipse.jetty.websocket.servlet.ServletUpgradeResponse;
-import org.eclipse.jetty.websocket.servlet.WebSocketCreator;
-import org.eclipse.jetty.websocket.servlet.WebSocketServlet;
-import org.eclipse.jetty.websocket.servlet.WebSocketServletFactory;
 // JSR 356 (javax.websocket) integration (standard API)
 import javax.websocket.CloseReason;
 import javax.websocket.Endpoint;
@@ -154,26 +149,7 @@ public class ServerRpcProvider {
     }
   }
 
-  static class WebSocketConnection extends Connection {
-    private final WebSocketChannel socketChannel;
-
-    @Inject
-    WebSocketConnection(ServerRpcProvider provider) {
-      super(provider);
-      socketChannel = new WebSocketChannelImpl(this);
-      expectMessages(socketChannel);
-    }
-
-    @Override
-    @Timed
-    protected void sendMessage(int sequenceNo, Message message) {
-      socketChannel.sendMessage(sequenceNo, message);
-    }
-
-    public WebSocketChannel getWebSocketServerChannel() {
-      return socketChannel;
-    }
-  }
+  // Legacy Jetty WebSocketConnection removed (JSR 356 endpoint is used)
 
   // Socket.IO support removed during modernization
 
@@ -630,48 +606,7 @@ public class ServerRpcProvider {
     return list;
   }
 
-  @SuppressWarnings("serial")
-  @Singleton
-  public static class WaveWebSocketServlet extends WebSocketServlet {
-
-    final ServerRpcProvider provider;
-    final int websocketMaxIdleTime;
-    final int websocketMaxMessageSize;
-    final Provider<MultiThreadedRequestScope> scope;
-    final Provider<WebSocketConnection> webSocketConnection;
-
-    @Inject
-    public WaveWebSocketServlet(ServerRpcProvider provider,
-        @Named(CoreSettings.WEBSOCKET_MAX_IDLE_TIME) int websocketMaxIdleTime,
-        @Named(CoreSettings.WEBSOCKET_MAX_MESSAGE_SIZE) int websocketMaxMessageSize,
-        Provider<MultiThreadedRequestScope> scope,
-        Provider<WebSocketConnection> webSocketConnection) {
-      super();
-      this.provider = provider;
-      this.websocketMaxIdleTime = websocketMaxIdleTime;
-      this.websocketMaxMessageSize = websocketMaxMessageSize;
-      this.scope = scope;
-      this.webSocketConnection = webSocketConnection;
-    }
-
-    @Override
-    public void configure(WebSocketServletFactory factory) {
-      if (websocketMaxIdleTime == 0) {
-        // Jetty not allows 0 timeout.
-        factory.getPolicy().setIdleTimeout(Integer.MAX_VALUE);
-      } else {
-        factory.getPolicy().setIdleTimeout(websocketMaxIdleTime);
-      }
-      factory.getPolicy().setMaxTextMessageSize(websocketMaxMessageSize*1024*1024);
-      factory.setCreator(new WebSocketCreator() {
-
-        @Override
-        public Object createWebSocket(final ServletUpgradeRequest req, ServletUpgradeResponse resp) {
-          return webSocketConnection.get().getWebSocketServerChannel();
-        }
-      });
-    }
-  }
+  // Legacy Jetty WebSocketServlet removed (JSR 356 endpoint is used instead)
 
   // Socket.IO servlet removed during modernization
 
