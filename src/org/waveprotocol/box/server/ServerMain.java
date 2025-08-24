@@ -263,6 +263,9 @@ public class ServerMain {
       server.addFilter("/*", TimingFilter.class);
       server.addServlet(StatService.STAT_URL, StatuszServlet.class);
     }
+
+    // Status endpoint for WebSocket and HTTP addresses
+    server.addServlet("/statusz/socket", SocketStatusServlet.class);
   }
 
   private static void initializeRobots(Injector injector, WaveBus waveBus) {
