@@ -64,6 +64,10 @@ public class ServerMain {
 
     ServerRpcProvider server = injector.getInstance(ServerRpcProvider.class);
 
+    // Filters (Jakarta variants)
+    server.addFilter("/*", org.waveprotocol.box.server.stat.RequestScopeFilter.class);
+    server.addFilter("/*", org.waveprotocol.box.server.stat.TimingFilter.class);
+
     // Minimal servlet mapping for health/status verification
     server.addServlet("/statusz/socket", SocketStatusServlet.class);
 
@@ -71,4 +75,3 @@ public class ServerMain {
     server.startWebSocketServer(injector);
   }
 }
-

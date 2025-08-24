@@ -22,6 +22,11 @@ Compile / unmanagedSourceDirectories ++= Seq(
   baseDirectory.value / "gen" / "shims"
 )
 
+// Include jakarta-specific sources when enabled
+Compile / unmanagedSourceDirectories ++= {
+  if ((ThisBuild / jakartaMode).value) Seq(baseDirectory.value / "src-jakarta") else Seq()
+}
+
 // Exclude GWT client and legacy Socket.IO server shims from compilation
 Compile / unmanagedSources := (Compile / unmanagedSources).value.filterNot { f =>
   val p = f.getPath.replace('\\', '/')
@@ -61,6 +66,27 @@ Compile / unmanagedSources := (Compile / unmanagedSources).value.filterNot { f =
   // Exclude GWT-only JSON serializers that reference JSO implementations
   (isSrc && p.endsWith("/org/waveprotocol/wave/model/raw/serialization/JsoSerializerAdaptor.java")) ||
   (isSrc && p.endsWith("/org/waveprotocol/wave/model/raw/serialization/JsoSerializer.java"))
+}
+
+// In jakarta mode, exclude any javax-servlet/websocket based sources and legacy ServerMain
+Compile / unmanagedSources := {
+  val files = (Compile / unmanagedSources).value
+  if ((ThisBuild / jakartaMode).value) {
+    files.filterNot { f =>
+      val p = f.getPath.replace('\\','/')
+      val isSrc = p.contains("/src/")
+      val excludeByName = p.endsWith("/org/waveprotocol/box/server/ServerMain.java")
+      val excludeByImport = isSrc && {
+        // Read a few lines to detect javax servlet/websocket usage
+        val lines = try IO.readLines(f) catch { case _: Throwable => Nil }
+        lines.exists { l =>
+          val s = l.trim
+          s.startsWith("import javax.servlet") || s.startsWith("import javax.websocket")
+        }
+      }
+      excludeByName || excludeByImport
+    }
+  } else files
 }
 
 Test / unmanagedSourceDirectories += baseDirectory.value / "test"
@@ -167,8 +193,9 @@ lazy val containerDeps = Def.setting {
     // Jakarta APIs
     "jakarta.servlet"    % "jakarta.servlet-api"    % JakartaServletV,
     "jakarta.websocket"  % "jakarta.websocket-api"  % JakartaWsV,
-    // Jetty JSR-356 Jakarta implementation (artifact name may vary across Jetty versions)
-    "org.eclipse.jetty.websocket" % "jakarta-websocket-server-impl" % JettyJakartaV
+    // Jetty JSR‑356 Jakarta implementation for Jetty 11
+    // Correct artifact is websocket-jakarta-server (jakarta-websocket-server-impl does not exist on Maven Central)
+    "org.eclipse.jetty.websocket" % "websocket-jakarta-server" % JettyJakartaV
   ) else Seq(
     // Jetty 9.4.x (javax.servlet)
     "org.eclipse.jetty" % "jetty-server"  % JettyV,
@@ -186,21 +213,25 @@ lazy val containerDeps = Def.setting {
 
 libraryDependencies ++= (coreDeps ++ containerDeps.value)
 
-// Force Jetty modules to 9.4.x in case of transitive version conflicts
-dependencyOverrides ++= Seq(
-  "org.eclipse.jetty" % "jetty-util" % JettyV,
-  "org.eclipse.jetty" % "jetty-io" % JettyV,
-  "org.eclipse.jetty" % "jetty-http" % JettyV,
-  "org.eclipse.jetty" % "jetty-xml" % JettyV,
-  "org.eclipse.jetty" % "jetty-server" % JettyV,
-  "org.eclipse.jetty" % "jetty-servlet" % JettyV,
-  "org.eclipse.jetty" % "jetty-servlets" % JettyV,
-  "org.eclipse.jetty" % "jetty-webapp" % JettyV,
-  "org.eclipse.jetty.websocket" % "websocket-api" % JettyV,
-  "org.eclipse.jetty.websocket" % "websocket-common" % JettyV,
-  "org.eclipse.jetty.websocket" % "websocket-api" % JettyV,
-  "org.eclipse.jetty.websocket" % "websocket-common" % JettyV
-)
+// Force Jetty modules to consistent versions. Only pin 9.4.x in non‑Jakarta mode;
+// leave Jakarta mode unpinned to avoid forcing javax-era artifacts.
+dependencyOverrides ++= {
+  if (jakartaMode.value) Seq.empty
+  else Seq(
+    "org.eclipse.jetty" % "jetty-util" % JettyV,
+    "org.eclipse.jetty" % "jetty-io" % JettyV,
+    "org.eclipse.jetty" % "jetty-http" % JettyV,
+    "org.eclipse.jetty" % "jetty-xml" % JettyV,
+    "org.eclipse.jetty" % "jetty-server" % JettyV,
+    "org.eclipse.jetty" % "jetty-servlet" % JettyV,
+    "org.eclipse.jetty" % "jetty-servlets" % JettyV,
+    "org.eclipse.jetty" % "jetty-webapp" % JettyV,
+    "org.eclipse.jetty.websocket" % "websocket-api" % JettyV,
+    "org.eclipse.jetty.websocket" % "websocket-common" % JettyV,
+    "org.eclipse.jetty.websocket" % "websocket-api" % JettyV,
+    "org.eclipse.jetty.websocket" % "websocket-common" % JettyV
+  )
+}
 
 // Test JVM flags (Guice/cglib on JDK 17, enable assertions)
 Test / javaOptions ++= Seq(
