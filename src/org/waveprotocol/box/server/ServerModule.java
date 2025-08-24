@@ -34,6 +34,8 @@ import org.waveprotocol.box.server.robots.register.RobotRegistrar;
 import org.waveprotocol.box.server.robots.register.RobotRegistrarImpl;
 import org.waveprotocol.box.server.rpc.ProtoSerializer;
 import org.waveprotocol.box.server.rpc.ServerRpcProvider;
+import org.waveprotocol.box.server.ws.WebSocketRegistrar;
+import org.waveprotocol.box.server.rpc.JettyJsr356Registrar;
 import org.waveprotocol.box.server.waveserver.WaveServerImpl;
 import org.waveprotocol.box.server.waveserver.WaveServerModule;
 import org.waveprotocol.wave.federation.FederationHostBridge;
@@ -94,6 +96,7 @@ public class ServerModule extends AbstractModule {
     bind(ContactManager.class).to(ContactManagerImpl.class).in(Singleton.class);
 
     bind(ServerRpcProvider.class).in(Singleton.class);
+    bind(WebSocketRegistrar.class).to(JettyJsr356Registrar.class).in(Singleton.class);
 
     bind(RobotRegistrar.class).to(RobotRegistrarImpl.class);
   }

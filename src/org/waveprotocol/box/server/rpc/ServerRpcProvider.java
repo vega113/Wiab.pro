@@ -75,15 +75,7 @@ import org.eclipse.jetty.server.handler.gzip.GzipHandler;
 import org.eclipse.jetty.util.resource.ResourceCollection;
 import org.eclipse.jetty.util.ssl.SslContextFactory;
 import org.eclipse.jetty.webapp.WebAppContext;
-// JSR 356 (javax.websocket) integration (standard API)
-import javax.websocket.CloseReason;
-import javax.websocket.Endpoint;
-import javax.websocket.EndpointConfig;
-import javax.websocket.MessageHandler;
-import javax.websocket.Session;
-import javax.websocket.server.ServerEndpointConfig;
-import javax.websocket.server.ServerContainer;
-import org.eclipse.jetty.websocket.jsr356.server.deploy.WebSocketServerContainerInitializer;
+// WebSocket endpoint registration delegated to a registrar
 import org.waveprotocol.box.server.CoreSettings;
 import org.waveprotocol.box.server.executor.ExecutorAnnotations;
 import org.waveprotocol.box.server.authentication.SessionManager;
@@ -369,22 +361,9 @@ public class ServerRpcProvider {
     // Static content mappings
     addWebSocketServlets();
 
-    // Register JSR 356 endpoint at "/socket" using Jetty's initializer
-    try {
-      ServerContainer jsrContainer = WebSocketServerContainerInitializer.configureContext(context);
-      ServerEndpointConfig sec = ServerEndpointConfig.Builder
-          .create(Jsr356Endpoint.class, "/socket")
-          .configurator(new ServerEndpointConfig.Configurator() {
-            @Override
-            public <T> T getEndpointInstance(Class<T> endpointClass) throws InstantiationException {
-              return endpointClass.cast(new Jsr356Endpoint(ServerRpcProvider.this));
-            }
-          })
-          .build();
-      jsrContainer.addEndpoint(sec);
-    } catch (Exception e) {
-      LOG.severe("Failed to configure JSR 356 websocket endpoint", e);
-    }
+    // Register JSR 356 endpoint at "/socket" via registrar
+    injector.getInstance(org.waveprotocol.box.server.ws.WebSocketRegistrar.class)
+        .register(context, this);
 
     try {
       final Injector parentInjector = injector;
@@ -431,76 +410,7 @@ public class ServerRpcProvider {
     addServlet("/render/*", DefaultServlet.class);
   }
 
-  // JSR 356 endpoint + channel wiring to reuse existing message processing
-  static class Jsr356WebSocketChannel extends WebSocketChannel {
-    private volatile Session session;
-
-    Jsr356WebSocketChannel(ProtoCallback callback) {
-      super(callback);
-    }
-
-    void bind(Session s) {
-      this.session = s;
-    }
-
-    @Override
-    protected void sendMessageString(String data) throws IOException {
-      Session s = this.session;
-      if (s == null || !s.isOpen()) {
-        LOG.warning("Websocket (JSR 356) is not connected");
-        return;
-      }
-      s.getAsyncRemote().sendText(data);
-    }
-  }
-
-  static class Jsr356WebSocketConnection extends Connection {
-    private final Jsr356WebSocketChannel socketChannel;
-
-    Jsr356WebSocketConnection(ServerRpcProvider provider) {
-      super(provider);
-      socketChannel = new Jsr356WebSocketChannel(this);
-      expectMessages(socketChannel);
-    }
-
-    Jsr356WebSocketChannel getChannel() {
-      return socketChannel;
-    }
-
-    @Override
-    @Timed
-    protected void sendMessage(int sequenceNo, Message message) {
-      socketChannel.sendMessage(sequenceNo, message);
-    }
-  }
-
-  public static class Jsr356Endpoint extends Endpoint {
-    private final ServerRpcProvider provider;
-    private Jsr356WebSocketConnection connection;
-
-    public Jsr356Endpoint(ServerRpcProvider provider) {
-      this.provider = provider;
-    }
-
-    @Override
-    public void onOpen(Session session, EndpointConfig config) {
-      connection = new Jsr356WebSocketConnection(provider);
-      connection.getChannel().bind(session);
-      session.addMessageHandler(new MessageHandler.Whole<String>() {
-        @Override
-        public void onMessage(String msg) {
-          connection.getChannel().handleMessageString(msg);
-        }
-      });
-    }
-
-    @Override
-    public void onClose(Session session, CloseReason closeReason) {
-      if (connection != null) {
-        connection.getChannel().handleDisconnect();
-      }
-    }
-  }
+  // JSR 356 endpoint classes moved to JettyJsr356Registrar
 
   public ServletModule getServletModule(final Injector injector) {
 
