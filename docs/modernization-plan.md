@@ -40,6 +40,16 @@ Adapters (container decoupling)
 Dependencies
 - Removed unused overrides for Jetty legacy websocket-servlet/server/client modules; JSR 356 path remains via `javax-websocket-server-impl`.
 
+### Phase 3C – Jakarta Migration Prep (planned)
+We will introduce a build toggle to allow compiling against the Jakarta stack (Jetty 11/12 or alternative Jakarta containers) while keeping the default javax stack during transition.
+
+Planned steps:
+- Add an SBT `jakartaMode` setting (default false) and a parallel dependency set for Jakarta (`jakarta.servlet`, `jakarta.websocket`, Jetty 11/12 or Tomcat 10+).
+- Provide Jakarta implementations for container adapters (WebSocketRegistrar, ConnectorConfigurer, ResourceBaseConfigurer, ServletMappingsConfigurer, WebAppConfigurer) while leaving application code unchanged.
+- Validate `/statusz/socket` and the websocket test page across both modes, then consider flipping the default to Jakarta once stable.
+
+See `docs/jakarta-migration.md` for details.
+
 JSR 356 WebSockets (in progress)
 - Added `javax.websocket-api` and Jetty's `javax-websocket-server-impl`.
 - Registered a standard JSR 356 endpoint at `/socket` using `WebSocketServerContainerInitializer`.
