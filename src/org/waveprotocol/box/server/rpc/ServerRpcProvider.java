@@ -69,7 +69,6 @@ import org.eclipse.jetty.server.HttpConfiguration;
 import org.eclipse.jetty.server.HttpConnectionFactory;
 import org.eclipse.jetty.server.SecureRequestCustomizer;
 import org.eclipse.jetty.server.SslConnectionFactory;
-import org.eclipse.jetty.servlet.DefaultServlet;
 import org.eclipse.jetty.servlet.ServletHolder;
 import org.waveprotocol.box.server.http.HttpHandlerConfigurer;
 import org.eclipse.jetty.util.resource.ResourceCollection;
@@ -359,7 +358,8 @@ public class ServerRpcProvider {
     context.setBaseResource(resources);
 
     // Static content mappings
-    addWebSocketServlets();
+    injector.getInstance(org.waveprotocol.box.server.http.ServletMappingsConfigurer.class)
+        .configure(this);
 
     // Register JSR 356 endpoint at "/socket" via registrar
     injector.getInstance(org.waveprotocol.box.server.ws.WebSocketRegistrar.class)
@@ -398,14 +398,7 @@ public class ServerRpcProvider {
   private void restoreSessions() {
     // Jetty 9.4: Session restore via HashSessionManager not supported in this build.
   }
-  public void addWebSocketServlets() {
-    // Serve the static content and GWT web client with the default servlet
-    // (acts like a standard file-based web server). WebSocket endpoint is
-    // registered via JSR 356 at "/socket".
-    addServlet("/static/*", DefaultServlet.class);
-    addServlet("/webclient/*", DefaultServlet.class);
-    addServlet("/render/*", DefaultServlet.class);
-  }
+  // URL mappings are configured by ServletMappingsConfigurer
 
   // JSR 356 endpoint classes moved to JettyJsr356Registrar
 

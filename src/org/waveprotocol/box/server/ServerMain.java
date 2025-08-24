@@ -71,6 +71,7 @@ import org.waveprotocol.box.server.rpc.render.WavelistRenderServlet;
 import org.waveprotocol.box.server.rpc.render.RenderSharedWaveServlet;
 import org.waveprotocol.box.server.rpc.WaveClientServlet;
 import org.waveprotocol.box.server.rpc.render.WaveHtmlRendererBusSubscriber;
+import org.waveprotocol.box.server.rpc.SocketStatusServlet;
 import org.waveprotocol.box.server.search.SearchBusSubscriber;
 import org.waveprotocol.box.server.shutdown.ShutdownManager;
 import org.waveprotocol.box.server.shutdown.ShutdownPriority;
