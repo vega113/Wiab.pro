@@ -47,7 +47,8 @@ public class ServerMain {
     try {
       Module coreSettings = SettingsBinder.bindSettings(PROPERTIES_FILE_KEY, CoreSettings.class);
       run(coreSettings);
-    } catch (ConfigurationException | WaveServerException e) {
+    } catch (Throwable e) {
+      e.printStackTrace();
       LOG.severe("Error running server:", e);
     }
   }
