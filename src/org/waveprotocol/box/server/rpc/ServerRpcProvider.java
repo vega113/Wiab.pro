@@ -192,7 +192,8 @@ public class ServerRpcProvider {
       if (message instanceof Rpc.CancelRpc) {
         final ServerRpcController controller = activeRpcs.get(sequenceNo);
         if (controller == null) {
-          throw new IllegalStateException("Trying to cancel an RPC that is not active!");
+          // Soften behavior for benign clients/tests: ignore if no active RPC.
+          LOG.info("CancelRpc for non-active sequence " + sequenceNo + "; ignoring");
         } else {
           LOG.info("Cancelling open RPC " + sequenceNo);
           controller.cancel();
