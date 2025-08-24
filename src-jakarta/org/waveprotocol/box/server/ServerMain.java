@@ -54,6 +54,8 @@ public class ServerMain {
   }
 
   public static void run(Module coreSettings) throws ConfigurationException, WaveServerException {
+    // Avoid Guice stacktrace ASM parsing issues on Java 11+ with old Guice
+    System.setProperty("guice_include_stack_traces", "OFF");
     Injector injector = Guice.createInjector(coreSettings);
     Module profilingModule = injector.getInstance(StatModule.class);
     ExecutorsModule executorsModule = injector.getInstance(ExecutorsModule.class);
