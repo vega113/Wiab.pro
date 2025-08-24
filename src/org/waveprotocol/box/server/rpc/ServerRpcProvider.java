@@ -71,7 +71,7 @@ import org.eclipse.jetty.server.SecureRequestCustomizer;
 import org.eclipse.jetty.server.SslConnectionFactory;
 import org.eclipse.jetty.servlet.DefaultServlet;
 import org.eclipse.jetty.servlet.ServletHolder;
-import org.eclipse.jetty.server.handler.gzip.GzipHandler;
+import org.waveprotocol.box.server.http.HttpHandlerConfigurer;
 import org.eclipse.jetty.util.resource.ResourceCollection;
 import org.eclipse.jetty.util.ssl.SslContextFactory;
 import org.eclipse.jetty.webapp.WebAppContext;
@@ -382,11 +382,8 @@ public class ServerRpcProvider {
 
       context.addEventListener(contextListener);
       context.addFilter(GuiceFilter.class, "/*", EnumSet.allOf(DispatcherType.class));
-      // Jetty 9.4: Prefer GzipHandler over deprecated GzipFilter
-      GzipHandler gzip = new GzipHandler();
-      gzip.setIncludedPaths("/webclient/*", "/static/*");
-      gzip.setHandler(context);
-      httpServer.setHandler(gzip);
+      // Delegate HTTP handler configuration to container-specific adapter
+      injector.getInstance(HttpHandlerConfigurer.class).configure(httpServer, context);
 
       httpServer.start();
       restoreSessions();
