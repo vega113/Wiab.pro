@@ -204,8 +204,6 @@ lazy val coreDeps = Seq(
   // Test stack: run JUnit tests via sbt
   "junit" % "junit" % "4.13.2" % Test,
   "com.novocode" % "junit-interface" % "0.11" % Test,
-  // Logging backend
-  "org.slf4j" % "slf4j-simple" % "1.7.36",
   // Protobuf runtime for generated sources
   "com.google.protobuf" % "protobuf-java" % "3.25.3",
   // Utilities
@@ -232,7 +230,9 @@ lazy val containerDeps = Def.setting {
     "jakarta.websocket"  % "jakarta.websocket-api"  % JakartaWsV,
     // Jetty JSR‑356 Jakarta implementation for Jetty 11
     // Correct artifact is websocket-jakarta-server (jakarta-websocket-server-impl does not exist on Maven Central)
-    "org.eclipse.jetty.websocket" % "websocket-jakarta-server" % JettyJakartaV
+    "org.eclipse.jetty.websocket" % "websocket-jakarta-server" % JettyJakartaV,
+    // Logging backend compatible with slf4j-api 2.x
+    "org.slf4j" % "slf4j-simple" % "2.0.13"
   ) else Seq(
     // Jetty 9.4.x (javax.servlet)
     "org.eclipse.jetty" % "jetty-server"  % JettyV,
@@ -244,7 +244,9 @@ lazy val containerDeps = Def.setting {
     "javax.websocket" % "javax.websocket-api" % "1.1",
     "org.eclipse.jetty.websocket" % "javax-websocket-server-impl" % JettyV,
     // javax.servlet API
-    "javax.servlet" % "javax.servlet-api" % "3.1.0"
+    "javax.servlet" % "javax.servlet-api" % "3.1.0",
+    // Logging backend compatible with slf4j-api 1.7
+    "org.slf4j" % "slf4j-simple" % "1.7.36"
   )
 }
 
