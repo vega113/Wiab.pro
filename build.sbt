@@ -90,7 +90,15 @@ Compile / unmanagedSources := {
                           p.contains("/org/waveprotocol/examples/robots/") ||
                           p.contains("/com/google/wave/api/robot/")
       val excludeAttachments = p.contains("/org/waveprotocol/box/server/attachment/")
-      excludeByName || excludeByImport || excludeRobots || excludeAttachments
+      val excludeRender = p.contains("/org/waveprotocol/box/server/rpc/render/") ||
+                          p.endsWith("/org/waveprotocol/box/server/rpc/RenderSharedWaveServlet.java") ||
+                          p.endsWith("/org/waveprotocol/box/server/rpc/WavelistRenderServlet.java")
+      val excludeSearchProfile = p.endsWith("/org/waveprotocol/box/server/rpc/FetchProfilesServlet.java") ||
+                                 p.endsWith("/org/waveprotocol/box/server/rpc/AbstractSearchServlet.java") ||
+                                 p.endsWith("/org/waveprotocol/box/server/rpc/InitSeensWavelet.java")
+      val excludeMongo = p.contains("/org/waveprotocol/box/server/persistence/mongodb/")
+      val excludeProtoAccount = p.endsWith("/org/waveprotocol/box/server/persistence/protos/ProtoAccountDataSerializer.java")
+      excludeByName || excludeByImport || excludeRobots || excludeAttachments || excludeRender || excludeSearchProfile || excludeMongo || excludeProtoAccount
     }
   } else files
 }
