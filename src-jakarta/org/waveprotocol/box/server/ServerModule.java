@@ -30,8 +30,6 @@ import com.google.inject.name.Names;
 import org.eclipse.jetty.server.session.SessionHandler;
 import org.waveprotocol.box.server.authentication.SessionManager;
 import org.waveprotocol.box.server.authentication.SessionManagerImpl;
-import org.waveprotocol.box.server.robots.register.RobotRegistrar;
-import org.waveprotocol.box.server.robots.register.RobotRegistrarImpl;
 import org.waveprotocol.box.server.rpc.ProtoSerializer;
 import org.waveprotocol.box.server.rpc.ServerRpcProvider;
 import org.waveprotocol.box.server.http.HttpHandlerConfigurer;
@@ -106,7 +104,7 @@ public class ServerModule extends AbstractModule {
     bind(ResourceBaseConfigurer.class).to(JettyResourceBaseConfigurer.class).in(Singleton.class);
     bind(WebSocketRegistrar.class).to(JettyJsr356Registrar.class).in(Singleton.class);
 
-    bind(RobotRegistrar.class).to(RobotRegistrarImpl.class);
+    // Robots registration is not wired in Jakarta mode (robots excluded from compile scope).
   }
 
   @Provides
@@ -142,4 +140,3 @@ public class ServerModule extends AbstractModule {
     return handler;
   }
 }
-

@@ -250,9 +250,9 @@ public class ServerRpcProvider {
   }
 
   public static class ServletMapping {
-    final String url;
-    final Class<? extends HttpServlet> clazz;
-    final Map<String, String> initParams;
+    public final String url;
+    public final Class<? extends HttpServlet> clazz;
+    public final Map<String, String> initParams;
     ServletMapping(String url, Class<? extends HttpServlet> clazz, Map<String, String> params) {
       this.url = url; this.clazz = clazz; this.initParams = params == null ? Maps.<String,String>newHashMap() : params;
     }

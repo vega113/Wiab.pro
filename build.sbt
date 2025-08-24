@@ -97,8 +97,13 @@ Compile / unmanagedSources := {
                                  p.endsWith("/org/waveprotocol/box/server/rpc/AbstractSearchServlet.java") ||
                                  p.endsWith("/org/waveprotocol/box/server/rpc/InitSeensWavelet.java")
       val excludeMongo = p.contains("/org/waveprotocol/box/server/persistence/mongodb/")
-      val excludeProtoAccount = p.endsWith("/org/waveprotocol/box/server/persistence/protos/ProtoAccountDataSerializer.java")
-      excludeByName || excludeByImport || excludeRobots || excludeAttachments || excludeRender || excludeSearchProfile || excludeMongo || excludeProtoAccount
+      val excludeHtmlModule = p.endsWith("/org/waveprotocol/box/server/HtmlModule.java")
+      val excludeRegistrationUtil = p.endsWith("/org/waveprotocol/box/server/util/RegistrationUtil.java")
+      val excludeWaveDigester = p.endsWith("/org/waveprotocol/box/server/waveserver/WaveDigester.java")
+      val excludeDefaultServerModule = p.endsWith("/org/waveprotocol/box/server/ServerModule.java")
+      val excludeDefaultMappings = p.endsWith("/org/waveprotocol/box/server/http/JettyServletMappingsConfigurer.java")
+      val excludePersistenceModule = p.endsWith("/org/waveprotocol/box/server/persistence/PersistenceModule.java")
+      excludeByName || excludeByImport || excludeRobots || excludeAttachments || excludeRender || excludeSearchProfile || excludeMongo || excludeHtmlModule || excludeRegistrationUtil || excludeWaveDigester || excludeDefaultServerModule || excludeDefaultMappings || excludePersistenceModule
     }
   } else files
 }

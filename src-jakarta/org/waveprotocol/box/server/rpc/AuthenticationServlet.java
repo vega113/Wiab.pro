@@ -45,7 +45,6 @@ import org.waveprotocol.box.server.authentication.ParticipantPrincipal;
 import org.waveprotocol.box.server.authentication.SessionManager;
 import org.waveprotocol.box.server.gxp.AuthenticationPage;
 import org.waveprotocol.box.server.persistence.AccountStore;
-import org.waveprotocol.box.server.robots.agent.welcome.WelcomeRobot;
 import org.waveprotocol.box.server.util.RegistrationUtil;
 import org.waveprotocol.box.server.util.UrlParameters;
 import org.waveprotocol.wave.model.id.WaveIdentifiers;
@@ -73,7 +72,6 @@ public class AuthenticationServlet extends HttpServlet {
   private final boolean isRegistrationDisabled;
   private final boolean isLoginPageDisabled;
   private boolean failedClientAuth = false;
-  private final WelcomeRobot welcomeBot;
   private final String analyticsAccount;
 
   @Inject
@@ -84,7 +82,6 @@ public class AuthenticationServlet extends HttpServlet {
       @Named(CoreSettings.CLIENTAUTH_CERT_DOMAIN) String clientAuthCertDomain,
       @Named(CoreSettings.DISABLE_REGISTRATION) boolean isRegistrationDisabled,
       @Named(CoreSettings.DISABLE_LOGINPAGE) boolean isLoginPageDisabled,
-      WelcomeRobot welcomeBot,
       @Named(CoreSettings.ANALYTICS_ACCOUNT) String analyticsAccount) {
     Preconditions.checkNotNull(accountStore, "AccountStore is null");
     Preconditions.checkNotNull(configuration, "Configuration is null");
@@ -97,7 +94,6 @@ public class AuthenticationServlet extends HttpServlet {
     this.clientAuthCertDomain = clientAuthCertDomain.toLowerCase();
     this.isRegistrationDisabled = isRegistrationDisabled;
     this.isLoginPageDisabled = isLoginPageDisabled;
-    this.welcomeBot = welcomeBot;
     this.analyticsAccount = analyticsAccount;
   }
 
@@ -183,7 +179,7 @@ public class AuthenticationServlet extends HttpServlet {
     HttpSession session = req.getSession(true);
     sessionManager.setLoggedInUser(session, loggedInAddress);
     LOG.info("Authenticated user " + loggedInAddress);
-    RegistrationUtil.createGreetingIfNotExists(loggedInAddress, welcomeBot);
+    // Registration greeting creation skipped in Jakarta mode to avoid robots dependency.
     redirectLoggedInUser(req, resp);
   }
 
