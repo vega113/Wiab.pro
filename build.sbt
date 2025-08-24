@@ -127,6 +127,7 @@ def filteredThirdParty(cp: Seq[Attributed[File]]) = cp.filterNot { a =>
   // Exclude jars with broken manifest, legacy protobuf runtime, and Jetty/socketio vendored jars (we use managed Jetty).
   n.startsWith("guava-treerangemap") ||
   n.startsWith("guava-gwt-") ||
+  n.startsWith("guice-") ||
   n == "protobuf-java-2.5.0.jar" ||
   p.contains("/third_party/runtime/socketio/") ||
   p.contains("/third_party/runtime/jetty/") ||
@@ -207,7 +208,10 @@ lazy val coreDeps = Seq(
   // Protobuf runtime for generated sources
   "com.google.protobuf" % "protobuf-java" % "3.25.3",
   // Utilities
-  "commons-io" % "commons-io" % "2.15.1"
+  "commons-io" % "commons-io" % "2.15.1",
+  // Guice (upgrade for Java 11+ compatibility)
+  "com.google.inject" % "guice" % "5.1.0",
+  "com.google.inject.extensions" % "guice-servlet" % "5.1.0"
 )
 
 // Container-specific dependencies (javax vs jakarta)
