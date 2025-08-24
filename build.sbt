@@ -211,7 +211,8 @@ lazy val coreDeps = Seq(
   "commons-io" % "commons-io" % "2.15.1",
   // Guice (upgrade for Java 11+ compatibility)
   "com.google.inject" % "guice" % "5.1.0",
-  "com.google.inject.extensions" % "guice-servlet" % "5.1.0"
+  "com.google.inject.extensions" % "guice-servlet" % "5.1.0",
+  "com.google.inject.extensions" % "guice-assistedinject" % "5.1.0"
 )
 
 // Container-specific dependencies (javax vs jakarta)
