@@ -71,6 +71,10 @@ public class ServerMain {
     // Minimal servlet mapping for health/status verification
     server.addServlet("/statusz/socket", SocketStatusServlet.class);
 
+    // Auth + root client page (Jakarta variants)
+    server.addServlet("/auth/signin", org.waveprotocol.box.server.rpc.AuthenticationServlet.class);
+    server.addServlet("/", org.waveprotocol.box.server.rpc.WaveClientServlet.class);
+
     LOG.info("Starting server (Jakarta mode)");
     server.startWebSocketServer(injector);
   }
