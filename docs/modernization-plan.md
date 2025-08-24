@@ -31,6 +31,15 @@ This document summarizes the current state of the Wiab.pro codebase (a fork of A
 - Replaced deprecated `GzipFilter` with `GzipHandler` (Jetty 9.4), enabled for `/webclient/*` and `/static/*`.
 - Removed noisy duplicate address warning when the websocket address equals one of the HTTP listener addresses.
 
+Adapters (container decoupling)
+- WebSocket: `WebSocketRegistrar` with Jetty JSR 356 implementation registers `/socket` endpoint.
+- HTTP handler: `HttpHandlerConfigurer` (Jetty) wires gzip and attaches context.
+- Servlet mappings: `ServletMappingsConfigurer` (Jetty) registers `/static/*`, `/webclient/*`, `/render/*`.
+- Status endpoint: `/statusz/socket` (JSON) reports effective websocket/http addresses for quick verification.
+
+Dependencies
+- Removed unused overrides for Jetty legacy websocket-servlet/server/client modules; JSR 356 path remains via `javax-websocket-server-impl`.
+
 JSR 356 WebSockets (in progress)
 - Added `javax.websocket-api` and Jetty's `javax-websocket-server-impl`.
 - Registered a standard JSR 356 endpoint at `/socket` using `WebSocketServerContainerInitializer`.
