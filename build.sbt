@@ -171,9 +171,8 @@ dependencyOverrides ++= Seq(
   "org.eclipse.jetty" % "jetty-webapp" % JettyV,
   "org.eclipse.jetty.websocket" % "websocket-api" % JettyV,
   "org.eclipse.jetty.websocket" % "websocket-common" % JettyV,
-  "org.eclipse.jetty.websocket" % "websocket-servlet" % JettyV,
-  "org.eclipse.jetty.websocket" % "websocket-server" % JettyV,
-  "org.eclipse.jetty.websocket" % "websocket-client" % JettyV
+  "org.eclipse.jetty.websocket" % "websocket-api" % JettyV,
+  "org.eclipse.jetty.websocket" % "websocket-common" % JettyV
 )
 
 // Test JVM flags (Guice/cglib on JDK 17, enable assertions)
