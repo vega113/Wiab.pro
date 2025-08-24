@@ -20,6 +20,7 @@ import java.nio.charset.CharacterCodingException;
 import java.nio.charset.Charset;
 import java.nio.charset.CharsetDecoder;
 import java.nio.charset.CodingErrorAction;
+import java.nio.charset.StandardCharsets;
 import java.security.Principal;
 import java.security.cert.X509Certificate;
 import javax.inject.Singleton;
@@ -111,8 +112,8 @@ public class AuthenticationServlet extends HttpServlet {
       utf8Decoder.onUnmappableCharacter(CodingErrorAction.IGNORE);
       CharBuffer parsed = utf8Decoder.decode(ByteBuffer.wrap(utf8Bytes));
       parametersLine = parsed.toString();
-      UrlEncoded parameters = new UrlEncoded();
-      parameters.decode(parametersLine);
+      org.eclipse.jetty.util.MultiMap<String> parameters = new org.eclipse.jetty.util.MultiMap<>();
+      UrlEncoded.decodeTo(parametersLine, parameters, StandardCharsets.UTF_8, -1);
       CallbackHandler callbackHandler = new HttpRequestBasedCallbackHandler(parameters);
       LoginContext context = new LoginContext("Wave", subject, callbackHandler, configuration);
       context.login();
@@ -267,4 +268,3 @@ public class AuthenticationServlet extends HttpServlet {
 
   private String addLocale(String url, String locale) { return (locale != null) ? UrlParameters.addParameter(url, "locale", locale) : url; }
 }
-

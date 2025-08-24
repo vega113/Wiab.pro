@@ -86,7 +86,11 @@ Compile / unmanagedSources := {
           s.startsWith("import javax.servlet") || s.startsWith("import javax.websocket")
         }
       }
-      excludeByName || excludeByImport
+      val excludeRobots = p.contains("/org/waveprotocol/box/server/robots/") ||
+                          p.contains("/org/waveprotocol/examples/robots/") ||
+                          p.contains("/com/google/wave/api/robot/")
+      val excludeAttachments = p.contains("/org/waveprotocol/box/server/attachment/")
+      excludeByName || excludeByImport || excludeRobots || excludeAttachments
     }
   } else files
 }

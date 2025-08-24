@@ -27,6 +27,8 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
 import jakarta.servlet.http.HttpServletRequest;
+import org.waveprotocol.box.stat.Timer;
+import org.waveprotocol.box.stat.Timing;
 
 /** Jakarta variant of TimingFilter. */
 @Singleton
@@ -45,4 +47,3 @@ public class TimingFilter implements Filter {
   @Override
   public void destroy() {}
 }
-

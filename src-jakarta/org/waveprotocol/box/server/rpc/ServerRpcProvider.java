@@ -249,7 +249,7 @@ public class ServerRpcProvider {
     }
   }
 
-  static class ServletMapping {
+  public static class ServletMapping {
     final String url;
     final Class<? extends HttpServlet> clazz;
     final Map<String, String> initParams;
@@ -294,5 +294,11 @@ public class ServerRpcProvider {
   /** Expose snapshot of filter mappings for container wiring. */
   public List<Pair<String, Class<? extends Filter>>> getFilterMappings() {
     return Collections.unmodifiableList(Lists.newArrayList(filterRegistry));
+  }
+
+  /** Returns the socket the WebSocket server is listening on. */
+  public java.net.SocketAddress getWebSocketAddress() {
+    if (httpAddresses == null || httpAddresses.length == 0) return null;
+    return httpAddresses[0];
   }
 }

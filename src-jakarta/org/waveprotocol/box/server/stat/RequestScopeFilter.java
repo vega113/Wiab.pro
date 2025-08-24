@@ -30,6 +30,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import org.waveprotocol.box.server.authentication.SessionManager;
 import org.waveprotocol.wave.model.wave.ParticipantId;
+import org.waveprotocol.box.stat.RequestScope;
+import org.waveprotocol.box.stat.SessionContext;
+import org.waveprotocol.box.stat.Timing;
 
 /** Jakarta variant of RequestScopeFilter. */
 @Singleton
@@ -62,4 +65,3 @@ public class RequestScopeFilter implements Filter {
   @Override
   public void destroy() {}
 }
-
