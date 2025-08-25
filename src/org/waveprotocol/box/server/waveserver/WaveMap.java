@@ -145,7 +145,7 @@ public class WaveMap {
             }
             closingWaves.remove(rn.getKey());
           }
-        }, MoreExecutors.sameThreadExecutor());
+        }, MoreExecutors.directExecutor());
       }
     }).build(new CacheLoader<WaveId, Wave>() {
       @Override

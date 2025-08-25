@@ -7,10 +7,12 @@ ThisBuild / version      := "0.1.0-SNAPSHOT"
 // Compile Java first, Scala later (we'll add Scala modules in future phases)
 Compile / compileOrder := CompileOrder.JavaThenScala
 
-// Target Java 8 bytecode while running on JDK 17+
-// Rationale: legacy sources use '_' identifiers which became reserved in Java 9.
-// Compiling with --release 8 avoids those errors for Phase 1 bootstrapping.
-javacOptions ++= Seq("--release", "8")
+// Target bytecode by mode:
+// - Default (javax): use --release 8 to accommodate legacy sources
+// - Jakarta mode: use --release 11 because jakarta.servlet-api 5+ requires Java 11 bytecode
+javacOptions ++= {
+  if ((ThisBuild / jakartaMode).value) Seq("--release", "11") else Seq("--release", "8")
+}
 
 // Include top-level legacy source layout and generated sources
 Compile / unmanagedSourceDirectories ++= Seq(
@@ -21,6 +23,11 @@ Compile / unmanagedSourceDirectories ++= Seq(
   baseDirectory.value / "gen" / "flags",
   baseDirectory.value / "gen" / "shims"
 )
+
+// Include jakarta-specific sources when enabled
+Compile / unmanagedSourceDirectories ++= {
+  if ((ThisBuild / jakartaMode).value) Seq(baseDirectory.value / "src-jakarta") else Seq()
+}
 
 // Exclude GWT client and legacy Socket.IO server shims from compilation
 Compile / unmanagedSources := (Compile / unmanagedSources).value.filterNot { f =>
@@ -44,6 +51,7 @@ Compile / unmanagedSources := (Compile / unmanagedSources).value.filterNot { f =
   // Exclude Socket.IO server shims
   p.endsWith("/org/waveprotocol/box/server/rpc/AbstractWaveSocketIOServlet.java") ||
   p.endsWith("/org/waveprotocol/box/server/rpc/SocketIOServerChannel.java") ||
+  p.endsWith("/org/waveprotocol/box/server/rpc/WebSocketClientRpcChannel.java") ||
   p.endsWith("/org/waveprotocol/box/webclient/client/WaveSocketFactory.java") ||
   // Specific render view classes that couple to client (keep core render enabled).
   // Exclude only if coming from src/, allow shims under gen/shims.
@@ -62,6 +70,61 @@ Compile / unmanagedSources := (Compile / unmanagedSources).value.filterNot { f =
   (isSrc && p.endsWith("/org/waveprotocol/wave/model/raw/serialization/JsoSerializer.java"))
 }
 
+// In jakarta mode, exclude any javax-servlet/websocket based sources and legacy ServerMain
+Compile / unmanagedSources := {
+  val files = (Compile / unmanagedSources).value
+  if ((ThisBuild / jakartaMode).value) {
+    files.filterNot { f =>
+      val p = f.getPath.replace('\\','/')
+      val isSrc = p.contains("/src/")
+      val excludeByName = isSrc && p.endsWith("/org/waveprotocol/box/server/ServerMain.java")
+      val excludeByImport = isSrc && {
+        // Read a few lines to detect javax servlet/websocket usage
+        val lines = try IO.readLines(f) catch { case _: Throwable => Nil }
+        lines.exists { l =>
+          val s = l.trim
+          s.startsWith("import javax.servlet") || s.startsWith("import javax.websocket")
+        }
+      }
+      // Allow robots core (registries, utils, modules) in Jakarta mode.
+      // Exclude robot agents and examples to avoid pulling optional deps.
+      val excludeRobotsAgents = p.contains("/src/org/waveprotocol/box/server/robots/agent/")
+      val excludeRobotsExamples = p.contains("/src/org/waveprotocol/examples/robots/")
+      // Include attachment service/utilities; Jakarta servlet variant is stubbed for constants
+      val excludeAttachments = false
+      // Include render package; individual javax servlets will be dropped by import detection
+      val excludeRender = false
+      val excludeSearchProfile = p.endsWith("/src/org/waveprotocol/box/server/rpc/FetchProfilesServlet.java") ||
+                                 p.endsWith("/src/org/waveprotocol/box/server/rpc/AbstractSearchServlet.java") ||
+                                 p.endsWith("/src/org/waveprotocol/box/server/rpc/InitSeensWavelet.java")
+      // Include MongoDB persistence sources in Jakarta mode
+      val excludeMongo = false
+      val excludeHtmlModule = p.endsWith("/src/org/waveprotocol/box/server/HtmlModule.java")
+      val excludeRegistrationUtil = p.endsWith("/src/org/waveprotocol/box/server/util/RegistrationUtil.java")
+      // Include the real WaveDigester (works without javax deps)
+      val excludeWaveDigester = false
+      // Allow search core and Lucene persistence in Jakarta mode (we provide jakarta servlets separately)
+      val excludeSearch = false
+      val excludeLucenePersistence = false
+      // Include migration utilities
+      val excludeMigration = false
+      val excludeDataTools = false
+      // Needed by RobotApiModule provider
+      val excludeRobotHttpConn = false
+      val excludeDefaultServerModule = p.endsWith("/src/org/waveprotocol/box/server/ServerModule.java")
+      val excludeDefaultMappings = p.endsWith("/src/org/waveprotocol/box/server/http/JettyServletMappingsConfigurer.java")
+      val excludePersistenceModule = p.endsWith("/src/org/waveprotocol/box/server/persistence/PersistenceModule.java")
+      val excludeGenShims = p.contains("/gen/shims/") && !(
+        p.endsWith("/gen/shims/org/waveprotocol/box/webclient/search/WaveContext.java") ||
+        p.endsWith("/gen/shims/org/waveprotocol/box/server/rpc/render/view/builder/TagsViewBuilder.java")
+      )
+      val baseExcludes = excludeByName || excludeByImport || excludeAttachments || excludeRender || excludeSearchProfile || excludeMongo || excludeHtmlModule || excludeRegistrationUtil || excludeDefaultServerModule || excludeDefaultMappings || excludePersistenceModule || excludeMigration || excludeDataTools || excludeGenShims
+      val robotsExcludes = excludeRobotsAgents || excludeRobotsExamples
+      baseExcludes || robotsExcludes
+    }
+  } else files
+}
+
 Test / unmanagedSourceDirectories += baseDirectory.value / "test"
 
 // Bring in vendored jars from third_party (filtered). Assign rather than append to avoid duplicates/precedence issues.
@@ -69,8 +132,11 @@ def filteredThirdParty(cp: Seq[Attributed[File]]) = cp.filterNot { a =>
   val n = a.data.getName
   val p = a.data.getPath.replace('\\','/')
   // Exclude jars with broken manifest, legacy protobuf runtime, and Jetty/socketio vendored jars (we use managed Jetty).
+  p.contains("/third_party/test/") ||
   n.startsWith("guava-treerangemap") ||
   n.startsWith("guava-gwt-") ||
+  n.startsWith("guava-") ||
+  n.startsWith("guice-") ||
   n == "protobuf-java-2.5.0.jar" ||
   p.contains("/third_party/runtime/socketio/") ||
   p.contains("/third_party/runtime/jetty/") ||
@@ -108,6 +174,8 @@ Compile / javaOptions ++= {
     s"-Djava.util.logging.config.file=${(base / "wiab-logging.conf").getAbsolutePath}",
     s"-Djava.security.auth.login.config=${(base / "jaas.config").getAbsolutePath}",
     "-Dorg.eclipse.jetty.LEVEL=INFO",
+    "-Dorg.eclipse.jetty.util.log.class=org.eclipse.jetty.util.log.Slf4jLog",
+    "-Dorg.slf4j.simpleLogger.logFile=System.out",
     "--add-opens", "java.base/java.lang=ALL-UNNAMED"
   )
 }
@@ -130,45 +198,88 @@ ThisBuild / assembly / assemblyMergeStrategy := {
   case x => MergeStrategy.first
 }
 
-// Managed dependencies (Jetty 9.4.x javax.servlet stack)
-lazy val JettyV = "9.4.54.v20240208"
+// Managed dependencies
+lazy val JettyV         = "9.4.54.v20240208"          // javax servlet stack (default)
+lazy val JettyJakartaV  = "11.0.20"                    // jakarta servlet stack (scaffold)
+lazy val JakartaServletV = "5.0.0"                     // jakarta.servlet-api
+lazy val JakartaWsV      = "2.0.0"                     // jakarta.websocket-api
 
-libraryDependencies ++= Seq(
+// Build-time flag (scaffold): enable Jakarta dependencies when true
+lazy val jakartaMode = settingKey[Boolean]("Enable Jakarta servlet/websocket dependencies (scaffold; default false)")
+ThisBuild / jakartaMode := sys.props.get("jakarta").exists(_.trim.toLowerCase == "true")
+
+// Dependencies independent of container choice
+lazy val coreDeps = Seq(
   // Test stack: run JUnit tests via sbt
   "junit" % "junit" % "4.13.2" % Test,
   "com.novocode" % "junit-interface" % "0.11" % Test,
-  // Jetty 9.4.x (javax.servlet)
-  "org.eclipse.jetty" % "jetty-server" % JettyV,
-  "org.eclipse.jetty" % "jetty-servlet" % JettyV,
-  "org.eclipse.jetty" % "jetty-servlets" % JettyV,
-  "org.eclipse.jetty" % "jetty-webapp" % JettyV,
-  "org.eclipse.jetty" % "jetty-proxy" % JettyV,
-  "org.eclipse.jetty.websocket" % "websocket-servlet" % JettyV,
-  "org.eclipse.jetty.websocket" % "websocket-server" % JettyV,
-  // javax.servlet API
-  "javax.servlet" % "javax.servlet-api" % "3.1.0",
   // Protobuf runtime for generated sources
   "com.google.protobuf" % "protobuf-java" % "3.25.3",
   // Utilities
-  "commons-io" % "commons-io" % "2.15.1"
+  "commons-io" % "commons-io" % "2.15.1",
+  // Guava (required by Guice 5)
+  "com.google.guava" % "guava" % "32.1.3-jre",
+  // Guice (upgrade for Java 11+ compatibility)
+  "com.google.inject" % "guice" % "5.1.0",
+  "com.google.inject.extensions" % "guice-servlet" % "5.1.0",
+  "com.google.inject.extensions" % "guice-assistedinject" % "5.1.0"
 )
 
-// Force Jetty modules to 9.4.x in case of transitive version conflicts
-dependencyOverrides ++= Seq(
-  "org.eclipse.jetty" % "jetty-util" % JettyV,
-  "org.eclipse.jetty" % "jetty-io" % JettyV,
-  "org.eclipse.jetty" % "jetty-http" % JettyV,
-  "org.eclipse.jetty" % "jetty-xml" % JettyV,
-  "org.eclipse.jetty" % "jetty-server" % JettyV,
-  "org.eclipse.jetty" % "jetty-servlet" % JettyV,
-  "org.eclipse.jetty" % "jetty-servlets" % JettyV,
-  "org.eclipse.jetty" % "jetty-webapp" % JettyV,
-  "org.eclipse.jetty.websocket" % "websocket-api" % JettyV,
-  "org.eclipse.jetty.websocket" % "websocket-common" % JettyV,
-  "org.eclipse.jetty.websocket" % "websocket-servlet" % JettyV,
-  "org.eclipse.jetty.websocket" % "websocket-server" % JettyV,
-  "org.eclipse.jetty.websocket" % "websocket-client" % JettyV
-)
+// Container-specific dependencies (javax vs jakarta)
+lazy val containerDeps = Def.setting {
+  if (jakartaMode.value) Seq(
+    // Jetty Jakarta stack (scaffold; not enabled by default)
+    "org.eclipse.jetty" % "jetty-server"  % JettyJakartaV,
+    "org.eclipse.jetty" % "jetty-servlet" % JettyJakartaV,
+    "org.eclipse.jetty" % "jetty-servlets" % JettyJakartaV,
+    "org.eclipse.jetty" % "jetty-webapp" % JettyJakartaV,
+    "org.eclipse.jetty" % "jetty-proxy"   % JettyJakartaV,
+    // Jakarta APIs
+    "jakarta.servlet"    % "jakarta.servlet-api"    % JakartaServletV,
+    "jakarta.websocket"  % "jakarta.websocket-api"  % JakartaWsV,
+    // Jetty JSR‑356 Jakarta implementation for Jetty 11
+    // Correct artifact is websocket-jakarta-server (jakarta-websocket-server-impl does not exist on Maven Central)
+    "org.eclipse.jetty.websocket" % "websocket-jakarta-server" % JettyJakartaV,
+    // Logging backend compatible with slf4j-api 2.x
+    "org.slf4j" % "slf4j-simple" % "2.0.13"
+  ) else Seq(
+    // Jetty 9.4.x (javax.servlet)
+    "org.eclipse.jetty" % "jetty-server"  % JettyV,
+    "org.eclipse.jetty" % "jetty-servlet" % JettyV,
+    "org.eclipse.jetty" % "jetty-servlets"% JettyV,
+    "org.eclipse.jetty" % "jetty-webapp"  % JettyV,
+    "org.eclipse.jetty" % "jetty-proxy"   % JettyV,
+    // JSR 356 (javax.servlet stack)
+    "javax.websocket" % "javax.websocket-api" % "1.1",
+    "org.eclipse.jetty.websocket" % "javax-websocket-server-impl" % JettyV,
+    // javax.servlet API
+    "javax.servlet" % "javax.servlet-api" % "3.1.0",
+    // Logging backend compatible with slf4j-api 1.7
+    "org.slf4j" % "slf4j-simple" % "1.7.36"
+  )
+}
+
+libraryDependencies ++= (coreDeps ++ containerDeps.value)
+
+// Force Jetty modules to consistent versions. Only pin 9.4.x in non‑Jakarta mode;
+// leave Jakarta mode unpinned to avoid forcing javax-era artifacts.
+dependencyOverrides ++= {
+  if (jakartaMode.value) Seq.empty
+  else Seq(
+    "org.eclipse.jetty" % "jetty-util" % JettyV,
+    "org.eclipse.jetty" % "jetty-io" % JettyV,
+    "org.eclipse.jetty" % "jetty-http" % JettyV,
+    "org.eclipse.jetty" % "jetty-xml" % JettyV,
+    "org.eclipse.jetty" % "jetty-server" % JettyV,
+    "org.eclipse.jetty" % "jetty-servlet" % JettyV,
+    "org.eclipse.jetty" % "jetty-servlets" % JettyV,
+    "org.eclipse.jetty" % "jetty-webapp" % JettyV,
+    "org.eclipse.jetty.websocket" % "websocket-api" % JettyV,
+    "org.eclipse.jetty.websocket" % "websocket-common" % JettyV,
+    "org.eclipse.jetty.websocket" % "websocket-api" % JettyV,
+    "org.eclipse.jetty.websocket" % "websocket-common" % JettyV
+  )
+}
 
 // Test JVM flags (Guice/cglib on JDK 17, enable assertions)
 Test / javaOptions ++= Seq(
@@ -243,6 +354,7 @@ ThisBuild / deepClean := {
 import scala.sys.process._
 import sbt._
 import sbtprotoc.ProtocPlugin.autoImport._
+import sbt.complete.DefaultParsers._
 
 lazy val prepareProtosForPB = taskKey[Unit]("Stage .protodevel/.proto into target/proto-pb-src for sbt-protoc")
 lazy val generatePstMessages = taskKey[Unit]("Generate PST DTO sources into gen/messages")
@@ -250,6 +362,8 @@ lazy val generateGxp = taskKey[Unit]("Generate GXP sources into gen/gxp with gxp
 lazy val generateFlags = taskKey[Unit]("Generate ClientFlags and FlagConstants into gen/flags")
 lazy val prepareServerConfig = taskKey[Unit]("Generate server.config from server-config.example when missing")
 lazy val testBackend = taskKey[Unit]("Run backend unit tests via Ant (excludes GWT/large/mongodb)")
+lazy val dataMigrate = inputKey[Unit]("Run DataMigrationTool: dataMigrate <sourceOpts> <targetOpts>")
+lazy val dataPrepare = inputKey[Unit]("Run DataPreparationTool: dataPrepare <waveId> [<options>]")
 
 def runCmd(log: Logger)(cmd: Seq[String], cwd: File): Unit = {
   val code = Process(cmd, cwd).!(ProcessLogger(s => log.info(s), e => log.error(e)))
@@ -515,6 +629,21 @@ ThisBuild / testBackend := {
   val code = Process(Seq("ant", "-q", "test"), base).!(ProcessLogger(s => log.info(s), e => log.error(e)))
   if (code != 0) sys.error("Ant test run failed")
 }
+
+// Migration tools wrappers
+ThisBuild / dataMigrate := Def.inputTask {
+  val argv = spaceDelimited("<sourceOpts> <targetOpts>").parsed
+  if (argv.length != 2) sys.error("Usage: dataMigrate <sourceOpts> <targetOpts>")
+  val cmd = s" org.waveprotocol.box.server.DataMigrationTool ${argv.mkString(" ")}" 
+  (Compile / runMain).toTask(cmd)
+}.evaluated
+
+ThisBuild / dataPrepare := Def.inputTask {
+  val argv = spaceDelimited("<waveId> [<options>]").parsed
+  if (argv.length < 1) sys.error("Usage: dataPrepare <waveId> [<options>]")
+  val cmd = s" org.waveprotocol.box.server.DataPreparationTool ${argv.mkString(" ")}" 
+  (Compile / runMain).toTask(cmd)
+}.evaluated
 
 ThisBuild / generateFlags := {
   val log = streams.value.log

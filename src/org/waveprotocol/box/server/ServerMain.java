@@ -67,8 +67,11 @@ import org.waveprotocol.box.server.rpc.ServerRpcProvider;
 import org.waveprotocol.box.server.rpc.SignOutServlet;
 import org.waveprotocol.box.server.rpc.SitemapServlet;
 import org.waveprotocol.box.server.rpc.WaveRefServlet;
+import org.waveprotocol.box.server.rpc.render.WavelistRenderServlet;
+import org.waveprotocol.box.server.rpc.render.RenderSharedWaveServlet;
 import org.waveprotocol.box.server.rpc.WaveClientServlet;
 import org.waveprotocol.box.server.rpc.render.WaveHtmlRendererBusSubscriber;
+import org.waveprotocol.box.server.rpc.SocketStatusServlet;
 import org.waveprotocol.box.server.search.SearchBusSubscriber;
 import org.waveprotocol.box.server.shutdown.ShutdownManager;
 import org.waveprotocol.box.server.shutdown.ShutdownPriority;
@@ -229,8 +232,9 @@ public class ServerMain {
     server.addServlet("/contact/*", FetchContactsServlet.class);
     server.addServlet("/waveref/*", WaveRefServlet.class);
     server.addServlet("/folder/*", FolderServlet.class);
-    //server.addServlet("/render/wavelist", WavelistRenderServlet.class);
-    //server.addServlet("/render/wave/*", RenderSharedWaveServlet.class);
+    // Public, read-only shared waves UI (anonymous allowed)
+    server.addServlet("/render/wavelist", WavelistRenderServlet.class);
+    server.addServlet("/render/wave/*", RenderSharedWaveServlet.class);
     server.addServlet("/robots.txt", RobotsServlet.class);
     server.addServlet("/sitemap.txt", SitemapServlet.class);
 
@@ -260,6 +264,9 @@ public class ServerMain {
       server.addFilter("/*", TimingFilter.class);
       server.addServlet(StatService.STAT_URL, StatuszServlet.class);
     }
+
+    // Status endpoint for WebSocket and HTTP addresses
+    server.addServlet("/statusz/socket", SocketStatusServlet.class);
   }
 
   private static void initializeRobots(Injector injector, WaveBus waveBus) {

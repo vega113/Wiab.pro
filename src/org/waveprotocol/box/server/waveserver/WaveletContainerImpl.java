@@ -180,7 +180,7 @@ public abstract class WaveletContainerImpl implements WaveletContainer {
                       state = State.CORRUPTED;
                     }
                   }
-                }, MoreExecutors.sameThreadExecutor());
+                }, MoreExecutors.directExecutor());
               } else {
                 state = State.OK;
               }
@@ -199,7 +199,7 @@ public abstract class WaveletContainerImpl implements WaveletContainer {
             loadLatch.countDown();
           }
         }
-      }, MoreExecutors.sameThreadExecutor());
+      }, MoreExecutors.directExecutor());
   }
 
   /**
@@ -249,7 +249,7 @@ public abstract class WaveletContainerImpl implements WaveletContainer {
               state = State.CLOSED;
               future.set(null);
             }
-          }, MoreExecutors.sameThreadExecutor());
+          }, MoreExecutors.directExecutor());
         } else {
           state = State.CLOSED;
           future.set(null);

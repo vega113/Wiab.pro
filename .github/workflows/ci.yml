@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [ "**" ]
+  pull_request:
+    branches: [ "**" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [ legacy, jakarta ]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: sbt
+      - name: sbt compile (matrix)
+        run: |
+          if [ "${{ matrix.mode }}" = "jakarta" ]; then
+            sbt -v -Djakarta=true compile
+          else
+            sbt -v compile
+          fi
+      - name: sbt test (server-only filters)
+        run: |
+          if [ "${{ matrix.mode }}" = "jakarta" ]; then
+            sbt -Djakarta=true test
+          else
+            sbt test
+          fi

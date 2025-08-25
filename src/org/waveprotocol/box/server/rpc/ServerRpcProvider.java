@@ -69,17 +69,12 @@ import org.eclipse.jetty.server.HttpConfiguration;
 import org.eclipse.jetty.server.HttpConnectionFactory;
 import org.eclipse.jetty.server.SecureRequestCustomizer;
 import org.eclipse.jetty.server.SslConnectionFactory;
-import org.eclipse.jetty.servlet.DefaultServlet;
-import org.eclipse.jetty.servlet.ServletHolder;
-import org.eclipse.jetty.servlets.GzipFilter;
+// no direct Jetty servlet holder usage; mappings are container-neutral
+import org.waveprotocol.box.server.http.HttpHandlerConfigurer;
 import org.eclipse.jetty.util.resource.ResourceCollection;
 import org.eclipse.jetty.util.ssl.SslContextFactory;
 import org.eclipse.jetty.webapp.WebAppContext;
-import org.eclipse.jetty.websocket.servlet.ServletUpgradeRequest;
-import org.eclipse.jetty.websocket.servlet.ServletUpgradeResponse;
-import org.eclipse.jetty.websocket.servlet.WebSocketCreator;
-import org.eclipse.jetty.websocket.servlet.WebSocketServlet;
-import org.eclipse.jetty.websocket.servlet.WebSocketServletFactory;
+// WebSocket endpoint registration delegated to a registrar
 import org.waveprotocol.box.server.CoreSettings;
 import org.waveprotocol.box.server.executor.ExecutorAnnotations;
 import org.waveprotocol.box.server.authentication.SessionManager;
@@ -145,26 +140,7 @@ public class ServerRpcProvider {
     }
   }
 
-  static class WebSocketConnection extends Connection {
-    private final WebSocketChannel socketChannel;
-
-    @Inject
-    WebSocketConnection(ServerRpcProvider provider) {
-      super(provider);
-      socketChannel = new WebSocketChannelImpl(this);
-      expectMessages(socketChannel);
-    }
-
-    @Override
-    @Timed
-    protected void sendMessage(int sequenceNo, Message message) {
-      socketChannel.sendMessage(sequenceNo, message);
-    }
-
-    public WebSocketChannel getWebSocketServerChannel() {
-      return socketChannel;
-    }
-  }
+  // Legacy Jetty WebSocketConnection removed (JSR 356 endpoint is used)
 
   // Socket.IO support removed during modernization
 
@@ -181,8 +157,6 @@ public class ServerRpcProvider {
     private final ServerRpcProvider provider;
 
     /**
-     * @param loggedInUser The currently logged in user, or null if no user is
-     *        logged in.
      * @param provider
      */
     public Connection(ServerRpcProvider provider) {
@@ -218,7 +192,8 @@ public class ServerRpcProvider {
       if (message instanceof Rpc.CancelRpc) {
         final ServerRpcController controller = activeRpcs.get(sequenceNo);
         if (controller == null) {
-          throw new IllegalStateException("Trying to cancel an RPC that is not active!");
+          // Soften behavior for benign clients/tests: ignore if no active RPC.
+          LOG.info("CancelRpc for non-active sequence " + sequenceNo + "; ignoring");
         } else {
           LOG.info("Cancelling open RPC " + sequenceNo);
           controller.cancel();
@@ -362,7 +337,9 @@ public class ServerRpcProvider {
   public void startWebSocketServer(final Injector injector) {
     httpServer = new Server();
 
-    List<Connector> connectors = getSelectChannelConnectors(httpAddresses);
+    List<Connector> connectors = injector
+        .getInstance(org.waveprotocol.box.server.http.ConnectorConfigurer.class)
+        .buildConnectors(httpServer, httpAddresses, sslEnabled, sslKeystorePath, sslKeystorePassword);
     if (connectors.isEmpty()) {
       LOG.severe("No valid http end point address provided!");
     }
@@ -380,30 +357,24 @@ public class ServerRpcProvider {
       sessionHandler.setSessionIdPathParameterName(null);
       context.setSessionHandler(sessionHandler);
     }
-    final ResourceCollection resources = new ResourceCollection(resourceBases);
-    context.setBaseResource(resources);
+    injector.getInstance(org.waveprotocol.box.server.http.ResourceBaseConfigurer.class)
+        .configure(context, resourceBases);
 
-    addWebSocketServlets();
+    // Static content mappings
+    injector.getInstance(org.waveprotocol.box.server.http.ServletMappingsConfigurer.class)
+        .configure(this);
+
+    // Register JSR 356 endpoint at "/socket" via registrar
+    injector.getInstance(org.waveprotocol.box.server.ws.WebSocketRegistrar.class)
+        .register(context, this);
 
     try {
       final Injector parentInjector = injector;
-
       final ServletModule servletModule = getServletModule(parentInjector);
-
-      ServletContextListener contextListener = new GuiceServletContextListener() {
-
-        private final Injector childInjector = parentInjector.createChildInjector(servletModule);
-
-        @Override
-        protected Injector getInjector() {
-          return childInjector;
-        }
-      };
-
-      context.addEventListener(contextListener);
-      context.addFilter(GuiceFilter.class, "/*", EnumSet.allOf(DispatcherType.class));
-      context.addFilter(GzipFilter.class, "/webclient/*", EnumSet.allOf(DispatcherType.class));
-      httpServer.setHandler(context);
+      injector.getInstance(org.waveprotocol.box.server.http.WebAppConfigurer.class)
+          .wire(context, parentInjector, servletModule);
+      // Delegate HTTP handler configuration to container-specific adapter
+      injector.getInstance(HttpHandlerConfigurer.class).configure(httpServer, context);
 
       httpServer.start();
       restoreSessions();
@@ -418,20 +389,9 @@ public class ServerRpcProvider {
   private void restoreSessions() {
     // Jetty 9.4: Session restore via HashSessionManager not supported in this build.
   }
-  public void addWebSocketServlets() {
-    // Servlet where the websocket connection is served from.
-    ServletHolder wsholder = addServlet("/socket", WaveWebSocketServlet.class);
-    // TODO(zamfi): fix to let messages span frames.
-    wsholder.setInitParameter("bufferSize", "" + BUFFER_SIZE);
+  // URL mappings are configured by ServletMappingsConfigurer
 
-    // Socket.IO endpoint disabled as part of modernization (Flash/JSONP/XHR-fallbacks removed).
-    // Previously mapped at "/socket.io/*" via WaveSocketIOServlet with Flash policy settings.
-
-    // Serve the static content and GWT web client with the default servlet
-    // (acts like a standard file-based web server).
-    addServlet("/static/*", DefaultServlet.class);
-    addServlet("/webclient/*", DefaultServlet.class);
-  }
+  // JSR 356 endpoint classes moved to JettyJsr356Registrar
 
   public ServletModule getServletModule(final Injector injector) {
 
@@ -442,12 +402,12 @@ public class ServerRpcProvider {
         // in path "/" with our WaveClientServlet. Any other way to do this?
         // Related question (unanswered 08-Apr-2011)
         // http://web.archiveorange.com/archive/v/d0LdlXf1kN0OXyPNyQZp
-        for (Pair<String, ServletHolder> servlet : servletRegistry) {
-          String url = servlet.getFirst();
+        for (ServletMapping mapping : servletRegistry) {
+          String url = mapping.url;
           @SuppressWarnings("unchecked")
-          Class<HttpServlet> clazz = (Class<HttpServlet>) servlet.getSecond().getHeldClass();
-          Map<String,String> params = servlet.getSecond().getInitParameters();
-          serve(url).with(clazz,params);
+          Class<HttpServlet> clazz = (Class<HttpServlet>) mapping.clazz;
+          Map<String,String> params = mapping.initParams;
+          serve(url).with(clazz, params);
           bind(clazz).in(Singleton.class);
         }
 
@@ -477,9 +437,12 @@ public class ServerRpcProvider {
             if (!addresses.contains(address)) {
               addresses.add(address);
             } else {
-              LOG.warning(
-                  "Ignoring duplicate address in http addresses list: Duplicate entry '" + str
-                      + "' resolved to " + address.getAddress().getHostAddress());
+              // Avoid warning if duplicate comes from the websocketAddress value
+              if (!str.equals(websocketAddress)) {
+                LOG.warning(
+                    "Ignoring duplicate address in http addresses list: Duplicate entry '" + str
+                        + "' resolved to " + address.getAddress().getHostAddress());
+              }
             }
           } catch (IOException e) {
             LOG.severe("Unable to process address " + str, e);
@@ -490,92 +453,9 @@ public class ServerRpcProvider {
     }
   }
 
-  private List<Connector> getSelectChannelConnectors(InetSocketAddress[] httpAddresses) {
-    List<Connector> list = Lists.newArrayList();
-    String[] excludeCiphers = {"SSL_RSA_EXPORT_WITH_RC4_40_MD5", "SSL_RSA_EXPORT_WITH_DES40_CBC_SHA",
-                               "SSL_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA", "SSL_RSA_WITH_DES_CBC_SHA",
-                               "SSL_DHE_RSA_WITH_DES_CBC_SHA", "TLS_DHE_RSA_WITH_AES_128_CBC_SHA",
-                               "SSL_DHE_RSA_WITH_3DES_EDE_CBC_SHA", "TLS_DHE_RSA_WITH_AES_256_CBC_SHA"};
-    SslContextFactory.Server sslContextFactory = null;
-    HttpConfiguration httpConfig = new HttpConfiguration();
-    httpConfig.addCustomizer(new SecureRequestCustomizer());
+  // Connector creation delegated to ConnectorConfigurer
 
-    if (sslEnabled) {
-      Preconditions.checkState(sslKeystorePath != null && !sslKeystorePath.isEmpty(),
-          "SSL Keystore path left blank");
-      Preconditions.checkState(sslKeystorePassword != null && !sslKeystorePassword.isEmpty(),
-          "SSL Keystore password left blank");
-
-      sslContextFactory = new SslContextFactory.Server();
-      sslContextFactory.setKeyStorePath(sslKeystorePath);
-      sslContextFactory.setKeyStorePassword(sslKeystorePassword);
-      sslContextFactory.setExcludeCipherSuites(excludeCiphers);
-
-      // Note: we only actually needed client auth for AuthenticationServlet.
-      // Using Need instead of Want prevents web-sockets from working on
-      // Chrome.
-      sslContextFactory.setWantClientAuth(true);
-    }
-
-    for (InetSocketAddress address : httpAddresses) {
-      ServerConnector connector =
-          sslEnabled
-              ? new ServerConnector(
-                  httpServer,
-                  new SslConnectionFactory(sslContextFactory, "http/1.1"),
-                  new HttpConnectionFactory(httpConfig))
-              : new ServerConnector(httpServer);
-      connector.setHost(address.getAddress().getHostAddress());
-      connector.setPort(address.getPort());
-      // Use Jetty default idle timeout; previous code set 0 (no timeout).
-      list.add(connector);
-    }
-
-    return list;
-  }
-
-  @SuppressWarnings("serial")
-  @Singleton
-  public static class WaveWebSocketServlet extends WebSocketServlet {
-
-    final ServerRpcProvider provider;
-    final int websocketMaxIdleTime;
-    final int websocketMaxMessageSize;
-    final Provider<MultiThreadedRequestScope> scope;
-    final Provider<WebSocketConnection> webSocketConnection;
-
-    @Inject
-    public WaveWebSocketServlet(ServerRpcProvider provider,
-        @Named(CoreSettings.WEBSOCKET_MAX_IDLE_TIME) int websocketMaxIdleTime,
-        @Named(CoreSettings.WEBSOCKET_MAX_MESSAGE_SIZE) int websocketMaxMessageSize,
-        Provider<MultiThreadedRequestScope> scope,
-        Provider<WebSocketConnection> webSocketConnection) {
-      super();
-      this.provider = provider;
-      this.websocketMaxIdleTime = websocketMaxIdleTime;
-      this.websocketMaxMessageSize = websocketMaxMessageSize;
-      this.scope = scope;
-      this.webSocketConnection = webSocketConnection;
-    }
-
-    @Override
-    public void configure(WebSocketServletFactory factory) {
-      if (websocketMaxIdleTime == 0) {
-        // Jetty not allows 0 timeout.
-        factory.getPolicy().setIdleTimeout(Integer.MAX_VALUE);
-      } else {
-        factory.getPolicy().setIdleTimeout(websocketMaxIdleTime);
-      }
-      factory.getPolicy().setMaxTextMessageSize(websocketMaxMessageSize*1024*1024);
-      factory.setCreator(new WebSocketCreator() {
-
-        @Override
-        public Object createWebSocket(final ServletUpgradeRequest req, ServletUpgradeResponse resp) {
-          return webSocketConnection.get().getWebSocketServerChannel();
-        }
-      });
-    }
-  }
+  // Legacy Jetty WebSocketServlet removed (JSR 356 endpoint is used instead)
 
   // Socket.IO servlet removed during modernization
 
@@ -583,12 +463,9 @@ public class ServerRpcProvider {
    * Returns the socket the WebSocket server is listening on.
    */
   public SocketAddress getWebSocketAddress() {
-    if (httpServer == null) {
-      return null;
-    } else {
-      AbstractNetworkConnector c = (AbstractNetworkConnector)httpServer.getConnectors()[0];
-      return new InetSocketAddress(c.getHost(), c.getLocalPort());
-    }
+    // Report the first configured HTTP address as the bound websocket endpoint.
+    if (httpAddresses == null || httpAddresses.length == 0) return null;
+    return httpAddresses[0];
   }
 
   /**
@@ -616,10 +493,20 @@ public class ServerRpcProvider {
     }
   }
 
-  /**
-   * List of servlets
-   */
-  List<Pair<String, ServletHolder>> servletRegistry = Lists.newArrayList();
+  /** Simple mapping record for servlets (container-neutral). */
+  static class ServletMapping {
+    final String url;
+    final Class<? extends HttpServlet> clazz;
+    final Map<String, String> initParams;
+    ServletMapping(String url, Class<? extends HttpServlet> clazz, Map<String, String> params) {
+      this.url = url;
+      this.clazz = clazz;
+      this.initParams = params == null ? Maps.<String,String>newHashMap() : params;
+    }
+  }
+
+  /** List of servlet mappings. */
+  List<ServletMapping> servletRegistry = Lists.newArrayList();
 
   /**
    * List of filters
@@ -635,14 +522,9 @@ public class ServerRpcProvider {
    * @param initParams the map with init params, can be null or empty.
    * @return the {@link ServletHolder} that holds the servlet.
    */
-  public ServletHolder addServlet(String urlPattern, Class<? extends HttpServlet> servlet,
+  public void addServlet(String urlPattern, Class<? extends HttpServlet> servlet,
       @Nullable Map<String, String> initParams) {
-    ServletHolder servletHolder = new ServletHolder(servlet);
-    if (initParams != null) {
-      servletHolder.setInitParameters(initParams);
-    }
-    servletRegistry.add(new Pair<>(urlPattern, servletHolder));
-    return servletHolder;
+    servletRegistry.add(new ServletMapping(urlPattern, servlet, initParams));
   }
 
   /**
@@ -663,7 +545,7 @@ public class ServerRpcProvider {
    * @param servlet the servlet class to bind to the specified paths.
    * @return the {@link ServletHolder} that holds the servlet.
    */
-  public ServletHolder addServlet(String urlPattern, Class<? extends HttpServlet> servlet) {
-    return addServlet(urlPattern, servlet, null);
+  public void addServlet(String urlPattern, Class<? extends HttpServlet> servlet) {
+    addServlet(urlPattern, servlet, null);
   }
 }

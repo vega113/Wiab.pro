@@ -188,7 +188,7 @@ public class BlockWaveletStateImpl implements BlockWaveletState {
           writeLock.unlock();
         }
       }
-    }, MoreExecutors.sameThreadExecutor());
+    }, MoreExecutors.directExecutor());
     return future;
   }
 
@@ -261,7 +261,7 @@ public class BlockWaveletStateImpl implements BlockWaveletState {
               future.setException(ex);
             }
           }
-        }, MoreExecutors.sameThreadExecutor());
+        }, MoreExecutors.directExecutor());
       }
     } else {
       future.set(blocks);

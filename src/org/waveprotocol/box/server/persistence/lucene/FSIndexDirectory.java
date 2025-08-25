@@ -23,6 +23,7 @@ import com.google.inject.name.Named;
 
 import org.apache.lucene.store.Directory;
 import org.apache.lucene.store.FSDirectory;
+import org.apache.lucene.index.IndexWriter;
 import org.waveprotocol.box.server.CoreSettings;
 import org.waveprotocol.box.server.persistence.PersistenceException;
 import org.waveprotocol.box.server.persistence.file.FileUtils;
@@ -51,6 +52,14 @@ public class FSIndexDirectory implements IndexDirectory {
       }
       try {
         directory = FSDirectory.open(file);
+        // Best-effort cleanup of a stale write lock from previous crashes.
+        try {
+          if (IndexWriter.isLocked(directory)) {
+            IndexWriter.unlock(directory);
+          }
+        } catch (Throwable t) {
+          // Ignore and proceed; actual lock handling will happen in IndexWriter ctor
+        }
       } catch (IOException e) {
         throw new IndexException("Cannot open index directory " + directoryName, e);
       }
