@@ -15,42 +15,11 @@ This file gives the agent concise, practical rules for using Model Context Proto
 - Keep calls minimal and purposeful. Avoid large, unfocused fetches.
 - Document key calls (inputs/goal/outcome) succinctly in the private journal.
 
-### When to use which tool
-- Fetch/web: Retrieve web pages or APIs to get up-to-date info; request the most structured output the server supports (e.g., Markdown or JSON when available).
-- Filesystem: Read/write only within allowed roots; honor sandbox policy.
-- Time: Normalize or convert times without guessing.
-
 ### Safe usage patterns
 - Be explicit about scope: domains, max size, and format.
 - Respect `robots.txt` and site terms when applicable.
 - Avoid fetching sensitive or private URLs without explicit user intent.
 - Cache or summarize results to reduce repeated calls.
-
-## Planning and documentation
-- Planning (required): Use structured thinking before large actions.
-    - Outline the steps, dependencies, and validation points.
-    - Keep plans short and update as you proceed.
-- Documentation (required): Log decisions and outcomes.
-    - Summarize why a tool was chosen and the result.
-    - Capture gotchas and follow-ups.
-
-Suggested phrasing to the tools in this environment:
-- Sequential thinking: “I will plan steps, verify assumptions, then proceed.”
-- Private journal: “Record: tool chosen, inputs, key result, and next step.”
-
-## Quick examples
-- Web lookup then summarize:
-    - Plan: identify sources → fetch one authoritative page → extract key facts → summarize.
-    - Call fetch with constraints (domain, timeout, format=markdown or json if supported).
-    - Journal the source URL and 2–3 bullet insights.
-
-- Local file augmentation:
-    - Plan: read file → compute change → write patch → verify formatting.
-    - Use filesystem tool only within allowed root; avoid touching VCS metadata.
-    - Journal diff summary and verification step.
-
----
-Keep this file concise (Codex reads up to a configured byte limit). If you add new MCP servers, update the examples and tool notes here so the agent knows how and when to use them.
 
 ## Tool Usage Guidance (for this setup)
 
@@ -107,6 +76,30 @@ Below are practical, action-focused rules for each MCP server defined in `~/.cod
 - Crawling: Use `crawling_exa` for extracting content from a known URL; set sensible `maxCharacters`.
 - Specialized: Use `linkedin_search_exa` or `company_research_exa` only when business context is explicitly requested; respect privacy and terms.
 - Output: Synthesize, cite sources, and avoid pasting large raw content. Prefer concise bullet insights.
+
+
+## Planning and documentation
+- Planning (required): Use structured thinking before large actions.
+    - Outline the steps, dependencies, and validation points.
+    - Keep plans short and update as you proceed.
+- Documentation (required): Log decisions and outcomes.
+    - Summarize why a tool was chosen and the result.
+    - Capture gotchas and follow-ups.
+
+Suggested phrasing to the tools in this environment:
+- Sequential thinking: “I will plan steps, verify assumptions, then proceed.”
+- Private journal: “Record: tool chosen, inputs, key result, and next step.”
+
+## Quick examples
+- Web lookup then summarize:
+    - Plan: identify sources → fetch one authoritative page → extract key facts → summarize.
+    - Call fetch with constraints (domain, timeout, format=markdown or json if supported).
+    - Journal the source URL and 2–3 bullet insights.
+
+- Local file augmentation:
+    - Plan: read file → compute change → write patch → verify formatting.
+    - Use filesystem tool only within allowed root; avoid touching VCS metadata.
+    - Journal diff summary and verification step.
 
 
 ## Agent Guidelines
