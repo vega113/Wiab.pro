@@ -83,10 +83,11 @@ Offline fallback (legacy): `sbt testBackend`
   - `/socket` (JSR 356 WebSocket)
   - `/static/*`, `/webclient/*`, `/render/*` (static)
   - `/auth/signin`, `/` (login + client page)
+  - `/search/*` (search API), `/searches` (saved queries), `/notification/*` (digests)
 - Persistence (Jakarta): memory/file only; MongoDB and migration tools are not wired yet.
 - If port 9898 is busy: update `HTTP_FRONTEND_ADDRESSES` in `server.config` (e.g., `localhost:9899`) or set `-DHTTP_FRONTEND_ADDRESSES=...` via `Compile / javaOptions`.
 
-Current Jakarta-only excludes (to be unwound): robots, render helpers, search, MongoDB persistence/migration.
+Current Jakarta-only excludes (to be unwound): robots, render helpers, MongoDB persistence/migration.
 
 ## Server Adapters & Shims
 

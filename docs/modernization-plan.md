@@ -52,20 +52,24 @@ Delivered:
 - Dependency upgrade for runtime on Java 17: Guice 5.1.0 + Guava 32.1.3-jre (and guice-servlet/assistedinject). Patched server sources for modern Guava APIs.
 - Logging aligned per stack: slf4j-simple 2.0.x (Jakarta) and 1.7.x (javax).
 
-Current scope/exclusions (Jakarta-only, to be unwound):
+Current scope/exclusions (Jakarta-only, being unwound):
 - Robots registration and active robot modules
 - Render/web template helpers under `server/rpc/render/*`
-- Search module and Lucene persistence utilities
 - MongoDB persistence and migration tools
 
 Status: `sbt -Djakarta=true compile` green; `run` starts Jetty 11 and binds. If port `9898` is busy, override via `server.config` or `-DHTTP_FRONTEND_ADDRESSES`.
 
 Next steps:
-- Re-enable Search + render in Jakarta by porting/isolating remaining javax-era pieces.
+- Re-enable render in Jakarta by porting/isolating remaining javax-era pieces.
 - Add CI matrix (javax + Jakarta) and gradually remove Jakarta excludes.
 - Consider flipping the default to Jakarta after parity and stability.
 
 See `docs/jakarta-migration.md` for updated usage.
+
+Jakarta search enablement (completed):
+- Build filter updated to include `org.waveprotocol.box.server.search.*` and Lucene persistence utilities in Jakarta mode.
+- Jakarta variants added under `src-jakarta/org/waveprotocol/box/server/rpc/`: `AbstractSearchServlet`, `SearchServlet`, `NotificationServlet`, `SearchesServlet`.
+- Jakarta `ServerMain` now installs `RobotApiModule` and `SearchModule`, registers endpoints (`/search/*`, `/searches`, `/notification/*`), and subscribes `SearchBusSubscriber` to `WaveBus`.
 
 JSR 356 WebSockets (done)
 - `javax.websocket-api` + Jetty `javax-websocket-server-impl` added.

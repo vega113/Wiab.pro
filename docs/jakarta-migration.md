@@ -51,7 +51,7 @@ Dependencies and versions in Jakarta mode:
 
 - Keep both modes runnable during transition; CI matrix can build both javax and jakarta to ensure parity.
 - Validate `/statusz/socket` and the WebSocket handshake test page across both modes.
-  - Jakarta mode wires minimal servlets: static resources (`/static/*`, `/webclient/*`, `/render/*`), `/statusz/socket`, login (`/auth/signin`), and root (`/`).
+  - Jakarta mode wires servlets: static resources (`/static/*`, `/webclient/*`, `/render/*`), `/statusz/socket`, login (`/auth/signin`), root (`/`), and search endpoints (`/search/*`, `/searches`, `/notification/*`).
   - Persistence uses memory/file by default; MongoDB and migration tools are not wired yet.
 - Logging via SLF4J remains unchanged; ensure container logging bridges are compatible.
 
@@ -90,10 +90,10 @@ Dependencies and versions in Jakarta mode:
 
 - Robots registration and active robot modules
 - `server/rpc/render/*` template helpers
-- Search module and Lucene persistence
 - MongoDB persistence and migration tools
 
-These are temporary to keep Jakarta runtime minimal; we will re-enable them sequentially.
+Notes:
+- Search has been re-enabled in Jakarta mode: Jakarta variants of `SearchServlet`, `NotificationServlet`, `SearchesServlet`, and `AbstractSearchServlet` are provided under `src-jakarta/`, and the core search/indexing (`org.waveprotocol.box.server.search.*`) is compiled for Jakarta. Default search type remains `lucene`; switching to `memory` is supported via `SEARCH_TYPE` in `server.config`.
 
 ## Next Steps (actionable)
 
