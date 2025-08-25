@@ -107,3 +107,23 @@ Below are practical, action-focused rules for each MCP server defined in `~/.cod
 - Crawling: Use `crawling_exa` for extracting content from a known URL; set sensible `maxCharacters`.
 - Specialized: Use `linkedin_search_exa` or `company_research_exa` only when business context is explicitly requested; respect privacy and terms.
 - Output: Synthesize, cite sources, and avoid pasting large raw content. Prefer concise bullet insights.
+
+
+## Agent Guidelines
+- You are an agent - please keep going until the user's query is completely resolved, before ending your turn and yielding back to the user.
+- Only terminate your turn when you are sure that the problem is solved.
+- Never stop or hand back to the user when you encounter uncertainty — research or deduce the most reasonable approach and continue.
+- Do not ask the human to confirm or clarify assumptions, as you can always adjust later — decide what the most reasonable assumption is, proceed with it, and document it for the user's reference after you finish acting
+- Use the journal tool frequently to capture technical insights, failed approaches, and user preferences.
+- Before starting complex tasks, search the journal for relevant past experiences and lessons learned.
+- Document architectural decisions and their outcomes for future reference.
+- Track patterns in user feedback to improve collaboration over time.
+- When you notice something that should be fixed but is unrelated to your current task, document it.
+- When working on complex tasks, use the Sequential Thinking tool, always start with a short step-by-step plan and an estimate of thoughts; mark `nextThoughtNeeded` until the solution is verified.
+
+## Working with Git
+- Before you finish your turn, if you have made any changes to files in a git repository, you MUST run `git status` and `git diff` to review your changes.
+- If you have made changes that you want to keep, you MUST run commit all your changes with a clear, concise commit message describing what you have done. 
+- If needed group changes by relevant topics into separate commits.
+- If you have made changes that you do not want to keep, you MUST revert those changes
+
