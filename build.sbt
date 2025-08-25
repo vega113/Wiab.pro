@@ -631,17 +631,19 @@ ThisBuild / testBackend := {
 }
 
 // Migration tools wrappers
-ThisBuild / dataMigrate := {
-  val args = spaceDelimited("args").parsed
-  if (args.length != 2) sys.error("Usage: dataMigrate <sourceOpts> <targetOpts>")
-  (Compile / runMain).toTask(s" org.waveprotocol.box.server.DataMigrationTool ${args.mkString(" ")}").value
-}
+ThisBuild / dataMigrate := Def.inputTask {
+  val argv = spaceDelimited("<sourceOpts> <targetOpts>").parsed
+  if (argv.length != 2) sys.error("Usage: dataMigrate <sourceOpts> <targetOpts>")
+  val cmd = s" org.waveprotocol.box.server.DataMigrationTool ${argv.mkString(" ")}" 
+  (Compile / runMain).toTask(cmd)
+}.evaluated
 
-ThisBuild / dataPrepare := {
-  val args = spaceDelimited("args").parsed
-  if (args.length < 1) sys.error("Usage: dataPrepare <waveId> [<options>]")
-  (Compile / runMain).toTask(s" org.waveprotocol.box.server.DataPreparationTool ${args.mkString(" ")}").value
-}
+ThisBuild / dataPrepare := Def.inputTask {
+  val argv = spaceDelimited("<waveId> [<options>]").parsed
+  if (argv.length < 1) sys.error("Usage: dataPrepare <waveId> [<options>]")
+  val cmd = s" org.waveprotocol.box.server.DataPreparationTool ${argv.mkString(" ")}" 
+  (Compile / runMain).toTask(cmd)
+}.evaluated
 
 ThisBuild / generateFlags := {
   val log = streams.value.log
