@@ -32,6 +32,13 @@ import org.waveprotocol.box.server.waveserver.WaveServerException;
 import org.waveprotocol.box.server.persistence.PersistenceModule;
 import org.waveprotocol.wave.util.logging.Log;
 import org.waveprotocol.wave.util.settings.SettingsBinder;
+import org.waveprotocol.box.server.persistence.AccountStore;
+import org.waveprotocol.box.server.persistence.ContactStore;
+import org.waveprotocol.box.server.authentication.AccountStoreHolder;
+import org.waveprotocol.wave.crypto.CertPathStore;
+import org.waveprotocol.box.server.persistence.SignerInfoStore;
+import org.waveprotocol.box.server.waveserver.WaveletProvider;
+import org.waveprotocol.box.server.persistence.PersistenceException;
 
 /**
  * Jakarta-mode Server entrypoint (minimal wiring): starts Jetty 11 with static resources,
@@ -64,9 +71,16 @@ public class ServerMain {
     // Bring in server and persistence modules (bindings are container-agnostic)
     Module serverModule = injector.getInstance(ServerModule.class);
     Module persistenceModule = injector.getInstance(PersistenceModule.class);
-    injector = injector.createChildInjector(serverModule, persistenceModule);
+    // Include Robot API (Data API registry + converters) and Search module
+    Module robotApiModule = new org.waveprotocol.box.server.robots.RobotApiModule();
+    Module searchModule   = injector.getInstance(org.waveprotocol.box.server.SearchModule.class);
+    injector = injector.createChildInjector(serverModule, persistenceModule, robotApiModule, searchModule);
 
     ServerRpcProvider server = injector.getInstance(ServerRpcProvider.class);
+
+    // Initialize persistence-backed services (account/contact/signer) and wave server
+    String waveDomain = injector.getInstance(Key.get(String.class, Names.named(CoreSettings.WAVE_SERVER_DOMAIN)));
+    initializeServer(injector, waveDomain);
 
     // Filters (Jakarta variants)
     server.addFilter("/*", org.waveprotocol.box.server.stat.RequestScopeFilter.class);
@@ -75,11 +89,56 @@ public class ServerMain {
     // Minimal servlet mapping for health/status verification
     server.addServlet("/statusz/socket", SocketStatusServlet.class);
 
+    // Search endpoints (Jakarta variants)
+    server.addServlet("/search/*", org.waveprotocol.box.server.rpc.SearchServlet.class);
+    server.addServlet("/searches", org.waveprotocol.box.server.rpc.SearchesServlet.class);
+    server.addServlet("/notification/*", org.waveprotocol.box.server.rpc.NotificationServlet.class);
+
+    // Robots endpoints (Jakarta variants)
+    server.addServlet("/robot/dataapi", org.waveprotocol.box.server.robots.dataapi.DataApiServlet.class);
+    server.addServlet("/robot/dataapi/rpc", org.waveprotocol.box.server.robots.dataapi.DataApiServlet.class);
+    server.addServlet("/robot/rpc", org.waveprotocol.box.server.robots.active.ActiveApiServlet.class);
+
     // Auth + root client page (Jakarta variants)
     server.addServlet("/auth/signin", org.waveprotocol.box.server.rpc.AuthenticationServlet.class);
+    server.addServlet("/auth/signout", org.waveprotocol.box.server.rpc.SignOutServlet.class);
     server.addServlet("/", org.waveprotocol.box.server.rpc.WaveClientServlet.class);
+
+    // Subscribe search to WaveBus
+    org.waveprotocol.box.server.waveserver.WaveBus waveBus = injector.getInstance(org.waveprotocol.box.server.waveserver.WaveBus.class);
+    org.waveprotocol.box.server.waveserver.WaveBus.Subscriber searchSubscriber = injector.getInstance(org.waveprotocol.box.server.search.SearchBusSubscriber.class);
+    waveBus.subscribe(searchSubscriber);
+    // Robots passive gateway subscription
+    try {
+      org.waveprotocol.box.server.robots.passive.RobotsGateway robotsGateway = injector.getInstance(org.waveprotocol.box.server.robots.passive.RobotsGateway.class);
+      waveBus.subscribe(robotsGateway);
+    } catch (Throwable t) {
+      LOG.warning("RobotsGateway binding unavailable; skipping passive robots subscription");
+    }
 
     LOG.info("Starting server (Jakarta mode)");
     server.startWebSocketServer(injector);
+  }
+
+  private static void initializeServer(Injector injector, String waveDomain)
+      throws WaveServerException {
+    try {
+      AccountStore accountStore = injector.getInstance(AccountStore.class);
+      accountStore.initializeAccountStore();
+      AccountStoreHolder.init(accountStore, waveDomain);
+
+      ContactStore contactStore = injector.getInstance(ContactStore.class);
+      contactStore.initializeContactStore();
+
+      CertPathStore certPathStore = injector.getInstance(CertPathStore.class);
+      if (certPathStore instanceof SignerInfoStore) {
+        ((SignerInfoStore) certPathStore).initializeSignerInfoStore();
+      }
+
+      WaveletProvider waveServer = injector.getInstance(WaveletProvider.class);
+      waveServer.initialize();
+    } catch (PersistenceException e) {
+      throw new WaveServerException("Persistence initialization failed", e);
+    }
   }
 }

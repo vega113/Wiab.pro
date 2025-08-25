@@ -86,11 +86,12 @@ Compile / unmanagedSources := {
           s.startsWith("import javax.servlet") || s.startsWith("import javax.websocket")
         }
       }
-      val excludeRobots = (
-        p.contains("/src/org/waveprotocol/box/server/robots/") ||
-        p.contains("/org/waveprotocol/examples/robots/")
-      )
-      val excludeAttachments = p.contains("/src/org/waveprotocol/box/server/attachment/")
+      // Allow robots core (registries, utils, modules) in Jakarta mode.
+      // Exclude robot agents and examples to avoid pulling optional deps.
+      val excludeRobotsAgents = p.contains("/src/org/waveprotocol/box/server/robots/agent/")
+      val excludeRobotsExamples = p.contains("/src/org/waveprotocol/examples/robots/")
+      // Include attachment service/utilities; Jakarta servlet variant is stubbed for constants
+      val excludeAttachments = false
       val excludeRender = p.contains("/src/org/waveprotocol/box/server/rpc/render/") ||
                           p.endsWith("/src/org/waveprotocol/box/server/rpc/RenderSharedWaveServlet.java") ||
                           p.endsWith("/src/org/waveprotocol/box/server/rpc/WavelistRenderServlet.java")
@@ -100,20 +101,24 @@ Compile / unmanagedSources := {
       val excludeMongo = p.contains("/src/org/waveprotocol/box/server/persistence/mongodb/")
       val excludeHtmlModule = p.endsWith("/src/org/waveprotocol/box/server/HtmlModule.java")
       val excludeRegistrationUtil = p.endsWith("/src/org/waveprotocol/box/server/util/RegistrationUtil.java")
-      val excludeWaveDigester = p.endsWith("/src/org/waveprotocol/box/server/waveserver/WaveDigester.java")
-      val excludeSearch = p.contains("/src/org/waveprotocol/box/server/search/") ||
-                          p.endsWith("/src/org/waveprotocol/box/server/SearchModule.java")
-      val excludeLucenePersistence = p.contains("/src/org/waveprotocol/box/server/persistence/lucene/")
+      // Include the real WaveDigester (works without javax deps)
+      val excludeWaveDigester = false
+      // Allow search core and Lucene persistence in Jakarta mode (we provide jakarta servlets separately)
+      val excludeSearch = false
+      val excludeLucenePersistence = false
       val excludeMigration = p.endsWith("/src/org/waveprotocol/box/server/persistence/migration/DataUtil.java")
       val excludeDataTools = p.endsWith("/src/org/waveprotocol/box/server/DataMigrationTool.java") ||
                              p.endsWith("/src/org/waveprotocol/box/server/DataPreparationTool.java") ||
                              p.endsWith("/src/org/waveprotocol/box/server/persistence/migration/DeltaPreparator.java")
-      val excludeRobotHttpConn = p.endsWith("/src/com/google/wave/api/robot/HttpRobotConnection.java")
+      // Needed by RobotApiModule provider
+      val excludeRobotHttpConn = false
       val excludeDefaultServerModule = p.endsWith("/src/org/waveprotocol/box/server/ServerModule.java")
       val excludeDefaultMappings = p.endsWith("/src/org/waveprotocol/box/server/http/JettyServletMappingsConfigurer.java")
       val excludePersistenceModule = p.endsWith("/src/org/waveprotocol/box/server/persistence/PersistenceModule.java")
       val excludeGenShims = p.contains("/gen/shims/") && !p.endsWith("/gen/shims/org/waveprotocol/box/webclient/search/WaveContext.java")
-      excludeByName || excludeByImport || excludeRobots || excludeAttachments || excludeRender || excludeSearchProfile || excludeMongo || excludeHtmlModule || excludeRegistrationUtil || excludeWaveDigester || excludeDefaultServerModule || excludeDefaultMappings || excludePersistenceModule || excludeSearch || excludeLucenePersistence || excludeMigration || excludeRobotHttpConn || excludeDataTools || excludeGenShims
+      val baseExcludes = excludeByName || excludeByImport || excludeAttachments || excludeRender || excludeSearchProfile || excludeMongo || excludeHtmlModule || excludeRegistrationUtil || excludeDefaultServerModule || excludeDefaultMappings || excludePersistenceModule || excludeMigration || excludeDataTools || excludeGenShims
+      val robotsExcludes = excludeRobotsAgents || excludeRobotsExamples
+      baseExcludes || robotsExcludes
     }
   } else files
 }
@@ -125,6 +130,7 @@ def filteredThirdParty(cp: Seq[Attributed[File]]) = cp.filterNot { a =>
   val n = a.data.getName
   val p = a.data.getPath.replace('\\','/')
   // Exclude jars with broken manifest, legacy protobuf runtime, and Jetty/socketio vendored jars (we use managed Jetty).
+  p.contains("/third_party/test/") ||
   n.startsWith("guava-treerangemap") ||
   n.startsWith("guava-gwt-") ||
   n.startsWith("guava-") ||
@@ -167,6 +173,7 @@ Compile / javaOptions ++= {
     s"-Djava.security.auth.login.config=${(base / "jaas.config").getAbsolutePath}",
     "-Dorg.eclipse.jetty.LEVEL=INFO",
     "-Dorg.eclipse.jetty.util.log.class=org.eclipse.jetty.util.log.Slf4jLog",
+    "-Dorg.slf4j.simpleLogger.logFile=System.out",
     "--add-opens", "java.base/java.lang=ALL-UNNAMED"
   )
 }
