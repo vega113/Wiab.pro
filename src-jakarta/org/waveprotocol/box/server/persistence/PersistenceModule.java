@@ -18,6 +18,7 @@ import org.waveprotocol.box.server.waveletstate.segment.SegmentWaveletState;
 import org.waveprotocol.box.server.waveletstate.segment.SegmentWaveletStateImpl;
 import org.waveprotocol.box.server.waveserver.DeltaWaveletStateMap;
 import org.waveprotocol.wave.crypto.CertPathStore;
+import org.waveprotocol.box.server.persistence.mongodb.MongoDbProvider;
 
 /**
  * Jakarta variant: Persistence bindings (memory/file only). MongoDB is not wired.
@@ -64,6 +65,10 @@ public class PersistenceModule extends AbstractModule {
       case CoreSettings.STORE_TYPE_FILE:
         bind(CertPathStore.class).to(FileSignerInfoStore.class).in(Singleton.class);
         break;
+      case CoreSettings.STORE_TYPE_MONGODB:
+        MongoDbProvider mongoDbProvider1 = new MongoDbProvider();
+        bind(CertPathStore.class).toInstance(mongoDbProvider1.provideMongoDbStore());
+        break;
       default:
         throw new RuntimeException("Invalid certificate path store type: '" + signerInfoStoreType + "'");
     }
@@ -73,6 +78,10 @@ public class PersistenceModule extends AbstractModule {
     switch (attachmentStoreType.toLowerCase()) {
       case CoreSettings.STORE_TYPE_DISK:
         bind(AttachmentStore.class).to(FileAttachmentStore.class).in(Singleton.class);
+        break;
+      case CoreSettings.STORE_TYPE_MONGODB:
+        MongoDbProvider mongoDbProvider2 = new MongoDbProvider();
+        bind(AttachmentStore.class).toInstance(mongoDbProvider2.provideMongoDbStore());
         break;
       default:
         throw new RuntimeException("Invalid attachment store type: '" + attachmentStoreType + "'");
@@ -89,6 +98,10 @@ public class PersistenceModule extends AbstractModule {
         break;
       case CoreSettings.STORE_TYPE_FAKE:
         bind(AccountStore.class).to(FakePermissiveAccountStore.class).in(Singleton.class);
+        break;
+      case CoreSettings.STORE_TYPE_MONGODB:
+        MongoDbProvider mongoDbProvider3 = new MongoDbProvider();
+        bind(AccountStore.class).toInstance(mongoDbProvider3.provideMongoDbStore());
         break;
       default:
         throw new RuntimeException("Invalid account store type: '" + accountStoreType + "'");
@@ -140,4 +153,3 @@ public class PersistenceModule extends AbstractModule {
       SegmentWaveletState.GuiceFactory.class));
   }
 }
-

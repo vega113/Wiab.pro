@@ -97,7 +97,8 @@ Compile / unmanagedSources := {
       val excludeSearchProfile = p.endsWith("/src/org/waveprotocol/box/server/rpc/FetchProfilesServlet.java") ||
                                  p.endsWith("/src/org/waveprotocol/box/server/rpc/AbstractSearchServlet.java") ||
                                  p.endsWith("/src/org/waveprotocol/box/server/rpc/InitSeensWavelet.java")
-      val excludeMongo = p.contains("/src/org/waveprotocol/box/server/persistence/mongodb/")
+      // Include MongoDB persistence sources in Jakarta mode
+      val excludeMongo = false
       val excludeHtmlModule = p.endsWith("/src/org/waveprotocol/box/server/HtmlModule.java")
       val excludeRegistrationUtil = p.endsWith("/src/org/waveprotocol/box/server/util/RegistrationUtil.java")
       // Include the real WaveDigester (works without javax deps)
@@ -105,10 +106,9 @@ Compile / unmanagedSources := {
       // Allow search core and Lucene persistence in Jakarta mode (we provide jakarta servlets separately)
       val excludeSearch = false
       val excludeLucenePersistence = false
-      val excludeMigration = p.endsWith("/src/org/waveprotocol/box/server/persistence/migration/DataUtil.java")
-      val excludeDataTools = p.endsWith("/src/org/waveprotocol/box/server/DataMigrationTool.java") ||
-                             p.endsWith("/src/org/waveprotocol/box/server/DataPreparationTool.java") ||
-                             p.endsWith("/src/org/waveprotocol/box/server/persistence/migration/DeltaPreparator.java")
+      // Include migration utilities
+      val excludeMigration = false
+      val excludeDataTools = false
       // Needed by RobotApiModule provider
       val excludeRobotHttpConn = false
       val excludeDefaultServerModule = p.endsWith("/src/org/waveprotocol/box/server/ServerModule.java")
