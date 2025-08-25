@@ -51,7 +51,7 @@ Dependencies and versions in Jakarta mode:
 
 - Keep both modes runnable during transition; CI matrix can build both javax and jakarta to ensure parity.
 - Validate `/statusz/socket` and the WebSocket handshake test page across both modes.
-  - Jakarta mode wires servlets: static resources (`/static/*`, `/webclient/*`, `/render/*`), `/statusz/socket`, login (`/auth/signin`), root (`/`), and search endpoints (`/search/*`, `/searches`, `/notification/*`).
+- Jakarta mode wires servlets: static resources (`/static/*`, `/webclient/*`, `/render/*`), `/statusz/socket`, login (`/auth/signin`), root (`/`), search endpoints (`/search/*`, `/searches`, `/notification/*`), attachments (`/attachment/*`, `/thumbnail/*`, `/attachmentsInfo`), helpers (`/waveref/*`, `/folder/*`, `/locale/*`), shared pages (`/render/wavelist`, `/render/wave/*`), profiles (`/profile/*`), contacts (`/contact/*`), robots APIs (`/robot/dataapi`, `/robot/dataapi/rpc`, `/robot/rpc`), robots/sitemap (`/robots.txt`, `/sitemap.txt`), and gadgets (`/gadget/gadgetlist`, `/gadgets/*`).
   - Persistence uses memory/file by default; MongoDB and migration tools are not wired yet.
 - Logging via SLF4J remains unchanged; ensure container logging bridges are compatible.
 
@@ -94,6 +94,8 @@ Dependencies and versions in Jakarta mode:
 
 Notes:
 - Search has been re-enabled in Jakarta mode: Jakarta variants of `SearchServlet`, `NotificationServlet`, `SearchesServlet`, and `AbstractSearchServlet` are provided under `src-jakarta/`, and the core search/indexing (`org.waveprotocol.box.server.search.*`) is compiled for Jakarta. Default search type remains `lucene`; switching to `memory` is supported via `SEARCH_TYPE` in `server.config`.
+- Jakarta Template usage binds `jakarta.servlet.ServletContext` programmatically in `JettyWebAppConfigurer` for render pages.
+- Commons FileUpload is wired via `RequestContext` to accommodate `jakarta.servlet` signatures.
 
 ## Next Steps (actionable)
 
