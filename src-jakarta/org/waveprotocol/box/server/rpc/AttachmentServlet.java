@@ -17,6 +17,8 @@ import org.apache.commons.fileupload.FileItem;
 import org.apache.commons.fileupload.FileItemFactory;
 import org.apache.commons.fileupload.disk.DiskFileItemFactory;
 import org.apache.commons.fileupload.servlet.ServletFileUpload;
+import org.apache.commons.fileupload.FileUploadBase;
+import org.apache.commons.fileupload.RequestContext;
 import org.apache.commons.io.FilenameUtils;
 import org.waveprotocol.box.attachment.AttachmentMetadata;
 import org.waveprotocol.box.server.CoreSettings;
@@ -157,12 +159,18 @@ public class AttachmentServlet extends HttpServlet {
   @Override
   protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
     request.setCharacterEncoding("UTF-8");
-    if (ServletFileUpload.isMultipartContent(request)) {
+    RequestContext ctx = new RequestContext() {
+      @Override public String getCharacterEncoding() { return request.getCharacterEncoding(); }
+      @Override public String getContentType() { return request.getContentType(); }
+      @Override public int getContentLength() { return request.getContentLength(); }
+      @Override public java.io.InputStream getInputStream() throws IOException { return request.getInputStream(); }
+    };
+    if (FileUploadBase.isMultipartContent(ctx)) {
       FileItemFactory factory = new DiskFileItemFactory();
       ServletFileUpload upload = new ServletFileUpload(factory);
       try {
         @SuppressWarnings("unchecked")
-        List<FileItem> items = upload.parseRequest(request);
+        List<FileItem> items = upload.parseRequest(ctx);
         AttachmentId id = null;
         String waveRefStr = null;
         FileItem fileItem = null;

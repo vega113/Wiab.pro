@@ -92,9 +92,8 @@ Compile / unmanagedSources := {
       val excludeRobotsExamples = p.contains("/src/org/waveprotocol/examples/robots/")
       // Include attachment service/utilities; Jakarta servlet variant is stubbed for constants
       val excludeAttachments = false
-      val excludeRender = p.contains("/src/org/waveprotocol/box/server/rpc/render/") ||
-                          p.endsWith("/src/org/waveprotocol/box/server/rpc/RenderSharedWaveServlet.java") ||
-                          p.endsWith("/src/org/waveprotocol/box/server/rpc/WavelistRenderServlet.java")
+      // Include render package; individual javax servlets will be dropped by import detection
+      val excludeRender = false
       val excludeSearchProfile = p.endsWith("/src/org/waveprotocol/box/server/rpc/FetchProfilesServlet.java") ||
                                  p.endsWith("/src/org/waveprotocol/box/server/rpc/AbstractSearchServlet.java") ||
                                  p.endsWith("/src/org/waveprotocol/box/server/rpc/InitSeensWavelet.java")
@@ -115,7 +114,10 @@ Compile / unmanagedSources := {
       val excludeDefaultServerModule = p.endsWith("/src/org/waveprotocol/box/server/ServerModule.java")
       val excludeDefaultMappings = p.endsWith("/src/org/waveprotocol/box/server/http/JettyServletMappingsConfigurer.java")
       val excludePersistenceModule = p.endsWith("/src/org/waveprotocol/box/server/persistence/PersistenceModule.java")
-      val excludeGenShims = p.contains("/gen/shims/") && !p.endsWith("/gen/shims/org/waveprotocol/box/webclient/search/WaveContext.java")
+      val excludeGenShims = p.contains("/gen/shims/") && !(
+        p.endsWith("/gen/shims/org/waveprotocol/box/webclient/search/WaveContext.java") ||
+        p.endsWith("/gen/shims/org/waveprotocol/box/server/rpc/render/view/builder/TagsViewBuilder.java")
+      )
       val baseExcludes = excludeByName || excludeByImport || excludeAttachments || excludeRender || excludeSearchProfile || excludeMongo || excludeHtmlModule || excludeRegistrationUtil || excludeDefaultServerModule || excludeDefaultMappings || excludePersistenceModule || excludeMigration || excludeDataTools || excludeGenShims
       val robotsExcludes = excludeRobotsAgents || excludeRobotsExamples
       baseExcludes || robotsExcludes
