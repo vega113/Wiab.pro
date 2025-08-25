@@ -107,11 +107,20 @@ public class ServerMain {
     // Shared render pages (Jakarta variants)
     server.addServlet("/render/wavelist", org.waveprotocol.box.server.rpc.render.WavelistRenderServlet.class);
     server.addServlet("/render/wave/*", org.waveprotocol.box.server.rpc.render.RenderSharedWaveServlet.class);
+    server.addServlet("/robots.txt", org.waveprotocol.box.server.rpc.RobotsServlet.class);
+    server.addServlet("/sitemap.txt", org.waveprotocol.box.server.rpc.SitemapServlet.class);
 
     // Robots endpoints (Jakarta variants)
     server.addServlet("/robot/dataapi", org.waveprotocol.box.server.robots.dataapi.DataApiServlet.class);
     server.addServlet("/robot/dataapi/rpc", org.waveprotocol.box.server.robots.dataapi.DataApiServlet.class);
     server.addServlet("/robot/rpc", org.waveprotocol.box.server.robots.active.ActiveApiServlet.class);
+
+    // Gadgets (Jakarta variants)
+    String gadgetServerHostname = injector.getInstance(com.google.inject.Key.get(String.class, com.google.inject.name.Names.named(CoreSettings.GADGET_SERVER_HOSTNAME)) );
+    int gadgetServerPort = injector.getInstance(com.google.inject.Key.get(Integer.class, com.google.inject.name.Names.named(CoreSettings.GADGET_SERVER_PORT)) );
+    java.util.Map<String, String> initParams = java.util.Collections.singletonMap("HostHeader", gadgetServerHostname + ":" + gadgetServerPort);
+    server.addServlet("/gadgets/*", org.waveprotocol.box.server.rpc.GadgetProxyServlet.class, initParams);
+    server.addServlet("/gadget/gadgetlist", org.waveprotocol.box.server.rpc.GadgetProviderServlet.class);
 
     // Auth + root client page (Jakarta variants)
     server.addServlet("/auth/signin", org.waveprotocol.box.server.rpc.AuthenticationServlet.class);
