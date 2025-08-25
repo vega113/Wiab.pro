@@ -354,6 +354,7 @@ ThisBuild / deepClean := {
 import scala.sys.process._
 import sbt._
 import sbtprotoc.ProtocPlugin.autoImport._
+import sbt.complete.DefaultParsers._
 
 lazy val prepareProtosForPB = taskKey[Unit]("Stage .protodevel/.proto into target/proto-pb-src for sbt-protoc")
 lazy val generatePstMessages = taskKey[Unit]("Generate PST DTO sources into gen/messages")
@@ -361,6 +362,8 @@ lazy val generateGxp = taskKey[Unit]("Generate GXP sources into gen/gxp with gxp
 lazy val generateFlags = taskKey[Unit]("Generate ClientFlags and FlagConstants into gen/flags")
 lazy val prepareServerConfig = taskKey[Unit]("Generate server.config from server-config.example when missing")
 lazy val testBackend = taskKey[Unit]("Run backend unit tests via Ant (excludes GWT/large/mongodb)")
+lazy val dataMigrate = inputKey[Unit]("Run DataMigrationTool: dataMigrate <sourceOpts> <targetOpts>")
+lazy val dataPrepare = inputKey[Unit]("Run DataPreparationTool: dataPrepare <waveId> [<options>]")
 
 def runCmd(log: Logger)(cmd: Seq[String], cwd: File): Unit = {
   val code = Process(cmd, cwd).!(ProcessLogger(s => log.info(s), e => log.error(e)))
@@ -625,6 +628,19 @@ ThisBuild / testBackend := {
   if (antCheck != "0") sys.error("Ant not found; please install Ant to run tests via Ant.")
   val code = Process(Seq("ant", "-q", "test"), base).!(ProcessLogger(s => log.info(s), e => log.error(e)))
   if (code != 0) sys.error("Ant test run failed")
+}
+
+// Migration tools wrappers
+ThisBuild / dataMigrate := {
+  val args = spaceDelimited("args").parsed
+  if (args.length != 2) sys.error("Usage: dataMigrate <sourceOpts> <targetOpts>")
+  (Compile / runMain).toTask(s" org.waveprotocol.box.server.DataMigrationTool ${args.mkString(" ")}").value
+}
+
+ThisBuild / dataPrepare := {
+  val args = spaceDelimited("args").parsed
+  if (args.length < 1) sys.error("Usage: dataPrepare <waveId> [<options>]")
+  (Compile / runMain).toTask(s" org.waveprotocol.box.server.DataPreparationTool ${args.mkString(" ")}").value
 }
 
 ThisBuild / generateFlags := {
