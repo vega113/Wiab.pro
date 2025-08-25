@@ -94,6 +94,20 @@ public class ServerMain {
     server.addServlet("/searches", org.waveprotocol.box.server.rpc.SearchesServlet.class);
     server.addServlet("/notification/*", org.waveprotocol.box.server.rpc.NotificationServlet.class);
 
+    // Attachments and helpers (Jakarta variants)
+    server.addServlet(org.waveprotocol.box.server.rpc.AttachmentServlet.ATTACHMENT_URL + "/*", org.waveprotocol.box.server.rpc.AttachmentServlet.class);
+    server.addServlet(org.waveprotocol.box.server.rpc.AttachmentServlet.THUMBNAIL_URL + "/*", org.waveprotocol.box.server.rpc.AttachmentServlet.class);
+    server.addServlet(org.waveprotocol.box.server.rpc.AttachmentInfoServlet.ATTACHMENTS_INFO_URL, org.waveprotocol.box.server.rpc.AttachmentInfoServlet.class);
+    server.addServlet("/waveref/*", org.waveprotocol.box.server.rpc.WaveRefServlet.class);
+    server.addServlet("/folder/*", org.waveprotocol.box.server.rpc.FolderServlet.class);
+    server.addServlet("/locale/*", org.waveprotocol.box.server.rpc.LocaleServlet.class);
+    server.addServlet("/profile/*", org.waveprotocol.box.server.rpc.FetchProfilesServlet.class);
+    server.addServlet("/contact/*", org.waveprotocol.box.server.rpc.FetchContactsServlet.class);
+
+    // Shared render pages (Jakarta variants)
+    server.addServlet("/render/wavelist", org.waveprotocol.box.server.rpc.render.WavelistRenderServlet.class);
+    server.addServlet("/render/wave/*", org.waveprotocol.box.server.rpc.render.RenderSharedWaveServlet.class);
+
     // Robots endpoints (Jakarta variants)
     server.addServlet("/robot/dataapi", org.waveprotocol.box.server.robots.dataapi.DataApiServlet.class);
     server.addServlet("/robot/dataapi/rpc", org.waveprotocol.box.server.robots.dataapi.DataApiServlet.class);
